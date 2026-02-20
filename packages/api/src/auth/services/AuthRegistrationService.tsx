@@ -1,60 +1,60 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createEmailVerificationToken, createInviteCode, createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {FIRST_ADMIN_ACL_CONFIG_KEY} from '@fluxer/api/src/constants/InstanceConfig';
-import {deleteOneOrMany, executeConditional} from '@fluxer/api/src/database/Cassandra';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {IEmailDnsValidationService} from '@fluxer/api/src/infrastructure/IEmailDnsValidationService';
-import type {KVActivityTracker} from '@fluxer/api/src/infrastructure/KVActivityTracker';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {InstanceConfigRepository} from '@fluxer/api/src/instance/InstanceConfigRepository';
-import type {SnowflakeReservationService} from '@fluxer/api/src/instance/SnowflakeReservationService';
-import type {InviteService} from '@fluxer/api/src/invite/InviteService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import {getUserSearchService} from '@fluxer/api/src/SearchFactory';
-import {InstanceConfiguration, UserByEmail} from '@fluxer/api/src/Tables';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import * as AgeUtils from '@fluxer/api/src/utils/AgeUtils';
-import * as FetchUtils from '@fluxer/api/src/utils/FetchUtils';
-import {getIpAddressReverse, lookupGeoip} from '@fluxer/api/src/utils/IpUtils';
-import {generateRandomUsername} from '@fluxer/api/src/utils/UsernameGenerator';
-import {deriveUsernameFromDisplayName} from '@fluxer/api/src/utils/UsernameSuggestionUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {AdminACLs} from '@fluxer/constants/src/AdminACLs';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
-import {formatGeoipLocation, type GeoipResult, UNKNOWN_LOCATION} from '@fluxer/geoip/src/GeoipLookup';
-import {requireClientIp} from '@fluxer/ip_utils/src/ClientIp';
-import {parseAcceptLanguage} from '@fluxer/locale/src/LocaleService';
-import type {IRateLimitService, RateLimitResult} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {RegisterRequest} from '@fluxer/schema/src/domains/auth/AuthSchemas';
-import {recordCounter} from '@fluxer/telemetry/src/Metrics';
+import {createEmailVerificationToken, createInviteCode, createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {FIRST_ADMIN_ACL_CONFIG_KEY} from '@conclavis/api/src/constants/InstanceConfig';
+import {deleteOneOrMany, executeConditional} from '@conclavis/api/src/database/Cassandra';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {IEmailDnsValidationService} from '@conclavis/api/src/infrastructure/IEmailDnsValidationService';
+import type {KVActivityTracker} from '@conclavis/api/src/infrastructure/KVActivityTracker';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {InstanceConfigRepository} from '@conclavis/api/src/instance/InstanceConfigRepository';
+import type {SnowflakeReservationService} from '@conclavis/api/src/instance/SnowflakeReservationService';
+import type {InviteService} from '@conclavis/api/src/invite/InviteService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import {getUserSearchService} from '@conclavis/api/src/SearchFactory';
+import {InstanceConfiguration, UserByEmail} from '@conclavis/api/src/Tables';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import * as AgeUtils from '@conclavis/api/src/utils/AgeUtils';
+import * as FetchUtils from '@conclavis/api/src/utils/FetchUtils';
+import {getIpAddressReverse, lookupGeoip} from '@conclavis/api/src/utils/IpUtils';
+import {generateRandomUsername} from '@conclavis/api/src/utils/UsernameGenerator';
+import {deriveUsernameFromDisplayName} from '@conclavis/api/src/utils/UsernameSuggestionUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {AdminACLs} from '@conclavis/constants/src/AdminACLs';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {RateLimitError} from '@conclavis/errors/src/domains/core/RateLimitError';
+import {formatGeoipLocation, type GeoipResult, UNKNOWN_LOCATION} from '@conclavis/geoip/src/GeoipLookup';
+import {requireClientIp} from '@conclavis/ip_utils/src/ClientIp';
+import {parseAcceptLanguage} from '@conclavis/locale/src/LocaleService';
+import type {IRateLimitService, RateLimitResult} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {RegisterRequest} from '@conclavis/schema/src/domains/auth/AuthSchemas';
+import {recordCounter} from '@conclavis/telemetry/src/Metrics';
 import Bowser from 'bowser';
 import {types} from 'cassandra-driver';
 import {ms} from 'itty-time';
@@ -107,7 +107,7 @@ interface RegistrationMetadataContext {
 	browserInfo: string;
 	deviceInfo: string;
 	truncatedUserAgent: string;
-	fluxerTag: string;
+	conclavisTag: string;
 	displayName: string;
 	email: string;
 	ipAddressReverse: string | null;
@@ -184,7 +184,7 @@ export class AuthRegistrationService {
 	) {}
 
 	async register({data, request, requestCache}: RegisterParams): Promise<{user_id: string; token: string}> {
-		return await withBusinessSpan('fluxer.auth.register', 'fluxer.auth.registrations', {}, () =>
+		return await withBusinessSpan('conclavis.auth.register', 'conclavis.auth.registrations', {}, () =>
 			this.performRegister({data, request, requestCache}),
 		);
 	}
@@ -591,7 +591,7 @@ export class AuthRegistrationService {
 		const {user, clientIp, request, geoipResult} = params;
 
 		const userAgentHeader = (request.headers.get('user-agent') ?? '').trim();
-		const fluxerTag = `${user.username}#${user.discriminator.toString().padStart(4, '0')}`;
+		const conclavisTag = `${user.username}#${user.discriminator.toString().padStart(4, '0')}`;
 		const displayName = user.globalName || user.username;
 		const emailDisplay = user.email || 'Not provided';
 
@@ -609,7 +609,7 @@ export class AuthRegistrationService {
 		const ipAddressReverse = await getIpAddressReverse(normalizedIp, this.cacheService);
 
 		const metadataEntries: Array<[string, string]> = [
-			['fluxer_tag', fluxerTag],
+			['conclavis_tag', conclavisTag],
 			['display_name', displayName],
 			['email', emailDisplay],
 			['ip_address', clientIp],
@@ -638,7 +638,7 @@ export class AuthRegistrationService {
 			browserInfo: uaInfo.browserInfo,
 			deviceInfo: uaInfo.deviceInfo,
 			truncatedUserAgent,
-			fluxerTag,
+			conclavisTag,
 			displayName,
 			email: emailDisplay,
 			ipAddressReverse,
@@ -676,7 +676,7 @@ export class AuthRegistrationService {
 
 		const embedFields = [
 			{name: 'User ID', value: user.id.toString(), inline: true},
-			{name: 'FluxerTag', value: context.fluxerTag, inline: true},
+			{name: 'ConclavisTag', value: context.conclavisTag, inline: true},
 			{name: 'Display Name', value: context.displayName, inline: true},
 			{name: 'Email', value: context.email, inline: true},
 			{name: 'IP Address', value: `\`${context.clientIp}\``, inline: true},

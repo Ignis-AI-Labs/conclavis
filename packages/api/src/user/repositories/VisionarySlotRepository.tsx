@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {BatchBuilder, fetchMany, fetchOne, upsertOne} from '@fluxer/api/src/database/Cassandra';
-import type {VisionarySlotRow} from '@fluxer/api/src/database/types/PaymentTypes';
-import {VisionarySlot} from '@fluxer/api/src/models/VisionarySlot';
-import {VisionarySlots} from '@fluxer/api/src/Tables';
-import {CannotShrinkReservedSlotsError} from '@fluxer/errors/src/domains/core/CannotShrinkReservedSlotsError';
+import {createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {BatchBuilder, fetchMany, fetchOne, upsertOne} from '@conclavis/api/src/database/Cassandra';
+import type {VisionarySlotRow} from '@conclavis/api/src/database/types/PaymentTypes';
+import {VisionarySlot} from '@conclavis/api/src/models/VisionarySlot';
+import {VisionarySlots} from '@conclavis/api/src/Tables';
+import {CannotShrinkReservedSlotsError} from '@conclavis/errors/src/domains/core/CannotShrinkReservedSlotsError';
 
 const FETCH_ALL_VISIONARY_SLOTS_QUERY = VisionarySlots.selectCql();
 

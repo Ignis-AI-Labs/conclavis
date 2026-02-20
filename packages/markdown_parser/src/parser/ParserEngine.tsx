@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createParserInput} from '@fluxer/markdown_parser/src/parser/ParserInput';
-import * as BlockParsers from '@fluxer/markdown_parser/src/parsers/BlockParsers';
-import * as EmojiParsers from '@fluxer/markdown_parser/src/parsers/EmojiParsers';
-import * as InlineParsers from '@fluxer/markdown_parser/src/parsers/InlineParsers';
-import * as ListParsers from '@fluxer/markdown_parser/src/parsers/ListParsers';
-import {NodeType, ParserFlags} from '@fluxer/markdown_parser/src/types/Enums';
-import {MAX_AST_NODES, MAX_LINE_LENGTH} from '@fluxer/markdown_parser/src/types/MarkdownConstants';
-import type {Node} from '@fluxer/markdown_parser/src/types/Nodes';
-import * as ASTUtils from '@fluxer/markdown_parser/src/utils/AstUtils';
+import {createParserInput} from '@conclavis/markdown_parser/src/parser/ParserInput';
+import * as BlockParsers from '@conclavis/markdown_parser/src/parsers/BlockParsers';
+import * as EmojiParsers from '@conclavis/markdown_parser/src/parsers/EmojiParsers';
+import * as InlineParsers from '@conclavis/markdown_parser/src/parsers/InlineParsers';
+import * as ListParsers from '@conclavis/markdown_parser/src/parsers/ListParsers';
+import {NodeType, ParserFlags} from '@conclavis/markdown_parser/src/types/Enums';
+import {MAX_AST_NODES, MAX_LINE_LENGTH} from '@conclavis/markdown_parser/src/types/MarkdownConstants';
+import type {Node} from '@conclavis/markdown_parser/src/types/Nodes';
+import * as ASTUtils from '@conclavis/markdown_parser/src/utils/AstUtils';
 
 interface ParserRuntimeState {
 	lines: Array<string>;

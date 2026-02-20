@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {mapChannelToResponse} from '@fluxer/api/src/channel/ChannelMappers';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {ChannelOperationsService} from '@fluxer/api/src/guild/services/channel/ChannelOperationsService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import type {ChannelCreateRequest} from '@fluxer/schema/src/domains/channel/ChannelRequestSchemas';
-import type {ChannelResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
+import type {ChannelID, GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {mapChannelToResponse} from '@conclavis/api/src/channel/ChannelMappers';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {ChannelOperationsService} from '@conclavis/api/src/guild/services/channel/ChannelOperationsService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import type {ChannelCreateRequest} from '@conclavis/schema/src/domains/channel/ChannelRequestSchemas';
+import type {ChannelResponse} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
 
 export class GuildChannelService {
 	private readonly channelOps: ChannelOperationsService;

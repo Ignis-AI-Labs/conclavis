@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {MAX_GUILDS_PREMIUM} from '@fluxer/constants/src/LimitConstants';
-import {Locales} from '@fluxer/constants/src/Locales';
-import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
+import {MAX_GUILDS_PREMIUM} from '@conclavis/constants/src/LimitConstants';
+import {Locales} from '@conclavis/constants/src/Locales';
+import {StatusTypes} from '@conclavis/constants/src/StatusConstants';
 import {
 	DEFAULT_GUILD_FOLDER_ICON,
 	GuildFolderIcons,
 	ThemeTypes,
 	UserNotificationSettings,
-} from '@fluxer/constants/src/UserConstants';
-import type {ValueOf} from '@fluxer/constants/src/ValueOf';
-import {CustomStatusPayload} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
-import {DateTimeType} from '@fluxer/schema/src/primitives/QueryValidators';
-import {ColorType, createStringType, Int32Type, SnowflakeType} from '@fluxer/schema/src/primitives/SchemaPrimitives';
+} from '@conclavis/constants/src/UserConstants';
+import type {ValueOf} from '@conclavis/constants/src/ValueOf';
+import {CustomStatusPayload} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
+import {DateTimeType} from '@conclavis/schema/src/primitives/QueryValidators';
+import {ColorType, createStringType, Int32Type, SnowflakeType} from '@conclavis/schema/src/primitives/SchemaPrimitives';
 import {z} from 'zod';
 
 const SettableStatusTypes = {

@@ -1,63 +1,63 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {AuthMfaService} from '@fluxer/api/src/auth/services/AuthMfaService';
-import type {SudoVerificationBody} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {requireSudoMode} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {createApplicationID, createGuildID, createRoleID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {ApplicationService} from '@fluxer/api/src/oauth/ApplicationService';
-import {ApplicationNotOwnedError} from '@fluxer/api/src/oauth/ApplicationService';
-import type {BotAuthService} from '@fluxer/api/src/oauth/BotAuthService';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {AuthMfaService} from '@conclavis/api/src/auth/services/AuthMfaService';
+import type {SudoVerificationBody} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {requireSudoMode} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {createApplicationID, createGuildID, createRoleID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {ApplicationService} from '@conclavis/api/src/oauth/ApplicationService';
+import {ApplicationNotOwnedError} from '@conclavis/api/src/oauth/ApplicationService';
+import type {BotAuthService} from '@conclavis/api/src/oauth/BotAuthService';
 import {
 	mapApplicationToResponse,
 	mapBotTokenResetResponse,
 	mapBotUserToResponse,
-} from '@fluxer/api/src/oauth/OAuth2Mappers';
-import {ACCESS_TOKEN_TTL_SECONDS, type OAuth2Service} from '@fluxer/api/src/oauth/OAuth2Service';
-import type {IApplicationRepository} from '@fluxer/api/src/oauth/repositories/IApplicationRepository';
-import type {IOAuth2TokenRepository} from '@fluxer/api/src/oauth/repositories/IOAuth2TokenRepository';
-import {parseClientCredentials} from '@fluxer/api/src/oauth/utils/ParseClientCredentials';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserToOAuthResponse} from '@fluxer/api/src/user/UserMappers';
-import {verifyPassword} from '@fluxer/api/src/utils/PasswordUtils';
-import {ALL_PERMISSIONS, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {JoinSourceTypes} from '@fluxer/constants/src/GuildConstants';
-import {AccessDeniedError} from '@fluxer/errors/src/domains/core/AccessDeniedError';
-import {InvalidPermissionsIntegerError} from '@fluxer/errors/src/domains/core/InvalidPermissionsIntegerError';
-import {InvalidPermissionsNegativeError} from '@fluxer/errors/src/domains/core/InvalidPermissionsNegativeError';
-import {InvalidTokenError} from '@fluxer/errors/src/domains/core/InvalidTokenError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownGuildMemberError} from '@fluxer/errors/src/domains/guild/UnknownGuildMemberError';
-import {BotAlreadyInGuildError} from '@fluxer/errors/src/domains/oauth/BotAlreadyInGuildError';
-import {BotUserNotFoundError} from '@fluxer/errors/src/domains/oauth/BotUserNotFoundError';
-import {InvalidClientError} from '@fluxer/errors/src/domains/oauth/InvalidClientError';
-import {InvalidGrantError} from '@fluxer/errors/src/domains/oauth/InvalidGrantError';
-import {InvalidResponseTypeForNonBotError} from '@fluxer/errors/src/domains/oauth/InvalidResponseTypeForNonBotError';
-import {MissingClientSecretError} from '@fluxer/errors/src/domains/oauth/MissingClientSecretError';
-import {NotABotApplicationError} from '@fluxer/errors/src/domains/oauth/NotABotApplicationError';
-import {RedirectUriRequiredForNonBotError} from '@fluxer/errors/src/domains/oauth/RedirectUriRequiredForNonBotError';
-import {UnknownApplicationError} from '@fluxer/errors/src/domains/oauth/UnknownApplicationError';
+} from '@conclavis/api/src/oauth/OAuth2Mappers';
+import {ACCESS_TOKEN_TTL_SECONDS, type OAuth2Service} from '@conclavis/api/src/oauth/OAuth2Service';
+import type {IApplicationRepository} from '@conclavis/api/src/oauth/repositories/IApplicationRepository';
+import type {IOAuth2TokenRepository} from '@conclavis/api/src/oauth/repositories/IOAuth2TokenRepository';
+import {parseClientCredentials} from '@conclavis/api/src/oauth/utils/ParseClientCredentials';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserToOAuthResponse} from '@conclavis/api/src/user/UserMappers';
+import {verifyPassword} from '@conclavis/api/src/utils/PasswordUtils';
+import {ALL_PERMISSIONS, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {JoinSourceTypes} from '@conclavis/constants/src/GuildConstants';
+import {AccessDeniedError} from '@conclavis/errors/src/domains/core/AccessDeniedError';
+import {InvalidPermissionsIntegerError} from '@conclavis/errors/src/domains/core/InvalidPermissionsIntegerError';
+import {InvalidPermissionsNegativeError} from '@conclavis/errors/src/domains/core/InvalidPermissionsNegativeError';
+import {InvalidTokenError} from '@conclavis/errors/src/domains/core/InvalidTokenError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownGuildMemberError} from '@conclavis/errors/src/domains/guild/UnknownGuildMemberError';
+import {BotAlreadyInGuildError} from '@conclavis/errors/src/domains/oauth/BotAlreadyInGuildError';
+import {BotUserNotFoundError} from '@conclavis/errors/src/domains/oauth/BotUserNotFoundError';
+import {InvalidClientError} from '@conclavis/errors/src/domains/oauth/InvalidClientError';
+import {InvalidGrantError} from '@conclavis/errors/src/domains/oauth/InvalidGrantError';
+import {InvalidResponseTypeForNonBotError} from '@conclavis/errors/src/domains/oauth/InvalidResponseTypeForNonBotError';
+import {MissingClientSecretError} from '@conclavis/errors/src/domains/oauth/MissingClientSecretError';
+import {NotABotApplicationError} from '@conclavis/errors/src/domains/oauth/NotABotApplicationError';
+import {RedirectUriRequiredForNonBotError} from '@conclavis/errors/src/domains/oauth/RedirectUriRequiredForNonBotError';
+import {UnknownApplicationError} from '@conclavis/errors/src/domains/oauth/UnknownApplicationError';
 import type {
 	ApplicationBotResponse,
 	ApplicationResponse,
@@ -71,7 +71,7 @@ import type {
 	OAuth2UserInfoResponse,
 	RevokeRequestForm,
 	TokenRequest,
-} from '@fluxer/schema/src/domains/oauth/OAuthSchemas';
+} from '@conclavis/schema/src/domains/oauth/OAuthSchemas';
 import type {Context} from 'hono';
 import type {z} from 'zod';
 

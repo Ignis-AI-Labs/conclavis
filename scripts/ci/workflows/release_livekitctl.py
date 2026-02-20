@@ -17,7 +17,7 @@ from ci_utils import require_env, run_step
 
 BINARY_PREFIX = "livekitctl"
 TAG_PREFIX = "livekitctl-v"
-PROJECT_DIR = pathlib.Path("fluxer_devops/livekitctl")
+PROJECT_DIR = pathlib.Path("conclavis_devops/livekitctl")
 
 
 def determine_version_step() -> None:

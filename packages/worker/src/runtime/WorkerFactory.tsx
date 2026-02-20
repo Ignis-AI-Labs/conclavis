@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import {setWorkerDependencies} from '@fluxer/worker/src/context/WorkerContext';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
-import type {WorkerTaskHandler} from '@fluxer/worker/src/contracts/WorkerTask';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import {setWorkerDependencies} from '@conclavis/worker/src/context/WorkerContext';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
+import type {WorkerTaskHandler} from '@conclavis/worker/src/contracts/WorkerTask';
 import type {
 	LeasedQueueJob,
 	TracingInterface,
 	WorkerConfig,
 	WorkerQueueConfig,
 	WorkerRuntimeConfig,
-} from '@fluxer/worker/src/contracts/WorkerTypes';
-import type {IQueueProvider} from '@fluxer/worker/src/providers/IQueueProvider';
-import {WorkerRunner} from '@fluxer/worker/src/runtime/WorkerRunner';
-import {WorkerTaskRegistry} from '@fluxer/worker/src/runtime/WorkerTaskRegistry';
-import {WorkerService} from '@fluxer/worker/src/services/WorkerService';
+} from '@conclavis/worker/src/contracts/WorkerTypes';
+import type {IQueueProvider} from '@conclavis/worker/src/providers/IQueueProvider';
+import {WorkerRunner} from '@conclavis/worker/src/runtime/WorkerRunner';
+import {WorkerTaskRegistry} from '@conclavis/worker/src/runtime/WorkerTaskRegistry';
+import {WorkerService} from '@conclavis/worker/src/services/WorkerService';
 
 export interface CreateWorkerOptions {
 	queue: WorkerQueueOptions;

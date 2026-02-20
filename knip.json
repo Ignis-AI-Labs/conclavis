@@ -14,10 +14,10 @@
 		"packages/csp/src/**",
 		"packages/locale/src/LocaleService.tsx",
 		"tsconfigs/**",
-		"fluxer_static/libs/**",
-		"fluxer_desktop/**",
-		"fluxer_docs/scripts/generate_resources.mjs",
-		"fluxer_integration/src/globalTeardown.tsx",
+		"conclavis_static/libs/**",
+		"conclavis_desktop/**",
+		"conclavis_docs/scripts/generate_resources.mjs",
+		"conclavis_integration/src/globalTeardown.tsx",
 		"packages/admin/public/static/app.css",
 		"packages/marketing/public/static/app.css",
 		"packages/marketing/src/styles/app.css",
@@ -28,14 +28,14 @@
 		".": {
 			"ignoreDependencies": ["@biomejs/biome"]
 		},
-		"fluxer_app": {
+		"conclavis_app": {
 			"entry": ["scripts/**/*.{mjs,ts,tsx}", "src/**/*.{ts,tsx}"],
 			"ignore": [
 				"lingui.config.js",
 				"postcss.config.js",
 				"src/sw/worker.ts",
-				"pkgs/libfluxcore/libfluxcore_bg.wasm.d.ts",
-				"pkgs/libfluxcore/libfluxcore.d.ts",
+				"pkgs/libconclavis/libconclavis_bg.wasm.d.ts",
+				"pkgs/libconclavis/libconclavis.d.ts",
 				"src/types/browser.d.ts"
 			],
 			"ignoreDependencies": [
@@ -56,18 +56,18 @@
 				"@pkgs/*": ["pkgs/*"]
 			}
 		},
-		"fluxer_api": {
+		"conclavis_api": {
 			"entry": ["scripts/*.{ts,tsx}"],
 			"ignore": ["src/errors/*.ts", "src/models/PrivateChannel.ts", "src/infrastructure/IAssetDeletionQueue.ts"],
 			"project": ["src/**/*.{ts,tsx}", "scripts/*.{ts,tsx}"]
 		},
-		"fluxer_admin": {
+		"conclavis_admin": {
 			"entry": ["src/**/*.tsx"],
 			"ignoreDependencies": ["tailwindcss"]
 		},
 		"packages/app": {
 			"entry": ["src/**/*.tsx"],
-			"ignoreDependencies": ["@hono/node-server", "@fluxer/app_proxy", "@fluxer/hono", "@fluxer/logger", "hono"]
+			"ignoreDependencies": ["@hono/node-server", "@conclavis/app_proxy", "@conclavis/hono", "@conclavis/logger", "hono"]
 		},
 		"packages/cache": {
 			"entry": ["src/**/*.tsx"]

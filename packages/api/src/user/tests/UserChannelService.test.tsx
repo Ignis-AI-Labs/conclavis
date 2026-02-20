@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createTestAccount, unclaimAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {authorizeBot, createTestBotAccount} from '@fluxer/api/src/bot/tests/BotTestUtils';
+import {createTestAccount, unclaimAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {authorizeBot, createTestBotAccount} from '@conclavis/api/src/bot/tests/BotTestUtils';
 import {
 	acceptInvite,
 	blockUser,
@@ -30,12 +30,12 @@ import {
 	getChannel,
 	type MinimalChannelResponse,
 	sendChannelMessage,
-} from '@fluxer/api/src/channel/tests/ChannelTestUtils';
-import {ensureSessionStarted} from '@fluxer/api/src/message/tests/MessageTestUtils';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
+} from '@conclavis/api/src/channel/tests/ChannelTestUtils';
+import {ensureSessionStarted} from '@conclavis/api/src/message/tests/MessageTestUtils';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
 import {afterAll, beforeAll, beforeEach, describe, expect, test} from 'vitest';
 
 interface PrivateChannelsResponse extends Array<MinimalChannelResponse> {}

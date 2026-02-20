@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 export type MarketingI18nKey =
@@ -60,7 +60,7 @@ export type MarketingI18nKey =
 	| 'app.messaging.features.search.quick_switcher_shortcuts'
 	| 'app.messaging.features.search.search_and_quick_switcher'
 	| 'app.messaging.title'
-	| 'app.open.open_fluxer'
+	| 'app.open.open_conclavis'
 	| 'app.open.open_web_app'
 	| 'app.profiles_identity.custom_identity'
 	| 'app.profiles_identity.customise_per_community'
@@ -89,10 +89,10 @@ export type MarketingI18nKey =
 	| 'community_funding_and_roles.non_paid_recurring_role'
 	| 'community_funding_and_roles.sustainability_note'
 	| 'company_and_resources.blog'
-	| 'company_and_resources.careers.careers_at_fluxer'
+	| 'company_and_resources.careers.careers_at_conclavis'
 	| 'company_and_resources.careers.label'
 	| 'company_and_resources.careers.share_a_bit_about_yourself'
-	| 'company_and_resources.community_team.fluxer_community_team'
+	| 'company_and_resources.community_team.conclavis_community_team'
 	| 'company_and_resources.community_team.share_feedback_report_bugs'
 	| 'company_and_resources.company'
 	| 'company_and_resources.company_info'
@@ -111,7 +111,7 @@ export type MarketingI18nKey =
 	| 'company_and_resources.source_and_contribution.contribute_code'
 	| 'company_and_resources.source_and_contribution.contribute_on_github'
 	| 'company_and_resources.source_and_contribution.fix_bugs_ship_features'
-	| 'company_and_resources.source_and_contribution.fluxer_built_in_open'
+	| 'company_and_resources.source_and_contribution.conclavis_built_in_open'
 	| 'company_and_resources.source_and_contribution.get_involved'
 	| 'company_and_resources.source_and_contribution.source_code'
 	| 'company_and_resources.source_and_contribution.translation.help_translate'
@@ -119,7 +119,7 @@ export type MarketingI18nKey =
 	| 'company_and_resources.source_and_contribution.translation.llm_translation_note'
 	| 'company_and_resources.source_and_contribution.translation.localization_label'
 	| 'company_and_resources.source_and_contribution.view_repository'
-	| 'company_and_resources.source_and_contribution.want_to_help_build_fluxer'
+	| 'company_and_resources.source_and_contribution.want_to_help_build_conclavis'
 	| 'company_and_resources.source_and_contribution.ways_to_contribute'
 	| 'donations.business'
 	| 'donations.donate.action'
@@ -171,7 +171,7 @@ export type MarketingI18nKey =
 	| 'donations.why_support'
 	| 'download.download'
 	| 'download.download_app_or_open_in_browser'
-	| 'download.download_fluxer'
+	| 'download.download_conclavis'
 	| 'download.download_for_prefix'
 	| 'download.open_in_browser'
 	| 'download.screenshots_courtesy_of'
@@ -181,8 +181,8 @@ export type MarketingI18nKey =
 	| 'footer.connect'
 	| 'footer.donate'
 	| 'footer.download'
-	| 'footer.fluxer'
-	| 'footer.fluxer_platform_ab_swedish_limited'
+	| 'footer.conclavis'
+	| 'footer.conclavis_platform_ab_swedish_limited'
 	| 'footer.help_support_an_independent_communication'
 	| 'footer.partners'
 	| 'footer.plutonium_tier'
@@ -251,10 +251,10 @@ export type MarketingI18nKey =
 	| 'misc_labels.feature'
 	| 'misc_labels.get_updates'
 	| 'misc_labels.join_and_spread_word'
-	| 'misc_labels.join_fluxer_community_contribute'
-	| 'misc_labels.join_fluxer_hq'
+	| 'misc_labels.join_conclavis_community_contribute'
+	| 'misc_labels.join_conclavis_hq'
 	| 'misc_labels.join_multiple_devices'
-	| 'misc_labels.join_team_behind_fluxer'
+	| 'misc_labels.join_team_behind_conclavis'
 	| 'misc_labels.learn_more'
 	| 'misc_labels.product_hunt_badge_title'
 	| 'misc_labels.profile_badge'
@@ -275,7 +275,7 @@ export type MarketingI18nKey =
 	| 'navigation.page_not_found.description'
 	| 'navigation.page_not_found.title'
 	| 'navigation.press.download_assets_intro'
-	| 'navigation.press.download_fluxer_assets'
+	| 'navigation.press.download_conclavis_assets'
 	| 'navigation.press.press_and_brand_assets'
 	| 'partner_program.apply.instructions'
 	| 'partner_program.apply.response_time'
@@ -331,7 +331,7 @@ export type MarketingI18nKey =
 	| 'platform_support.mobile.install_as_app.guides.steps.press_install_in_popup'
 	| 'platform_support.mobile.install_as_app.guides.steps.press_more_menu'
 	| 'platform_support.mobile.install_as_app.guides.steps.press_share_button'
-	| 'platform_support.mobile.install_as_app.install_fluxer_as_app'
+	| 'platform_support.mobile.install_as_app.install_conclavis_as_app'
 	| 'platform_support.mobile.install_as_app.title'
 	| 'platform_support.mobile.interface_label'
 	| 'platform_support.mobile.mobile_apps_underway'
@@ -454,9 +454,9 @@ export type MarketingI18nKey =
 	| 'social_and_feeds.bluesky.follow_us'
 	| 'social_and_feeds.bluesky.label'
 	| 'social_and_feeds.bluesky.rss_feed'
-	| 'social_and_feeds.follow_fluxer'
+	| 'social_and_feeds.follow_conclavis'
 	| 'social_and_feeds.github'
 	| 'social_and_feeds.rss.blog_rss_feed'
-	| 'social_and_feeds.rss.fluxer_blog_rss'
+	| 'social_and_feeds.rss.conclavis_blog_rss'
 	| 'social_and_feeds.rss.label'
 	| 'social_and_feeds.stay_updated_cta';

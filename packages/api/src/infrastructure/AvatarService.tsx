@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {Config} from '@fluxer/api/src/Config';
-import type {CsamResourceType} from '@fluxer/api/src/csam/CsamTypes';
-import type {ICsamReportSnapshotService} from '@fluxer/api/src/csam/ICsamReportSnapshotService';
-import type {ISynchronousCsamScanner} from '@fluxer/api/src/csam/ISynchronousCsamScanner';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
+import {Config} from '@conclavis/api/src/Config';
+import type {CsamResourceType} from '@conclavis/api/src/csam/CsamTypes';
+import type {ICsamReportSnapshotService} from '@conclavis/api/src/csam/ICsamReportSnapshotService';
+import type {ISynchronousCsamScanner} from '@conclavis/api/src/csam/ISynchronousCsamScanner';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
 import {
 	AVATAR_EXTENSIONS,
 	AVATAR_MAX_SIZE,
@@ -35,11 +35,11 @@ import {
 	EMOJI_MAX_SIZE,
 	STICKER_EXTENSIONS,
 	STICKER_MAX_SIZE,
-} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {ContentBlockedError} from '@fluxer/errors/src/domains/content/ContentBlockedError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {resolveLimit} from '@fluxer/limits/src/LimitResolver';
+} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {ContentBlockedError} from '@conclavis/errors/src/domains/content/ContentBlockedError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {resolveLimit} from '@conclavis/limits/src/LimitResolver';
 
 export interface CsamUploadContext {
 	userId?: string;

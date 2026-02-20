@@ -1,5 +1,5 @@
 [project]
-name = "fluxer_ci"
+name = "conclavis_ci"
 version = "0.0.0"
 requires-python = ">=3.12"
 dependencies = []

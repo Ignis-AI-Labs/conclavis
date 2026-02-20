@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {defaultHeroPadding, HeroBase} from '@fluxer/marketing/src/components/HeroBase';
-import {ChatsCircleIcon} from '@fluxer/marketing/src/components/icons/ChatsCircleIcon';
-import {CodeIcon} from '@fluxer/marketing/src/components/icons/CodeIcon';
-import {FluxerStaffIcon} from '@fluxer/marketing/src/components/icons/FluxerStaffIcon';
-import {PaletteIcon} from '@fluxer/marketing/src/components/icons/PaletteIcon';
-import {ShieldCheckIcon} from '@fluxer/marketing/src/components/icons/ShieldCheckIcon';
-import {TranslateIcon} from '@fluxer/marketing/src/components/icons/TranslateIcon';
-import {Section} from '@fluxer/marketing/src/components/Section';
-import {SupportCard} from '@fluxer/marketing/src/components/SupportCard';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {renderLayout} from '@fluxer/marketing/src/pages/Layout';
-import {pageMeta} from '@fluxer/marketing/src/pages/layout/Meta';
-import {GRADIENTS} from '@fluxer/ui/src/styles/Gradients';
-import {SPACING} from '@fluxer/ui/src/styles/Spacing';
+import {defaultHeroPadding, HeroBase} from '@conclavis/marketing/src/components/HeroBase';
+import {ChatsCircleIcon} from '@conclavis/marketing/src/components/icons/ChatsCircleIcon';
+import {CodeIcon} from '@conclavis/marketing/src/components/icons/CodeIcon';
+import {ConclavisStaffIcon} from '@conclavis/marketing/src/components/icons/ConclavisStaffIcon';
+import {PaletteIcon} from '@conclavis/marketing/src/components/icons/PaletteIcon';
+import {ShieldCheckIcon} from '@conclavis/marketing/src/components/icons/ShieldCheckIcon';
+import {TranslateIcon} from '@conclavis/marketing/src/components/icons/TranslateIcon';
+import {Section} from '@conclavis/marketing/src/components/Section';
+import {SupportCard} from '@conclavis/marketing/src/components/SupportCard';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {renderLayout} from '@conclavis/marketing/src/pages/Layout';
+import {pageMeta} from '@conclavis/marketing/src/pages/layout/Meta';
+import {GRADIENTS} from '@conclavis/ui/src/styles/Gradients';
+import {SPACING} from '@conclavis/ui/src/styles/Spacing';
 import type {Context} from 'hono';
 
 export async function renderCareersPage(c: Context, ctx: MarketingContext): Promise<Response> {
@@ -46,8 +46,8 @@ export async function renderCareersPage(c: Context, ctx: MarketingContext): Prom
 	];
 
 	const meta = pageMeta(
-		ctx.i18n.getMessage('company_and_resources.careers.careers_at_fluxer', ctx.locale),
-		ctx.i18n.getMessage('misc_labels.join_fluxer_community_contribute', ctx.locale),
+		ctx.i18n.getMessage('company_and_resources.careers.careers_at_conclavis', ctx.locale),
+		ctx.i18n.getMessage('misc_labels.join_conclavis_community_contribute', ctx.locale),
 		'website',
 	);
 	const html = renderLayout(c, ctx, meta, content);
@@ -57,8 +57,8 @@ export async function renderCareersPage(c: Context, ctx: MarketingContext): Prom
 function renderHeroSection(ctx: MarketingContext): JSX.Element {
 	return (
 		<HeroBase
-			icon={<FluxerStaffIcon class="h-14 w-14 text-white md:h-18 md:w-18" />}
-			title={ctx.i18n.getMessage('misc_labels.join_team_behind_fluxer', ctx.locale)}
+			icon={<ConclavisStaffIcon class="h-14 w-14 text-white md:h-18 md:w-18" />}
+			title={ctx.i18n.getMessage('misc_labels.join_team_behind_conclavis', ctx.locale)}
 			description={ctx.i18n.getMessage('donations.why_support', ctx.locale)}
 			extraContent={<div />}
 			customPadding={defaultHeroPadding()}
@@ -72,7 +72,7 @@ function renderContributeSection(ctx: MarketingContext): JSX.Element {
 			variant="dark"
 			title={ctx.i18n.getMessage('company_and_resources.source_and_contribution.ways_to_contribute', ctx.locale)}
 			description={ctx.i18n.getMessage(
-				'company_and_resources.source_and_contribution.fluxer_built_in_open',
+				'company_and_resources.source_and_contribution.conclavis_built_in_open',
 				ctx.locale,
 			)}
 		>
@@ -86,7 +86,7 @@ function renderContributeSection(ctx: MarketingContext): JSX.Element {
 						ctx.locale,
 					)}
 					buttonText={ctx.i18n.getMessage('company_and_resources.source_and_contribution.view_repository', ctx.locale)}
-					buttonHref="https://github.com/fluxerapp/fluxer"
+					buttonHref="https://github.com/conclavisapp/conclavis"
 				/>
 				<SupportCard
 					ctx={ctx}
@@ -99,8 +99,8 @@ function renderContributeSection(ctx: MarketingContext): JSX.Element {
 						'company_and_resources.source_and_contribution.translation.help_translate',
 						ctx.locale,
 					)}
-					buttonText="i18n@fluxer.app"
-					buttonHref="mailto:i18n@fluxer.app"
+					buttonText="i18n@conclavis.app"
+					buttonHref="mailto:i18n@conclavis.app"
 				/>
 				<SupportCard
 					ctx={ctx}
@@ -110,8 +110,8 @@ function renderContributeSection(ctx: MarketingContext): JSX.Element {
 						'company_and_resources.community_team.share_feedback_report_bugs',
 						ctx.locale,
 					)}
-					buttonText={ctx.i18n.getMessage('misc_labels.join_fluxer_hq', ctx.locale)}
-					buttonHref="https://fluxer.gg/fluxer-hq"
+					buttonText={ctx.i18n.getMessage('misc_labels.join_conclavis_hq', ctx.locale)}
+					buttonHref="https://conclavis.gg/conclavis-hq"
 				/>
 				<SupportCard
 					ctx={ctx}
@@ -126,12 +126,12 @@ function renderContributeSection(ctx: MarketingContext): JSX.Element {
 					icon="shield_check"
 					title={ctx.i18n.getMessage('misc_labels.trust_and_safety', ctx.locale)}
 					description={ctx.i18n.getMessage('app.communities.moderation.report_people_or_communities', ctx.locale)}
-					buttonText="safety@fluxer.app"
-					buttonHref="mailto:safety@fluxer.app"
+					buttonText="safety@conclavis.app"
+					buttonHref="mailto:safety@conclavis.app"
 				/>
 				<SupportCard
 					ctx={ctx}
-					icon="fluxer_partner"
+					icon="conclavis_partner"
 					title={ctx.i18n.getMessage('partner_program.become_partner.heading', ctx.locale)}
 					description={ctx.i18n.getMessage('partner_program.become_partner.if_youre_a_creator_or', ctx.locale)}
 					buttonText={ctx.i18n.getMessage('partner_program.become_partner.learn_about_partners', ctx.locale)}
@@ -148,7 +148,7 @@ function renderCommunityTeamSection(ctx: MarketingContext): JSX.Element {
 			<div class="mx-auto max-w-7xl">
 				<div class="mb-16 text-center md:mb-20">
 					<h2 class="display mb-6 text-5xl text-black md:mb-8 md:text-6xl lg:text-7xl">
-						{ctx.i18n.getMessage('company_and_resources.community_team.fluxer_community_team', ctx.locale)}
+						{ctx.i18n.getMessage('company_and_resources.community_team.conclavis_community_team', ctx.locale)}
 					</h2>
 					<p class="lead lead-soft mx-auto max-w-3xl text-gray-700 text-xl md:text-2xl">
 						{ctx.i18n.getMessage('community_funding_and_roles.non_paid_recurring_role', ctx.locale)}
@@ -174,10 +174,10 @@ function renderCommunityTeamSection(ctx: MarketingContext): JSX.Element {
 				</div>
 				<div class="mt-10 text-center md:mt-12">
 					<a
-						href="mailto:careers@fluxer.app"
+						href="mailto:careers@conclavis.app"
 						class="label inline-flex items-center justify-center rounded-xl bg-[#4641D9] px-8 py-4 text-base text-white shadow-lg transition hover:bg-opacity-90 md:text-lg"
 					>
-						careers@fluxer.app
+						careers@conclavis.app
 					</a>
 				</div>
 			</div>
@@ -223,26 +223,26 @@ function renderCtaSection(ctx: MarketingContext): JSX.Element {
 			<div class={`${GRADIENTS.cta} rounded-t-3xl`}>
 				<div class={`mx-auto max-w-4xl ${SPACING.cta} text-center`}>
 					<h2 class="display mb-6 text-4xl md:mb-8 md:text-5xl lg:text-6xl">
-						{ctx.i18n.getMessage('company_and_resources.source_and_contribution.want_to_help_build_fluxer', ctx.locale)}
+						{ctx.i18n.getMessage('company_and_resources.source_and_contribution.want_to_help_build_conclavis', ctx.locale)}
 					</h2>
 					<p class="body-lg mx-auto mb-8 max-w-3xl text-white/90 md:mb-10">
 						{ctx.i18n.getMessage('company_and_resources.careers.share_a_bit_about_yourself', ctx.locale)}
 					</p>
 					<div class="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
 						<a
-							href="mailto:careers@fluxer.app"
+							href="mailto:careers@conclavis.app"
 							class="label inline-flex items-center justify-center rounded-xl bg-white px-8 py-4 text-[#4641D9] shadow-lg transition hover:bg-gray-100"
 						>
-							careers@fluxer.app
+							careers@conclavis.app
 						</a>
 						<a
-							href="https://fluxer.gg/fluxer-hq"
+							href="https://conclavis.gg/conclavis-hq"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="label inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-8 py-4 text-white hover:bg-white/15"
 						>
 							<ChatsCircleIcon class="h-5 w-5 text-white" />
-							<span>{ctx.i18n.getMessage('misc_labels.join_fluxer_hq', ctx.locale)}</span>
+							<span>{ctx.i18n.getMessage('misc_labels.join_conclavis_hq', ctx.locale)}</span>
 						</a>
 					</div>
 				</div>

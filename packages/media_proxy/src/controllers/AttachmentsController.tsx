@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import assert from 'node:assert/strict';
 import {Stream} from 'node:stream';
 import {HeadObjectCommand, type S3Client} from '@aws-sdk/client-s3';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import {toBodyData, toWebReadableStream} from '@fluxer/media_proxy/src/lib/BinaryUtils';
-import {parseRange, setHeaders} from '@fluxer/media_proxy/src/lib/HttpUtils';
-import {ImageProcessingError} from '@fluxer/media_proxy/src/lib/ImageProcessing';
-import type {InMemoryCoalescer} from '@fluxer/media_proxy/src/lib/InMemoryCoalescer';
-import type {MediaTransformService} from '@fluxer/media_proxy/src/lib/MediaTransformService';
-import {SUPPORTED_MIME_TYPES} from '@fluxer/media_proxy/src/lib/MediaTypes';
-import type {MediaValidator} from '@fluxer/media_proxy/src/lib/MediaValidation';
-import type {MimeTypeUtils} from '@fluxer/media_proxy/src/lib/MimeTypeUtils';
-import type {S3Utils} from '@fluxer/media_proxy/src/lib/S3Utils';
-import {ExternalQuerySchema} from '@fluxer/media_proxy/src/schemas/ValidationSchemas';
-import type {HonoEnv} from '@fluxer/media_proxy/src/types/HonoEnv';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import {toBodyData, toWebReadableStream} from '@conclavis/media_proxy/src/lib/BinaryUtils';
+import {parseRange, setHeaders} from '@conclavis/media_proxy/src/lib/HttpUtils';
+import {ImageProcessingError} from '@conclavis/media_proxy/src/lib/ImageProcessing';
+import type {InMemoryCoalescer} from '@conclavis/media_proxy/src/lib/InMemoryCoalescer';
+import type {MediaTransformService} from '@conclavis/media_proxy/src/lib/MediaTransformService';
+import {SUPPORTED_MIME_TYPES} from '@conclavis/media_proxy/src/lib/MediaTypes';
+import type {MediaValidator} from '@conclavis/media_proxy/src/lib/MediaValidation';
+import type {MimeTypeUtils} from '@conclavis/media_proxy/src/lib/MimeTypeUtils';
+import type {S3Utils} from '@conclavis/media_proxy/src/lib/S3Utils';
+import {ExternalQuerySchema} from '@conclavis/media_proxy/src/schemas/ValidationSchemas';
+import type {HonoEnv} from '@conclavis/media_proxy/src/types/HonoEnv';
 import type {Context} from 'hono';
 import {HTTPException} from 'hono/http-exception';
 import * as v from 'valibot';

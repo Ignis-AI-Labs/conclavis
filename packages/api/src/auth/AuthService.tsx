@@ -1,54 +1,54 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AuthEmailRevertService} from '@fluxer/api/src/auth/services/AuthEmailRevertService';
-import {AuthEmailService} from '@fluxer/api/src/auth/services/AuthEmailService';
-import {AuthLoginService} from '@fluxer/api/src/auth/services/AuthLoginService';
-import {AuthMfaService} from '@fluxer/api/src/auth/services/AuthMfaService';
-import {AuthPasswordService} from '@fluxer/api/src/auth/services/AuthPasswordService';
-import {AuthPhoneService} from '@fluxer/api/src/auth/services/AuthPhoneService';
-import {AuthRegistrationService} from '@fluxer/api/src/auth/services/AuthRegistrationService';
-import {AuthSessionService} from '@fluxer/api/src/auth/services/AuthSessionService';
-import {AuthUtilityService} from '@fluxer/api/src/auth/services/AuthUtilityService';
-import {createMfaTicket, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {IEmailDnsValidationService} from '@fluxer/api/src/infrastructure/IEmailDnsValidationService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {KVAccountDeletionQueueService} from '@fluxer/api/src/infrastructure/KVAccountDeletionQueueService';
-import type {KVActivityTracker} from '@fluxer/api/src/infrastructure/KVActivityTracker';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {SnowflakeReservationService} from '@fluxer/api/src/instance/SnowflakeReservationService';
-import type {InviteService} from '@fluxer/api/src/invite/InviteService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import {randomString} from '@fluxer/api/src/utils/RandomUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {UserAuthenticatorTypes} from '@fluxer/constants/src/UserConstants';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {SessionTokenMismatchError} from '@fluxer/errors/src/domains/auth/SessionTokenMismatchError';
-import {InvalidTokenError} from '@fluxer/errors/src/domains/core/InvalidTokenError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
+import {AuthEmailRevertService} from '@conclavis/api/src/auth/services/AuthEmailRevertService';
+import {AuthEmailService} from '@conclavis/api/src/auth/services/AuthEmailService';
+import {AuthLoginService} from '@conclavis/api/src/auth/services/AuthLoginService';
+import {AuthMfaService} from '@conclavis/api/src/auth/services/AuthMfaService';
+import {AuthPasswordService} from '@conclavis/api/src/auth/services/AuthPasswordService';
+import {AuthPhoneService} from '@conclavis/api/src/auth/services/AuthPhoneService';
+import {AuthRegistrationService} from '@conclavis/api/src/auth/services/AuthRegistrationService';
+import {AuthSessionService} from '@conclavis/api/src/auth/services/AuthSessionService';
+import {AuthUtilityService} from '@conclavis/api/src/auth/services/AuthUtilityService';
+import {createMfaTicket, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {IEmailDnsValidationService} from '@conclavis/api/src/infrastructure/IEmailDnsValidationService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {KVAccountDeletionQueueService} from '@conclavis/api/src/infrastructure/KVAccountDeletionQueueService';
+import type {KVActivityTracker} from '@conclavis/api/src/infrastructure/KVActivityTracker';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {SnowflakeReservationService} from '@conclavis/api/src/instance/SnowflakeReservationService';
+import type {InviteService} from '@conclavis/api/src/invite/InviteService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import {randomString} from '@conclavis/api/src/utils/RandomUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {UserAuthenticatorTypes} from '@conclavis/constants/src/UserConstants';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {SessionTokenMismatchError} from '@conclavis/errors/src/domains/auth/SessionTokenMismatchError';
+import {InvalidTokenError} from '@conclavis/errors/src/domains/core/InvalidTokenError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
 import type {
 	AuthSessionResponse,
 	EmailRevertRequest,
@@ -57,8 +57,8 @@ import type {
 	RegisterRequest,
 	ResetPasswordRequest,
 	VerifyEmailRequest,
-} from '@fluxer/schema/src/domains/auth/AuthSchemas';
-import type {ISmsService} from '@fluxer/sms/src/ISmsService';
+} from '@conclavis/schema/src/domains/auth/AuthSchemas';
+import type {ISmsService} from '@conclavis/sms/src/ISmsService';
 import type {AuthenticationResponseJSON, RegistrationResponseJSON} from '@simplewebauthn/server';
 import {seconds} from 'itty-time';
 

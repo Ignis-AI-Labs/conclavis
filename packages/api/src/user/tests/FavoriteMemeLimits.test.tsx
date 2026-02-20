@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
 	createTestAccountForAttachmentTests,
 	setupTestGuildAndChannel,
-} from '@fluxer/api/src/channel/tests/AttachmentTestUtils';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
+} from '@conclavis/api/src/channel/tests/AttachmentTestUtils';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
 import {
 	createFavoriteMemeFromMessage,
 	createMessageWithImageAttachment,
 	listFavoriteMemes,
-} from '@fluxer/api/src/user/tests/FavoriteMemeTestUtils';
-import {MAX_FAVORITE_MEME_TAGS, MAX_FAVORITE_MEMES_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
+} from '@conclavis/api/src/user/tests/FavoriteMemeTestUtils';
+import {MAX_FAVORITE_MEME_TAGS, MAX_FAVORITE_MEMES_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
 import {afterEach, beforeEach, describe, expect, test} from 'vitest';
 
 describe('Favorite Meme Limits', () => {
@@ -208,7 +208,7 @@ describe('Favorite Meme Limits', () => {
 		const account = await createTestAccountForAttachmentTests(harness);
 		const {channel} = await setupTestGuildAndChannel(harness, account);
 
-		const {sendMessage} = await import('@fluxer/api/src/message/tests/MessageTestUtils');
+		const {sendMessage} = await import('@conclavis/api/src/message/tests/MessageTestUtils');
 		const textMessage = await sendMessage(harness, account.token, channel.id, 'No media here');
 
 		await createBuilder(harness, account.token)

@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {ArrowRightIcon} from '@fluxer/marketing/src/components/icons/ArrowRightIcon';
-import {FluxerLogoWordmarkIcon} from '@fluxer/marketing/src/components/icons/FluxerLogoWordmarkIcon';
-import {HeartIcon} from '@fluxer/marketing/src/components/icons/HeartIcon';
-import {RssIcon} from '@fluxer/marketing/src/components/icons/RssIcon';
-import {MarketingButtonInverted} from '@fluxer/marketing/src/components/MarketingButton';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {href} from '@fluxer/marketing/src/UrlUtils';
-import {GRADIENTS} from '@fluxer/ui/src/styles/Gradients';
+import {ArrowRightIcon} from '@conclavis/marketing/src/components/icons/ArrowRightIcon';
+import {ConclavisLogoWordmarkIcon} from '@conclavis/marketing/src/components/icons/ConclavisLogoWordmarkIcon';
+import {HeartIcon} from '@conclavis/marketing/src/components/icons/HeartIcon';
+import {RssIcon} from '@conclavis/marketing/src/components/icons/RssIcon';
+import {MarketingButtonInverted} from '@conclavis/marketing/src/components/MarketingButton';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {href} from '@conclavis/marketing/src/UrlUtils';
+import {GRADIENTS} from '@conclavis/ui/src/styles/Gradients';
 
 const linkClass = 'body-lg text-white/90 transition-colors hover:text-white hover:underline';
 
@@ -97,29 +97,29 @@ export function Footer(props: FooterProps): JSX.Element {
 				</div>
 
 				<div class="mb-10">
-					<FluxerLogoWordmarkIcon class="h-8" />
+					<ConclavisLogoWordmarkIcon class="h-8" />
 				</div>
 
 				<div class="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-10 md:gap-x-12 md:gap-y-10 min-[480px]:grid-cols-2 min-[480px]:gap-x-6 min-[480px]:gap-y-8">
-					<FooterSection title={ctx.i18n.getMessage('footer.fluxer', ctx.locale)}>
+					<FooterSection title={ctx.i18n.getMessage('footer.conclavis', ctx.locale)}>
 						<FooterLink href={link('/plutonium')}>
 							{ctx.i18n.getMessage('footer.plutonium_tier', ctx.locale)}
 						</FooterLink>
 						<FooterLink href={link('/partners')}>{ctx.i18n.getMessage('footer.partners', ctx.locale)}</FooterLink>
 						<FooterLink href={link('/download')}>{ctx.i18n.getMessage('footer.download', ctx.locale)}</FooterLink>
-						<FooterLink href="https://github.com/fluxerapp/fluxer">
+						<FooterLink href="https://github.com/conclavisapp/conclavis">
 							{ctx.i18n.getMessage('footer.source_code', ctx.locale)}
 						</FooterLink>
-						<FooterLink href="https://bsky.app/profile/fluxer.app">
+						<FooterLink href="https://bsky.app/profile/conclavis.app">
 							{ctx.i18n.getMessage('footer.bluesky_social_media', ctx.locale)}
 						</FooterLink>
 						<li>
 							<div class="flex items-center gap-2">
-								<a href="https://blog.fluxer.app" class={linkClass}>
+								<a href="https://blog.conclavis.app" class={linkClass}>
 									{ctx.i18n.getMessage('company_and_resources.blog', ctx.locale)}
 								</a>
 								<a
-									href="https://blog.fluxer.app/rss/"
+									href="https://blog.conclavis.app/rss/"
 									title={ctx.i18n.getMessage('footer.rss_feed', ctx.locale)}
 									target="_blank"
 									rel="noopener noreferrer"
@@ -129,14 +129,14 @@ export function Footer(props: FooterProps): JSX.Element {
 								</a>
 							</div>
 						</li>
-						<FooterLink href="https://blog.fluxer.app/roadmap-2026">
+						<FooterLink href="https://blog.conclavis.app/roadmap-2026">
 							{ctx.i18n.getMessage('footer.roadmap', ctx.locale)}
 						</FooterLink>
 						<FooterLink href={link('/help')}>
 							{ctx.i18n.getMessage('company_and_resources.help.help_center', ctx.locale)}
 						</FooterLink>
 						<FooterLink href={link('/press')}>{ctx.i18n.getMessage('footer.press', ctx.locale)}</FooterLink>
-						<FooterLink href="https://docs.fluxer.app">
+						<FooterLink href="https://docs.conclavis.app">
 							{ctx.i18n.getMessage('company_and_resources.docs', ctx.locale)}
 						</FooterLink>
 						<FooterLink href={link('/careers')}>
@@ -162,8 +162,8 @@ export function Footer(props: FooterProps): JSX.Element {
 						title={ctx.i18n.getMessage('footer.connect', ctx.locale)}
 						class="sm:col-span-1 min-[480px]:col-span-2"
 					>
-						<FooterLink href="mailto:press@fluxer.app">press@fluxer.app</FooterLink>
-						<FooterLink href="mailto:support@fluxer.app">support@fluxer.app</FooterLink>
+						<FooterLink href="mailto:press@conclavis.app">press@conclavis.app</FooterLink>
+						<FooterLink href="mailto:support@conclavis.app">support@conclavis.app</FooterLink>
 						<FooterLink href={link('/help/report-bug')}>
 							{ctx.i18n.getMessage('footer.report_a_bug', ctx.locale)}
 						</FooterLink>
@@ -172,7 +172,7 @@ export function Footer(props: FooterProps): JSX.Element {
 
 				<div class="mt-12 pt-8">
 					<p class="body-sm text-white/80">
-						{ctx.i18n.getMessage('footer.fluxer_platform_ab_swedish_limited', ctx.locale)}
+						{ctx.i18n.getMessage('footer.conclavis_platform_ab_swedish_limited', ctx.locale)}
 					</p>
 				</div>
 			</div>

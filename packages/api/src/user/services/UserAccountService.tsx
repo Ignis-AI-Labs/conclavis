@@ -1,65 +1,65 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {SudoVerificationResult} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IConnectionRepository} from '@fluxer/api/src/connection/IConnectionRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import {GuildMemberSearchIndexService} from '@fluxer/api/src/guild/services/member/GuildMemberSearchIndexService';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {KVAccountDeletionQueueService} from '@fluxer/api/src/infrastructure/KVAccountDeletionQueueService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserChannelRepository} from '@fluxer/api/src/user/repositories/IUserChannelRepository';
-import type {IUserRelationshipRepository} from '@fluxer/api/src/user/repositories/IUserRelationshipRepository';
-import type {IUserSettingsRepository} from '@fluxer/api/src/user/repositories/IUserSettingsRepository';
-import {UserAccountLifecycleService} from '@fluxer/api/src/user/services/UserAccountLifecycleService';
-import {UserAccountLookupService} from '@fluxer/api/src/user/services/UserAccountLookupService';
-import {UserAccountNotesService} from '@fluxer/api/src/user/services/UserAccountNotesService';
-import {UserAccountProfileService} from '@fluxer/api/src/user/services/UserAccountProfileService';
-import {UserAccountSecurityService} from '@fluxer/api/src/user/services/UserAccountSecurityService';
-import {UserAccountSettingsService} from '@fluxer/api/src/user/services/UserAccountSettingsService';
-import {UserAccountUpdatePropagator} from '@fluxer/api/src/user/services/UserAccountUpdatePropagator';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import {createPremiumClearPatch} from '@fluxer/api/src/user/UserHelpers';
-import {hasPartialUserFieldsChanged} from '@fluxer/api/src/user/UserMappers';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {SudoVerificationResult} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IConnectionRepository} from '@conclavis/api/src/connection/IConnectionRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import {GuildMemberSearchIndexService} from '@conclavis/api/src/guild/services/member/GuildMemberSearchIndexService';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {KVAccountDeletionQueueService} from '@conclavis/api/src/infrastructure/KVAccountDeletionQueueService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserChannelRepository} from '@conclavis/api/src/user/repositories/IUserChannelRepository';
+import type {IUserRelationshipRepository} from '@conclavis/api/src/user/repositories/IUserRelationshipRepository';
+import type {IUserSettingsRepository} from '@conclavis/api/src/user/repositories/IUserSettingsRepository';
+import {UserAccountLifecycleService} from '@conclavis/api/src/user/services/UserAccountLifecycleService';
+import {UserAccountLookupService} from '@conclavis/api/src/user/services/UserAccountLookupService';
+import {UserAccountNotesService} from '@conclavis/api/src/user/services/UserAccountNotesService';
+import {UserAccountProfileService} from '@conclavis/api/src/user/services/UserAccountProfileService';
+import {UserAccountSecurityService} from '@conclavis/api/src/user/services/UserAccountSecurityService';
+import {UserAccountSettingsService} from '@conclavis/api/src/user/services/UserAccountSettingsService';
+import {UserAccountUpdatePropagator} from '@conclavis/api/src/user/services/UserAccountUpdatePropagator';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import {createPremiumClearPatch} from '@conclavis/api/src/user/UserHelpers';
+import {hasPartialUserFieldsChanged} from '@conclavis/api/src/user/UserMappers';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
 import type {
 	UserGuildSettingsUpdateRequest,
 	UserSettingsUpdateRequest,
 	UserUpdateRequest,
-} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
+} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
 
 interface UpdateUserParams {
 	user: User;

@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createGuildID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {GuildDiscoveryRow} from '@fluxer/api/src/database/types/GuildDiscoveryTypes';
-import {LoginRequired} from '@fluxer/api/src/middleware/AuthMiddleware';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoApp} from '@fluxer/api/src/types/HonoEnv';
-import {Validator} from '@fluxer/api/src/Validator';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {DiscoveryApplicationStatus, DiscoveryCategoryLabels} from '@fluxer/constants/src/DiscoveryConstants';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {DiscoveryDisabledError} from '@fluxer/errors/src/domains/discovery/DiscoveryDisabledError';
-import {DiscoveryNotDiscoverableError} from '@fluxer/errors/src/domains/discovery/DiscoveryNotDiscoverableError';
-import {GuildIdParam} from '@fluxer/schema/src/domains/common/CommonParamSchemas';
+import {createGuildID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {GuildDiscoveryRow} from '@conclavis/api/src/database/types/GuildDiscoveryTypes';
+import {LoginRequired} from '@conclavis/api/src/middleware/AuthMiddleware';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoApp} from '@conclavis/api/src/types/HonoEnv';
+import {Validator} from '@conclavis/api/src/Validator';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {DiscoveryApplicationStatus, DiscoveryCategoryLabels} from '@conclavis/constants/src/DiscoveryConstants';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {DiscoveryDisabledError} from '@conclavis/errors/src/domains/discovery/DiscoveryDisabledError';
+import {DiscoveryNotDiscoverableError} from '@conclavis/errors/src/domains/discovery/DiscoveryNotDiscoverableError';
+import {GuildIdParam} from '@conclavis/schema/src/domains/common/CommonParamSchemas';
 import {
 	DiscoveryApplicationPatchRequest,
 	DiscoveryApplicationRequest,
@@ -40,7 +40,7 @@ import {
 	DiscoveryGuildListResponse,
 	DiscoverySearchQuery,
 	DiscoveryStatusResponse,
-} from '@fluxer/schema/src/domains/guild/GuildDiscoverySchemas';
+} from '@conclavis/schema/src/domains/guild/GuildDiscoverySchemas';
 
 function ensureDiscoveryEnabled(): void {
 	if (!Config.discovery.enabled) {

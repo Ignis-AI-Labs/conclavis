@@ -1,49 +1,49 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AttachmentDecayService} from '@fluxer/api/src/attachment/AttachmentDecayService';
-import type {AttachmentID, ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createMessageID} from '@fluxer/api/src/BrandedTypes';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
-import {getDmChannelIdsForScope} from '@fluxer/api/src/channel/services/message/DmScopeUtils';
-import type {MessageChannelAuthService} from '@fluxer/api/src/channel/services/message/MessageChannelAuthService';
-import {collectMessageAttachments} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {MessageProcessingService} from '@fluxer/api/src/channel/services/message/MessageProcessingService';
-import type {MessageSearchService} from '@fluxer/api/src/channel/services/message/MessageSearchService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {getMessageSearchService} from '@fluxer/api/src/SearchFactory';
-import {buildMessageSearchFilters} from '@fluxer/api/src/search/BuildMessageSearchFilters';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import {recordMessageRetrievalDuration, recordMessageRetrieved} from '@fluxer/api/src/telemetry/MessageTelemetry';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {ChannelTypes, MessageFlags, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import type {MessageSearchRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {MessageSearchResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+import {AttachmentDecayService} from '@conclavis/api/src/attachment/AttachmentDecayService';
+import type {AttachmentID, ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createMessageID} from '@conclavis/api/src/BrandedTypes';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
+import {getDmChannelIdsForScope} from '@conclavis/api/src/channel/services/message/DmScopeUtils';
+import type {MessageChannelAuthService} from '@conclavis/api/src/channel/services/message/MessageChannelAuthService';
+import {collectMessageAttachments} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {MessageProcessingService} from '@conclavis/api/src/channel/services/message/MessageProcessingService';
+import type {MessageSearchService} from '@conclavis/api/src/channel/services/message/MessageSearchService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {getMessageSearchService} from '@conclavis/api/src/SearchFactory';
+import {buildMessageSearchFilters} from '@conclavis/api/src/search/BuildMessageSearchFilters';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import {recordMessageRetrievalDuration, recordMessageRetrieved} from '@conclavis/api/src/telemetry/MessageTelemetry';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {ChannelTypes, MessageFlags, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import type {MessageSearchRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {MessageSearchResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 export class MessageRetrievalService {
 	constructor(
@@ -90,8 +90,8 @@ export class MessageRetrievalService {
 		messageId: MessageID;
 	}): Promise<Message> {
 		return await withBusinessSpan(
-			'fluxer.message.get',
-			'fluxer.messages.retrieved',
+			'conclavis.message.get',
+			'conclavis.messages.retrieved',
 			{channel_id: channelId.toString()},
 			async () => {
 				const authChannel = await this.channelAuthService.getChannelAuthenticated({userId, channelId});
@@ -129,8 +129,8 @@ export class MessageRetrievalService {
 	}): Promise<Array<Message>> {
 		const startTime = Date.now();
 		return await withBusinessSpan(
-			'fluxer.messages.list',
-			'fluxer.messages.listed',
+			'conclavis.messages.list',
+			'conclavis.messages.listed',
 			{channel_id: channelId.toString()},
 			async () => {
 				const authChannel = await this.channelAuthService.getChannelAuthenticated({userId, channelId});

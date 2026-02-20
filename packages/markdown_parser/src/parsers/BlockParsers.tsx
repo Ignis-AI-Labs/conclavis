@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Parser} from '@fluxer/markdown_parser/src/parser/Parser';
-import * as InlineParsers from '@fluxer/markdown_parser/src/parsers/InlineParsers';
-import * as ListParsers from '@fluxer/markdown_parser/src/parsers/ListParsers';
-import * as TableParsers from '@fluxer/markdown_parser/src/parsers/TableParsers';
-import {AlertType, NodeType, ParserFlags} from '@fluxer/markdown_parser/src/types/Enums';
-import {MAX_AST_NODES, MAX_LINE_LENGTH} from '@fluxer/markdown_parser/src/types/MarkdownConstants';
+import {Parser} from '@conclavis/markdown_parser/src/parser/Parser';
+import * as InlineParsers from '@conclavis/markdown_parser/src/parsers/InlineParsers';
+import * as ListParsers from '@conclavis/markdown_parser/src/parsers/ListParsers';
+import * as TableParsers from '@conclavis/markdown_parser/src/parsers/TableParsers';
+import {AlertType, NodeType, ParserFlags} from '@conclavis/markdown_parser/src/types/Enums';
+import {MAX_AST_NODES, MAX_LINE_LENGTH} from '@conclavis/markdown_parser/src/types/MarkdownConstants';
 import type {
 	AlertNode,
 	CodeBlockNode,
@@ -31,8 +31,8 @@ import type {
 	SpoilerNode,
 	SubtextNode,
 	TextNode,
-} from '@fluxer/markdown_parser/src/types/Nodes';
-import {flattenChildren} from '@fluxer/markdown_parser/src/utils/AstUtils';
+} from '@conclavis/markdown_parser/src/types/Nodes';
+import {flattenChildren} from '@conclavis/markdown_parser/src/utils/AstUtils';
 
 const ALERT_PATTERN = /^\[!([A-Z]+)\]\s*\n?/;
 

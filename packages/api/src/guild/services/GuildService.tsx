@@ -1,92 +1,92 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, EmojiID, GuildID, InviteCode, RoleID, StickerID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createUserID, createWebhookID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {GuildAuditLogChange} from '@fluxer/api/src/guild/GuildAuditLogTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {GuildChannelService} from '@fluxer/api/src/guild/services/GuildChannelService';
-import {GuildContentService} from '@fluxer/api/src/guild/services/GuildContentService';
-import {GuildDataService} from '@fluxer/api/src/guild/services/GuildDataService';
-import {GuildMemberService} from '@fluxer/api/src/guild/services/GuildMemberService';
-import {GuildModerationService} from '@fluxer/api/src/guild/services/GuildModerationService';
-import {GuildRoleService} from '@fluxer/api/src/guild/services/GuildRoleService';
-import {GuildSearchService} from '@fluxer/api/src/guild/services/GuildSearchService';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IAssetDeletionQueue} from '@fluxer/api/src/infrastructure/IAssetDeletionQueue';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import type {GuildAuditLog} from '@fluxer/api/src/models/GuildAuditLog';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {User} from '@fluxer/api/src/models/User';
-import type {Webhook} from '@fluxer/api/src/models/Webhook';
-import type {GuildManagedTraitService} from '@fluxer/api/src/traits/GuildManagedTraitService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {getCachedUserPartialResponses} from '@fluxer/api/src/user/UserCacheHelpers';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {ChannelCreateRequest} from '@fluxer/schema/src/domains/channel/ChannelRequestSchemas';
-import type {ChannelResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
+import type {ChannelID, EmojiID, GuildID, InviteCode, RoleID, StickerID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createUserID, createWebhookID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {GuildAuditLogChange} from '@conclavis/api/src/guild/GuildAuditLogTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {GuildChannelService} from '@conclavis/api/src/guild/services/GuildChannelService';
+import {GuildContentService} from '@conclavis/api/src/guild/services/GuildContentService';
+import {GuildDataService} from '@conclavis/api/src/guild/services/GuildDataService';
+import {GuildMemberService} from '@conclavis/api/src/guild/services/GuildMemberService';
+import {GuildModerationService} from '@conclavis/api/src/guild/services/GuildModerationService';
+import {GuildRoleService} from '@conclavis/api/src/guild/services/GuildRoleService';
+import {GuildSearchService} from '@conclavis/api/src/guild/services/GuildSearchService';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IAssetDeletionQueue} from '@conclavis/api/src/infrastructure/IAssetDeletionQueue';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import type {GuildAuditLog} from '@conclavis/api/src/models/GuildAuditLog';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {User} from '@conclavis/api/src/models/User';
+import type {Webhook} from '@conclavis/api/src/models/Webhook';
+import type {GuildManagedTraitService} from '@conclavis/api/src/traits/GuildManagedTraitService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {getCachedUserPartialResponses} from '@conclavis/api/src/user/UserCacheHelpers';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {ChannelCreateRequest} from '@conclavis/schema/src/domains/channel/ChannelRequestSchemas';
+import type {ChannelResponse} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
 import type {
 	GuildEmojiResponse,
 	GuildEmojiWithUserResponse,
 	GuildStickerResponse,
 	GuildStickerWithUserResponse,
-} from '@fluxer/schema/src/domains/guild/GuildEmojiSchemas';
-import type {GuildBanResponse, GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildEmojiSchemas';
+import type {GuildBanResponse, GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
 import type {
 	GuildCreateRequest,
 	GuildMemberUpdateRequest,
 	GuildRoleCreateRequest,
 	GuildRoleUpdateRequest,
 	GuildUpdateRequest,
-} from '@fluxer/schema/src/domains/guild/GuildRequestSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildRequestSchemas';
 import type {
 	GuildPartialResponse,
 	GuildResponse,
 	GuildVanityURLResponse,
-} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import type {GuildRoleResponse} from '@fluxer/schema/src/domains/guild/GuildRoleSchemas';
-import type {MessageSearchRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {MessageSearchResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import type {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import type {GuildRoleResponse} from '@conclavis/schema/src/domains/guild/GuildRoleSchemas';
+import type {MessageSearchRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {MessageSearchResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import type {UserPartialResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 interface AuditLogOptions {
 	channel_id?: string;
@@ -432,14 +432,14 @@ export class GuildService {
 		if ('communication_disabled_until' in params.data && params.data.communication_disabled_until !== undefined) {
 			if (params.data.communication_disabled_until === null) {
 				getMetricsService().counter({
-					name: 'fluxer.timeouts.removed',
+					name: 'conclavis.timeouts.removed',
 					dimensions: {
 						guild_id: params.guildId.toString(),
 					},
 				});
 			} else {
 				getMetricsService().counter({
-					name: 'fluxer.timeouts.added',
+					name: 'conclavis.timeouts.added',
 					dimensions: {
 						guild_id: params.guildId.toString(),
 					},
@@ -564,7 +564,7 @@ export class GuildService {
 		}
 
 		getMetricsService().counter({
-			name: 'fluxer.guild_bans.created',
+			name: 'conclavis.guild_bans.created',
 			dimensions: {
 				guild_id: params.guildId.toString(),
 				reason_type: reasonType,
@@ -580,7 +580,7 @@ export class GuildService {
 		await this.moderation.unbanMember(params, auditLogReason);
 
 		getMetricsService().counter({
-			name: 'fluxer.guild_bans.deleted',
+			name: 'conclavis.guild_bans.deleted',
 			dimensions: {
 				guild_id: params.guildId.toString(),
 				reason_type: auditLogReason ? 'provided' : 'none',
@@ -624,7 +624,7 @@ export class GuildService {
 	): Promise<GuildEmojiResponse> {
 		const emoji = await this.content.createEmoji(params, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.emoji.created',
+			name: 'conclavis.emoji.created',
 			value: 1,
 			dimensions: {
 				guild_id: params.guildId.toString(),
@@ -645,7 +645,7 @@ export class GuildService {
 
 		for (const emoji of result.success) {
 			getMetricsService().counter({
-				name: 'fluxer.emoji.created',
+				name: 'conclavis.emoji.created',
 				value: 1,
 				dimensions: {
 					guild_id: params.guildId.toString(),
@@ -663,7 +663,7 @@ export class GuildService {
 	): Promise<GuildEmojiResponse> {
 		const emoji = await this.content.updateEmoji(params, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.emoji.updated',
+			name: 'conclavis.emoji.updated',
 			value: 1,
 			dimensions: {
 				guild_id: params.guildId.toString(),
@@ -679,7 +679,7 @@ export class GuildService {
 	): Promise<void> {
 		await this.content.deleteEmoji(params, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.emoji.deleted',
+			name: 'conclavis.emoji.deleted',
 			value: 1,
 			dimensions: {
 				guild_id: params.guildId.toString(),
@@ -717,7 +717,7 @@ export class GuildService {
 	): Promise<GuildStickerResponse> {
 		const sticker = await this.content.createSticker(params, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.stickers.created',
+			name: 'conclavis.stickers.created',
 			value: 1,
 			dimensions: {
 				guild_id: params.guildId.toString(),
@@ -741,7 +741,7 @@ export class GuildService {
 
 		for (const _ of result.success) {
 			getMetricsService().counter({
-				name: 'fluxer.stickers.created',
+				name: 'conclavis.stickers.created',
 				value: 1,
 				dimensions: {
 					guild_id: params.guildId.toString(),
@@ -772,7 +772,7 @@ export class GuildService {
 	): Promise<void> {
 		await this.content.deleteSticker(params, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.stickers.deleted',
+			name: 'conclavis.stickers.deleted',
 			value: 1,
 			dimensions: {
 				guild_id: params.guildId.toString(),
@@ -926,7 +926,7 @@ export class GuildService {
 		const webhooks = this.buildAuditLogWebhookResponses(webhookRecords.webhooks);
 
 		getMetricsService().counter({
-			name: 'fluxer.audit_logs.queries',
+			name: 'conclavis.audit_logs.queries',
 			dimensions: {
 				action_type: actionType?.toString() ?? 'all',
 				user_id: filterUserId?.toString() ?? 'none',

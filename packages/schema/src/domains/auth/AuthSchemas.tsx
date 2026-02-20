@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
 	createNamedStringLiteralUnion,
 	createStringType,
 	SnowflakeStringType,
-} from '@fluxer/schema/src/primitives/SchemaPrimitives';
+} from '@conclavis/schema/src/primitives/SchemaPrimitives';
 import {
 	EmailType,
 	GlobalNameType,
 	PasswordType,
 	PhoneNumberType,
 	UsernameType,
-} from '@fluxer/schema/src/primitives/UserValidators';
+} from '@conclavis/schema/src/primitives/UserValidators';
 import type {
 	AuthenticationResponseJSON,
 	PublicKeyCredentialCreationOptionsJSON,
@@ -370,3 +370,62 @@ export const SudoMfaMethodsResponse = z.object({
 	has_mfa: z.boolean().describe('Whether any MFA method is enabled'),
 });
 export type SudoMfaMethodsResponse = z.infer<typeof SudoMfaMethodsResponse>;
+
+// Wallet Authentication (SIWE / EIP-4361)
+
+export const WalletChallengeRequest = z.object({
+	address: createStringType(1, 100).describe('The wallet address to authenticate (e.g. 0x...)'),
+});
+export type WalletChallengeRequest = z.infer<typeof WalletChallengeRequest>;
+
+export const WalletChallengeResponse = z.object({
+	message: z.string().describe('The SIWE message to sign'),
+	nonce: z.string().describe('The nonce for the challenge'),
+});
+export type WalletChallengeResponse = z.infer<typeof WalletChallengeResponse>;
+
+export const WalletAuthenticateRequest = z.object({
+	message: z.string().describe('The SIWE message that was signed'),
+	signature: createStringType(1, 500).describe('The wallet signature (hex-encoded)'),
+});
+export type WalletAuthenticateRequest = z.infer<typeof WalletAuthenticateRequest>;
+
+export const WalletAuthenticateResponse = z.union([
+	z.object({
+		token: z.string().describe('Authentication token'),
+		user_id: z.string().describe('The authenticated user ID'),
+	}),
+	z.object({
+		wallet_ticket: z.string().describe('Ticket for completing registration'),
+		address: z.string().describe('The verified wallet address'),
+		is_new: z.literal(true).describe('Indicates a new user needs to register'),
+	}),
+]);
+export type WalletAuthenticateResponse = z.infer<typeof WalletAuthenticateResponse>;
+
+export const WalletRegisterRequest = z.object({
+	wallet_ticket: createStringType(1, 200).describe('The wallet ticket from the authenticate response'),
+	username: UsernameType.describe('Desired username'),
+	global_name: GlobalNameType.nullish().describe('Display name'),
+	date_of_birth: createStringType(1, 20).describe('Date of birth (YYYY-MM-DD)'),
+	consent: z.boolean().describe('Whether the user consents to the terms of service'),
+});
+export type WalletRegisterRequest = z.infer<typeof WalletRegisterRequest>;
+
+export const WalletCredentialResponse = z.object({
+	wallet_address: z.string().describe('The checksummed wallet address'),
+	chain_type: z.string().describe('The blockchain type (e.g. ethereum)'),
+	label: z.string().describe('User-assigned label for this wallet'),
+	created_at: z.string().describe('When the wallet was linked'),
+	last_used_at: z.string().nullish().describe('When the wallet was last used to authenticate'),
+});
+export type WalletCredentialResponse = z.infer<typeof WalletCredentialResponse>;
+
+export const WalletLinkRequest = z
+	.object({
+		message: z.string().describe('The SIWE message that was signed'),
+		signature: createStringType(1, 500).describe('The wallet signature'),
+		label: createStringType(1, 100).optional().describe('Label for this wallet'),
+	})
+	.merge(SudoVerificationSchema);
+export type WalletLinkRequest = z.infer<typeof WalletLinkRequest>;

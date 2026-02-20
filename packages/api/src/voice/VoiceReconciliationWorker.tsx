@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IMetricsService} from '@fluxer/api/src/infrastructure/IMetricsService';
-import {parseParticipantIdentity, parseRoomName} from '@fluxer/api/src/infrastructure/VoiceRoomContext';
-import type {VoiceRoomStore} from '@fluxer/api/src/infrastructure/VoiceRoomStore';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
+import type {ChannelID, GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IMetricsService} from '@conclavis/api/src/infrastructure/IMetricsService';
+import {parseParticipantIdentity, parseRoomName} from '@conclavis/api/src/infrastructure/VoiceRoomContext';
+import type {VoiceRoomStore} from '@conclavis/api/src/infrastructure/VoiceRoomStore';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
 
 interface GatewayVoiceStateEntry {
 	readonly connectionId: string;
@@ -142,13 +142,13 @@ export class VoiceReconciliationWorker {
 
 		const durationMs = Date.now() - startTime;
 
-		this.metricsService.gauge({name: 'fluxer.voice.reconcile.rooms_checked', value: roomsChecked});
-		this.metricsService.counter({name: 'fluxer.voice.reconcile.livekit_only_confirmed', value: totalConfirmed});
-		this.metricsService.counter({name: 'fluxer.voice.reconcile.livekit_only_disconnected', value: totalDisconnected});
-		this.metricsService.counter({name: 'fluxer.voice.reconcile.gateway_only_removed', value: totalGatewayRemoved});
-		this.metricsService.gauge({name: 'fluxer.voice.reconcile.consistent', value: totalConsistent});
-		this.metricsService.counter({name: 'fluxer.voice.reconcile.errors', value: totalErrors});
-		this.metricsService.histogram({name: 'fluxer.voice.reconcile.sweep_duration', valueMs: durationMs});
+		this.metricsService.gauge({name: 'conclavis.voice.reconcile.rooms_checked', value: roomsChecked});
+		this.metricsService.counter({name: 'conclavis.voice.reconcile.livekit_only_confirmed', value: totalConfirmed});
+		this.metricsService.counter({name: 'conclavis.voice.reconcile.livekit_only_disconnected', value: totalDisconnected});
+		this.metricsService.counter({name: 'conclavis.voice.reconcile.gateway_only_removed', value: totalGatewayRemoved});
+		this.metricsService.gauge({name: 'conclavis.voice.reconcile.consistent', value: totalConsistent});
+		this.metricsService.counter({name: 'conclavis.voice.reconcile.errors', value: totalErrors});
+		this.metricsService.histogram({name: 'conclavis.voice.reconcile.sweep_duration', valueMs: durationMs});
 
 		this.logger.info(
 			{

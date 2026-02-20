@@ -1,85 +1,85 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, RoleID, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {ChannelID, GuildID, RoleID, UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	createChannelID,
 	createGuildID,
 	createMessageID,
 	createStickerID,
 	createUserID,
-} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {AttachmentRequestData, AttachmentToProcess} from '@fluxer/api/src/channel/AttachmentDTOs';
-import type {MessageRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
-import type {MessageChannelAuthService} from '@fluxer/api/src/channel/services/message/MessageChannelAuthService';
-import type {MessageDispatchService} from '@fluxer/api/src/channel/services/message/MessageDispatchService';
-import type {MessageEmbedAttachmentResolver} from '@fluxer/api/src/channel/services/message/MessageEmbedAttachmentResolver';
+} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {AttachmentRequestData, AttachmentToProcess} from '@conclavis/api/src/channel/AttachmentDTOs';
+import type {MessageRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
+import type {MessageChannelAuthService} from '@conclavis/api/src/channel/services/message/MessageChannelAuthService';
+import type {MessageDispatchService} from '@conclavis/api/src/channel/services/message/MessageDispatchService';
+import type {MessageEmbedAttachmentResolver} from '@conclavis/api/src/channel/services/message/MessageEmbedAttachmentResolver';
 import {
 	createMessageSnapshotsForForward,
 	isOperationDisabled,
 	isPersonalNotesChannel,
-} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {MessageMentionService} from '@fluxer/api/src/channel/services/message/MessageMentionService';
-import type {MessageOperationsHelpers} from '@fluxer/api/src/channel/services/message/MessageOperationsHelpers';
-import type {MessagePersistenceService} from '@fluxer/api/src/channel/services/message/MessagePersistenceService';
-import type {MessageProcessingService} from '@fluxer/api/src/channel/services/message/MessageProcessingService';
-import type {MessageSearchService} from '@fluxer/api/src/channel/services/message/MessageSearchService';
-import type {MessageValidationService} from '@fluxer/api/src/channel/services/message/MessageValidationService';
-import {SYSTEM_USER_ID} from '@fluxer/api/src/constants/Core';
-import type {MessageAttachment, MessageReference} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IFavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/IFavoriteMemeRepository';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {MessageSnapshot} from '@fluxer/api/src/models/MessageSnapshot';
-import type {User} from '@fluxer/api/src/models/User';
-import type {Webhook} from '@fluxer/api/src/models/Webhook';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import {recordMessageSendDuration, recordMessageSent} from '@fluxer/api/src/telemetry/MessageTelemetry';
+} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {MessageMentionService} from '@conclavis/api/src/channel/services/message/MessageMentionService';
+import type {MessageOperationsHelpers} from '@conclavis/api/src/channel/services/message/MessageOperationsHelpers';
+import type {MessagePersistenceService} from '@conclavis/api/src/channel/services/message/MessagePersistenceService';
+import type {MessageProcessingService} from '@conclavis/api/src/channel/services/message/MessageProcessingService';
+import type {MessageSearchService} from '@conclavis/api/src/channel/services/message/MessageSearchService';
+import type {MessageValidationService} from '@conclavis/api/src/channel/services/message/MessageValidationService';
+import {SYSTEM_USER_ID} from '@conclavis/api/src/constants/Core';
+import type {MessageAttachment, MessageReference} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IFavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/IFavoriteMemeRepository';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {MessageSnapshot} from '@conclavis/api/src/models/MessageSnapshot';
+import type {User} from '@conclavis/api/src/models/User';
+import type {Webhook} from '@conclavis/api/src/models/Webhook';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import {recordMessageSendDuration, recordMessageSent} from '@conclavis/api/src/telemetry/MessageTelemetry';
 import {
 	ChannelTypes,
 	MessageReferenceTypes,
 	MessageTypes,
 	Permissions,
 	SENDABLE_MESSAGE_FLAGS,
-} from '@fluxer/constants/src/ChannelConstants';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {CannotExecuteOnDmError} from '@fluxer/errors/src/domains/core/CannotExecuteOnDmError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {SlowmodeRateLimitError} from '@fluxer/errors/src/domains/core/SlowmodeRateLimitError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/constants/src/ChannelConstants';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {CannotExecuteOnDmError} from '@conclavis/errors/src/domains/core/CannotExecuteOnDmError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {SlowmodeRateLimitError} from '@conclavis/errors/src/domains/core/SlowmodeRateLimitError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 interface MessageSendServiceDeps {
 	channelRepository: IChannelRepositoryAggregate;
@@ -663,8 +663,8 @@ export class MessageSendService {
 		requestCache: RequestCache;
 	}): Promise<Message> {
 		return await withBusinessSpan(
-			'fluxer.message.send',
-			'fluxer.messages.sent',
+			'conclavis.message.send',
+			'conclavis.messages.sent',
 			{channel_id: channelId.toString()},
 			() => this.performSendMessage({user, channelId, data, requestCache}),
 		);

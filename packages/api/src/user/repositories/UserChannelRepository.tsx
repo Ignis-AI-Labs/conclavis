@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	BatchBuilder,
 	deleteOneOrMany,
@@ -25,17 +25,17 @@ import {
 	fetchManyInChunks,
 	fetchOne,
 	upsertOne,
-} from '@fluxer/api/src/database/Cassandra';
-import type {ChannelRow, DmStateRow, PrivateChannelRow} from '@fluxer/api/src/database/types/ChannelTypes';
-import {Channel} from '@fluxer/api/src/models/Channel';
-import {Channels, DmStates, PinnedDms, PrivateChannels, ReadStates, UserDmHistory} from '@fluxer/api/src/Tables';
+} from '@conclavis/api/src/database/Cassandra';
+import type {ChannelRow, DmStateRow, PrivateChannelRow} from '@conclavis/api/src/database/types/ChannelTypes';
+import {Channel} from '@conclavis/api/src/models/Channel';
+import {Channels, DmStates, PinnedDms, PrivateChannels, ReadStates, UserDmHistory} from '@conclavis/api/src/Tables';
 import type {
 	HistoricalDmChannelSummary,
 	IUserChannelRepository,
 	ListHistoricalDmChannelOptions,
 	PrivateChannelSummary,
-} from '@fluxer/api/src/user/repositories/IUserChannelRepository';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
+} from '@conclavis/api/src/user/repositories/IUserChannelRepository';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
 
 interface PinnedDmRow {
 	user_id: UserID;

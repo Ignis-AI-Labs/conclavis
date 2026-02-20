@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {mapUserToAdminResponse} from '@fluxer/api/src/admin/models/UserTypes';
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import type {AdminUserUpdatePropagator} from '@fluxer/api/src/admin/services/AdminUserUpdatePropagator';
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import {createPasswordResetToken, createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import {getIpAddressReverse, getLocationLabelFromIp} from '@fluxer/api/src/utils/IpUtils';
-import {resolveSessionClientInfo} from '@fluxer/api/src/utils/UserAgentUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {ServiceUnavailableError} from '@fluxer/errors/src/domains/core/ServiceUnavailableError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import {mapUserToAdminResponse} from '@conclavis/api/src/admin/models/UserTypes';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import type {AdminUserUpdatePropagator} from '@conclavis/api/src/admin/services/AdminUserUpdatePropagator';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import {createPasswordResetToken, createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import {getIpAddressReverse, getLocationLabelFromIp} from '@conclavis/api/src/utils/IpUtils';
+import {resolveSessionClientInfo} from '@conclavis/api/src/utils/UserAgentUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {ServiceUnavailableError} from '@conclavis/errors/src/domains/core/ServiceUnavailableError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 import type {
 	BulkUpdateUserFlagsRequest,
 	DeleteWebAuthnCredentialRequest,
@@ -48,8 +48,8 @@ import type {
 	TerminateSessionsRequest,
 	UnlinkPhoneRequest,
 	UpdateSuspiciousActivityFlagsRequest,
-} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import type {WebAuthnCredentialListResponse} from '@fluxer/schema/src/domains/auth/AuthSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import type {WebAuthnCredentialListResponse} from '@conclavis/schema/src/domains/auth/AuthSchemas';
 
 interface AdminUserSecurityServiceDeps {
 	userRepository: IUserRepository;

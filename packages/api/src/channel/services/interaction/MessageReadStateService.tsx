@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
-import {MessageInteractionBase} from '@fluxer/api/src/channel/services/interaction/MessageInteractionBase';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
+import {MessageInteractionBase} from '@conclavis/api/src/channel/services/interaction/MessageInteractionBase';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
 
 export class MessageReadStateService extends MessageInteractionBase {
 	constructor(

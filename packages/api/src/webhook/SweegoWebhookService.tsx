@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GatewayDispatchEvent} from '@fluxer/api/src/constants/Gateway';
-import type {UserRow} from '@fluxer/api/src/database/types/UserTypes';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import {mapUserToPrivateResponse} from '@fluxer/api/src/user/UserMappers';
-import {SuspiciousActivityFlags} from '@fluxer/constants/src/UserConstants';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GatewayDispatchEvent} from '@conclavis/api/src/constants/Gateway';
+import type {UserRow} from '@conclavis/api/src/database/types/UserTypes';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import {mapUserToPrivateResponse} from '@conclavis/api/src/user/UserMappers';
+import {SuspiciousActivityFlags} from '@conclavis/constants/src/UserConstants';
 
 export interface ISweegoUserRepository {
 	findByEmail(email: string): Promise<User | null>;
@@ -97,14 +97,14 @@ export class SweegoWebhookService {
 
 		if (secret) {
 			if (!webhookId || !timestamp || !signature) {
-				getMetricsService().counter({name: 'fluxer.sweego.webhooks.rejected', value: 1});
+				getMetricsService().counter({name: 'conclavis.sweego.webhooks.rejected', value: 1});
 				Logger.warn('Sweego webhook missing signature headers');
 				return {status: 401, body: 'Missing signature headers'};
 			}
 
 			const isValid = this.verifySignature(body, webhookId, timestamp, signature, secret);
 			if (!isValid) {
-				getMetricsService().counter({name: 'fluxer.sweego.webhooks.rejected', value: 1});
+				getMetricsService().counter({name: 'conclavis.sweego.webhooks.rejected', value: 1});
 				Logger.warn('Sweego webhook signature verification failed');
 				return {status: 401, body: 'Invalid signature'};
 			}
@@ -114,13 +114,13 @@ export class SweegoWebhookService {
 		try {
 			event = JSON.parse(body) as SweegoEvent;
 		} catch (parseError) {
-			getMetricsService().counter({name: 'fluxer.sweego.webhooks.invalid_json', value: 1});
+			getMetricsService().counter({name: 'conclavis.sweego.webhooks.invalid_json', value: 1});
 			Logger.error({parseError, body: body.slice(0, 1000)}, 'Failed to parse Sweego webhook JSON body');
 			return {status: 400, body: 'Invalid JSON'};
 		}
 
 		await this.processEvent(event);
-		getMetricsService().counter({name: 'fluxer.sweego.webhooks.processed', value: 1});
+		getMetricsService().counter({name: 'conclavis.sweego.webhooks.processed', value: 1});
 
 		return {status: 200, body: null};
 	}

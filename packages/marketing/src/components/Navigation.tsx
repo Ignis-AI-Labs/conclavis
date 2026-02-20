@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {BlueskyIcon} from '@fluxer/marketing/src/components/icons/BlueskyIcon';
-import {DownloadIcon} from '@fluxer/marketing/src/components/icons/DownloadIcon';
-import {FluxerLogoWordmarkIcon} from '@fluxer/marketing/src/components/icons/FluxerLogoWordmarkIcon';
-import {GithubIcon} from '@fluxer/marketing/src/components/icons/GithubIcon';
-import {MenuIcon} from '@fluxer/marketing/src/components/icons/MenuIcon';
-import {RssIcon} from '@fluxer/marketing/src/components/icons/RssIcon';
-import {TranslateIcon} from '@fluxer/marketing/src/components/icons/TranslateIcon';
-import {XIcon} from '@fluxer/marketing/src/components/icons/XIcon';
-import {LocaleSelectorTrigger} from '@fluxer/marketing/src/components/LocaleSelector';
-import {MarketingButton} from '@fluxer/marketing/src/components/MarketingButton';
-import {getPlatformDownloadInfo} from '@fluxer/marketing/src/components/PlatformDownloadButton';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {href} from '@fluxer/marketing/src/UrlUtils';
+import {BlueskyIcon} from '@conclavis/marketing/src/components/icons/BlueskyIcon';
+import {DownloadIcon} from '@conclavis/marketing/src/components/icons/DownloadIcon';
+import {ConclavisLogoWordmarkIcon} from '@conclavis/marketing/src/components/icons/ConclavisLogoWordmarkIcon';
+import {GithubIcon} from '@conclavis/marketing/src/components/icons/GithubIcon';
+import {MenuIcon} from '@conclavis/marketing/src/components/icons/MenuIcon';
+import {RssIcon} from '@conclavis/marketing/src/components/icons/RssIcon';
+import {TranslateIcon} from '@conclavis/marketing/src/components/icons/TranslateIcon';
+import {XIcon} from '@conclavis/marketing/src/components/icons/XIcon';
+import {LocaleSelectorTrigger} from '@conclavis/marketing/src/components/LocaleSelector';
+import {MarketingButton} from '@conclavis/marketing/src/components/MarketingButton';
+import {getPlatformDownloadInfo} from '@conclavis/marketing/src/components/PlatformDownloadButton';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {href} from '@conclavis/marketing/src/UrlUtils';
 import type {Context} from 'hono';
 
 interface NavigationProps {
@@ -56,7 +56,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 								class="relative z-10 flex shrink-0 items-center transition-opacity hover:opacity-80"
 								aria-label={ctx.i18n.getMessage('navigation.go_home', ctx.locale)}
 							>
-								<FluxerLogoWordmarkIcon class="h-8 text-[#4641D9] md:h-9" />
+								<ConclavisLogoWordmarkIcon class="h-8 text-[#4641D9] md:h-9" />
 								<span class="absolute right-0 -bottom-1.5 whitespace-nowrap rounded-full border border-white bg-[#4641D9] px-1.5 py-0.5 font-bold text-[8px] text-white leading-none">
 									{ctx.i18n.getMessage('beta_and_access.public_beta', ctx.locale)}
 								</span>
@@ -81,13 +81,13 @@ export function Navigation(props: NavigationProps): JSX.Element {
 									{ctx.i18n.getMessage('company_and_resources.help.label', ctx.locale)}
 								</a>
 								<a
-									href="https://docs.fluxer.app"
+									href="https://docs.conclavis.app"
 									class="body-lg font-semibold text-gray-900/90 transition-colors hover:text-gray-900"
 								>
 									{ctx.i18n.getMessage('company_and_resources.docs', ctx.locale)}
 								</a>
 								<a
-									href="https://blog.fluxer.app"
+									href="https://blog.conclavis.app"
 									class="body-lg font-semibold text-gray-900/90 transition-colors hover:text-gray-900"
 								>
 									{ctx.i18n.getMessage('company_and_resources.blog', ctx.locale)}
@@ -102,7 +102,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 						</div>
 						<div class="flex items-center gap-1 xl:gap-2">
 							<a
-								href="https://bsky.app/profile/fluxer.app"
+								href="https://bsky.app/profile/conclavis.app"
 								class="hidden items-center rounded-lg p-2 text-[#4641D9] transition-colors hover:bg-gray-100 hover:text-[#3d38c7] lg:flex"
 								target="_blank"
 								rel="noopener noreferrer"
@@ -111,7 +111,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 								<BlueskyIcon class="h-5 w-5" />
 							</a>
 							<a
-								href="https://github.com/fluxerapp/fluxer"
+								href="https://github.com/conclavisapp/conclavis"
 								class="hidden items-center rounded-lg p-2 text-[#4641D9] transition-colors hover:bg-gray-100 hover:text-[#3d38c7] lg:flex"
 								target="_blank"
 								rel="noopener noreferrer"
@@ -120,7 +120,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 								<GithubIcon class="h-5 w-5" />
 							</a>
 							<a
-								href="https://blog.fluxer.app/rss/"
+								href="https://blog.conclavis.app/rss/"
 								class="marketing-nav-rss hidden items-center rounded-lg p-2 text-[#4641D9] transition-colors hover:bg-gray-100 hover:text-[#3d38c7] xl:flex"
 								target="_blank"
 								rel="noopener noreferrer"
@@ -137,7 +137,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 								size="medium"
 								class="ml-2 hidden whitespace-nowrap lg:inline-flex lg:px-4 lg:py-2 lg:text-sm xl:px-6 xl:py-3 xl:text-base"
 							>
-								{ctx.i18n.getMessage('app.open.open_fluxer', ctx.locale)}
+								{ctx.i18n.getMessage('app.open.open_conclavis', ctx.locale)}
 							</MarketingButton>
 							<label
 								for="nav-toggle"
@@ -165,7 +165,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 							class="flex items-center gap-3 rounded-xl px-2 py-1 transition-colors hover:bg-gray-50"
 							aria-label={ctx.i18n.getMessage('navigation.go_home', ctx.locale)}
 						>
-							<FluxerLogoWordmarkIcon class="h-7 text-[#4641D9]" />
+							<ConclavisLogoWordmarkIcon class="h-7 text-[#4641D9]" />
 						</a>
 						<label for="nav-toggle" class="cursor-pointer rounded-lg p-2 transition-colors hover:bg-gray-100">
 							<XIcon class="h-6 w-6 text-gray-900" />
@@ -210,13 +210,13 @@ export function Navigation(props: NavigationProps): JSX.Element {
 										{ctx.i18n.getMessage('company_and_resources.help.help_center', ctx.locale)}
 									</a>
 									<a
-										href="https://docs.fluxer.app"
+										href="https://docs.conclavis.app"
 										class="rounded-lg py-2.5 pr-3 pl-0 font-semibold text-base text-gray-900 transition-colors hover:bg-gray-100"
 									>
 										{ctx.i18n.getMessage('company_and_resources.docs', ctx.locale)}
 									</a>
 									<a
-										href="https://blog.fluxer.app"
+										href="https://blog.conclavis.app"
 										class="flex items-center gap-2 rounded-lg py-2.5 pr-3 pl-0 font-semibold text-base text-gray-900 transition-colors hover:bg-gray-100"
 									>
 										{ctx.i18n.getMessage('company_and_resources.blog', ctx.locale)}
@@ -236,7 +236,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 								</p>
 								<div class="flex flex-col gap-1">
 									<a
-										href="https://bsky.app/profile/fluxer.app"
+										href="https://bsky.app/profile/conclavis.app"
 										class="rounded-lg py-2.5 pr-3 pl-0 font-semibold text-base text-gray-900 transition-colors hover:bg-gray-100"
 										target="_blank"
 										rel="noopener noreferrer"
@@ -244,7 +244,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 										{ctx.i18n.getMessage('social_and_feeds.bluesky.label', ctx.locale)}
 									</a>
 									<a
-										href="https://github.com/fluxerapp/fluxer"
+										href="https://github.com/conclavisapp/conclavis"
 										class="rounded-lg py-2.5 pr-3 pl-0 font-semibold text-base text-gray-900 transition-colors hover:bg-gray-100"
 										target="_blank"
 										rel="noopener noreferrer"
@@ -301,7 +301,7 @@ export function Navigation(props: NavigationProps): JSX.Element {
 							size="medium"
 							class="flex w-full items-center justify-center px-5 py-3"
 						>
-							{ctx.i18n.getMessage('app.open.open_fluxer', ctx.locale)}
+							{ctx.i18n.getMessage('app.open.open_conclavis', ctx.locale)}
 						</MarketingButton>
 					</div>
 				</div>

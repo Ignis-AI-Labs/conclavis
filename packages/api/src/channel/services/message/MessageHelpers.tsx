@@ -1,47 +1,47 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AttachmentID, ChannelID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createAttachmentID, userIdToChannelId} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
+import type {AttachmentID, ChannelID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createAttachmentID, userIdToChannelId} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
 import type {
 	MessageSnapshot as CassandraMessageSnapshot,
 	MessageAttachment,
-} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import {Attachment} from '@fluxer/api/src/models/Attachment';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {MessageSnapshot as MessageSnapshotModel} from '@fluxer/api/src/models/MessageSnapshot';
-import type {User} from '@fluxer/api/src/models/User';
-import {MessageFlags} from '@fluxer/constants/src/ChannelConstants';
-import {ATTACHMENT_MAX_SIZE_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {FileSizeTooLargeError} from '@fluxer/errors/src/domains/core/FileSizeTooLargeError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {getContentTypeFromFilename} from '@fluxer/mime_utils/src/ContentTypeUtils';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import {Attachment} from '@conclavis/api/src/models/Attachment';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {MessageSnapshot as MessageSnapshotModel} from '@conclavis/api/src/models/MessageSnapshot';
+import type {User} from '@conclavis/api/src/models/User';
+import {MessageFlags} from '@conclavis/constants/src/ChannelConstants';
+import {ATTACHMENT_MAX_SIZE_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {FileSizeTooLargeError} from '@conclavis/errors/src/domains/core/FileSizeTooLargeError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {getContentTypeFromFilename} from '@conclavis/mime_utils/src/ContentTypeUtils';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 import {seconds} from 'itty-time';
 
 export const MESSAGE_NONCE_TTL = seconds('5 minutes');

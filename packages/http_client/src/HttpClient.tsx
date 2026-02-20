@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {HttpStatus, REDIRECT_STATUS_CODES} from '@fluxer/constants/src/HttpConstants';
+import {HttpStatus, REDIRECT_STATUS_CODES} from '@conclavis/constants/src/HttpConstants';
 import {
 	buildRequestHeaders,
 	classifyRequestError,
 	createRequestSignal,
 	resolveRequestBody,
 	statusToMetricLabel,
-} from '@fluxer/http_client/src/HttpClientRequestInternals';
+} from '@conclavis/http_client/src/HttpClientRequestInternals';
 import type {
 	HttpClientMetrics,
 	HttpClientTelemetry,
 	HttpClientTracing,
-} from '@fluxer/http_client/src/HttpClientTelemetryTypes';
+} from '@conclavis/http_client/src/HttpClientTelemetryTypes';
 import type {
 	HttpClient,
 	HttpClientFactoryOptions,
@@ -39,8 +39,8 @@ import type {
 	RequestUrlValidationContext,
 	ResponseStream,
 	StreamResponse,
-} from '@fluxer/http_client/src/HttpClientTypes';
-import {HttpError} from '@fluxer/http_client/src/HttpError';
+} from '@conclavis/http_client/src/HttpClientTypes';
+import {HttpError} from '@conclavis/http_client/src/HttpError';
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const DEFAULT_MAX_REDIRECTS = 5;

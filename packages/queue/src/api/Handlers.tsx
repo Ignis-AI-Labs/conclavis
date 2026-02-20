@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AppEnv} from '@fluxer/queue/src/api/QueueApiTypes';
+import type {AppEnv} from '@conclavis/queue/src/api/QueueApiTypes';
 import {
 	AckRequestSchema,
 	DeleteJobParamsSchema,
@@ -27,11 +27,11 @@ import {
 	RetryJobParamsSchema,
 	UpsertCronRequestSchema,
 	VisibilityRequestSchema,
-} from '@fluxer/queue/src/types/JobTypes';
-import type {JsonValue} from '@fluxer/queue/src/types/JsonTypes';
-import {JsonValueSchema} from '@fluxer/queue/src/types/JsonTypes';
-import {nowMs} from '@fluxer/time/src/Clock';
-import {formatRfc3339Timestamp, parseRfc3339TimestampToMs} from '@fluxer/time/src/Rfc3339Timestamp';
+} from '@conclavis/queue/src/types/JobTypes';
+import type {JsonValue} from '@conclavis/queue/src/types/JsonTypes';
+import {JsonValueSchema} from '@conclavis/queue/src/types/JsonTypes';
+import {nowMs} from '@conclavis/time/src/Clock';
+import {formatRfc3339Timestamp, parseRfc3339TimestampToMs} from '@conclavis/time/src/Rfc3339Timestamp';
 import type {Context} from 'hono';
 
 interface EnqueueResponse {

@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
 import {
 	type AttachmentID,
 	type ChannelID,
@@ -26,20 +26,20 @@ import {
 	createUserID,
 	type MessageID,
 	type UserID,
-} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {createRequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
+} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {createRequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
 import type {
 	DeleteMessageRequest,
 	LookupMessageByAttachmentRequest,
 	LookupMessageRequest,
-} from '@fluxer/schema/src/domains/admin/AdminMessageSchemas';
-import type {MessageResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminMessageSchemas';
+import type {MessageResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
 
 interface AdminMessageServiceDeps {
 	channelRepository: IChannelRepository;
@@ -137,8 +137,8 @@ export class AdminMessageService {
 		const messageId = createMessageID(data.message_id);
 
 		return await withBusinessSpan(
-			'fluxer.admin.message_delete',
-			'fluxer.admin.messages.deleted',
+			'conclavis.admin.message_delete',
+			'conclavis.admin.messages.deleted',
 			{
 				channel_id: channelId.toString(),
 				reason: auditLogReason ?? 'none',

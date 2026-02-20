@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
@@ -22,7 +22,7 @@ import {
 	type DomainConfig,
 	deriveDomain,
 	deriveEndpointsFromDomain,
-} from '@fluxer/config/src/EndpointDerivation';
+} from '@conclavis/config/src/EndpointDerivation';
 import {describe, expect, test} from 'vitest';
 
 describe('buildUrl', () => {
@@ -69,52 +69,52 @@ describe('buildUrl', () => {
 
 describe('deriveDomain', () => {
 	const baseConfig: DomainConfig = {
-		base_domain: 'fluxer.dev',
+		base_domain: 'conclavis.dev',
 		public_scheme: 'https',
 		internal_scheme: 'http',
 	};
 
 	test('uses base domain for api endpoint', () => {
-		expect(deriveDomain('api', baseConfig)).toBe('fluxer.dev');
+		expect(deriveDomain('api', baseConfig)).toBe('conclavis.dev');
 	});
 
 	test('uses base domain for app endpoint', () => {
-		expect(deriveDomain('app', baseConfig)).toBe('fluxer.dev');
+		expect(deriveDomain('app', baseConfig)).toBe('conclavis.dev');
 	});
 
 	test('uses base domain for gateway endpoint', () => {
-		expect(deriveDomain('gateway', baseConfig)).toBe('fluxer.dev');
+		expect(deriveDomain('gateway', baseConfig)).toBe('conclavis.dev');
 	});
 
 	test('uses base domain for media endpoint', () => {
-		expect(deriveDomain('media', baseConfig)).toBe('fluxer.dev');
+		expect(deriveDomain('media', baseConfig)).toBe('conclavis.dev');
 	});
 
 	test('uses custom static CDN domain when specified', () => {
-		const config = {...baseConfig, static_cdn_domain: 'cdn.fluxer.dev'};
-		expect(deriveDomain('static_cdn', config)).toBe('cdn.fluxer.dev');
+		const config = {...baseConfig, static_cdn_domain: 'cdn.conclavis.dev'};
+		expect(deriveDomain('static_cdn', config)).toBe('cdn.conclavis.dev');
 	});
 
 	test('uses base domain for static CDN when custom domain not specified', () => {
-		expect(deriveDomain('static_cdn', baseConfig)).toBe('fluxerstatic.com');
+		expect(deriveDomain('static_cdn', baseConfig)).toBe('conclavisstatic.com');
 	});
 
 	test('uses custom invite domain when specified', () => {
-		const config = {...baseConfig, invite_domain: 'fluxer.gg'};
-		expect(deriveDomain('invite', config)).toBe('fluxer.gg');
+		const config = {...baseConfig, invite_domain: 'conclavis.gg'};
+		expect(deriveDomain('invite', config)).toBe('conclavis.gg');
 	});
 
 	test('uses base domain for invite when custom domain not specified', () => {
-		expect(deriveDomain('invite', baseConfig)).toBe('fluxer.dev');
+		expect(deriveDomain('invite', baseConfig)).toBe('conclavis.dev');
 	});
 
 	test('uses custom gift domain when specified', () => {
-		const config = {...baseConfig, gift_domain: 'fluxer.gift'};
-		expect(deriveDomain('gift', config)).toBe('fluxer.gift');
+		const config = {...baseConfig, gift_domain: 'conclavis.gift'};
+		expect(deriveDomain('gift', config)).toBe('conclavis.gift');
 	});
 
 	test('uses base domain for gift when custom domain not specified', () => {
-		expect(deriveDomain('gift', baseConfig)).toBe('fluxer.dev');
+		expect(deriveDomain('gift', baseConfig)).toBe('conclavis.dev');
 	});
 });
 
@@ -151,7 +151,7 @@ describe('deriveEndpointsFromDomain', () => {
 		});
 
 		test('derives static CDN endpoint via CDN host', () => {
-			expect(endpoints.static_cdn).toBe('https://fluxerstatic.com');
+			expect(endpoints.static_cdn).toBe('https://conclavisstatic.com');
 		});
 
 		test('derives admin endpoint with port', () => {
@@ -173,7 +173,7 @@ describe('deriveEndpointsFromDomain', () => {
 
 	describe('production environment (standard HTTPS port)', () => {
 		const prodConfig: DomainConfig = {
-			base_domain: 'fluxer.app',
+			base_domain: 'conclavis.app',
 			public_scheme: 'https',
 			internal_scheme: 'http',
 			public_port: 443,
@@ -183,49 +183,49 @@ describe('deriveEndpointsFromDomain', () => {
 		const endpoints = deriveEndpointsFromDomain(prodConfig);
 
 		test('derives api endpoint without port', () => {
-			expect(endpoints.api).toBe('https://fluxer.app/api');
+			expect(endpoints.api).toBe('https://conclavis.app/api');
 		});
 
 		test('derives api client endpoint without port', () => {
-			expect(endpoints.api_client).toBe('https://fluxer.app/api');
+			expect(endpoints.api_client).toBe('https://conclavis.app/api');
 		});
 
 		test('derives app endpoint without port', () => {
-			expect(endpoints.app).toBe('https://fluxer.app');
+			expect(endpoints.app).toBe('https://conclavis.app');
 		});
 
 		test('derives gateway endpoint with wss scheme without port', () => {
-			expect(endpoints.gateway).toBe('wss://fluxer.app/gateway');
+			expect(endpoints.gateway).toBe('wss://conclavis.app/gateway');
 		});
 
 		test('derives media endpoint without port', () => {
-			expect(endpoints.media).toBe('https://fluxer.app/media');
+			expect(endpoints.media).toBe('https://conclavis.app/media');
 		});
 
 		test('derives static CDN endpoint without port', () => {
-			expect(endpoints.static_cdn).toBe('https://fluxerstatic.com');
+			expect(endpoints.static_cdn).toBe('https://conclavisstatic.com');
 		});
 
 		test('derives admin endpoint without port', () => {
-			expect(endpoints.admin).toBe('https://fluxer.app/admin');
+			expect(endpoints.admin).toBe('https://conclavis.app/admin');
 		});
 
 		test('derives marketing endpoint without port', () => {
-			expect(endpoints.marketing).toBe('https://fluxer.app/marketing');
+			expect(endpoints.marketing).toBe('https://conclavis.app/marketing');
 		});
 
 		test('derives invite endpoint without port', () => {
-			expect(endpoints.invite).toBe('https://fluxer.app/invite');
+			expect(endpoints.invite).toBe('https://conclavis.app/invite');
 		});
 
 		test('derives gift endpoint without port', () => {
-			expect(endpoints.gift).toBe('https://fluxer.app/gift');
+			expect(endpoints.gift).toBe('https://conclavis.app/gift');
 		});
 	});
 
 	describe('staging environment (custom port)', () => {
 		const stagingConfig: DomainConfig = {
-			base_domain: 'staging.fluxer.dev',
+			base_domain: 'staging.conclavis.dev',
 			public_scheme: 'https',
 			internal_scheme: 'http',
 			public_port: 8443,
@@ -235,66 +235,66 @@ describe('deriveEndpointsFromDomain', () => {
 		const endpoints = deriveEndpointsFromDomain(stagingConfig);
 
 		test('derives api endpoint with custom port', () => {
-			expect(endpoints.api).toBe('https://staging.fluxer.dev:8443/api');
+			expect(endpoints.api).toBe('https://staging.conclavis.dev:8443/api');
 		});
 
 		test('derives api client endpoint with custom port', () => {
-			expect(endpoints.api_client).toBe('https://staging.fluxer.dev:8443/api');
+			expect(endpoints.api_client).toBe('https://staging.conclavis.dev:8443/api');
 		});
 
 		test('derives app endpoint with custom port', () => {
-			expect(endpoints.app).toBe('https://staging.fluxer.dev:8443');
+			expect(endpoints.app).toBe('https://staging.conclavis.dev:8443');
 		});
 
 		test('derives gateway endpoint with wss and custom port', () => {
-			expect(endpoints.gateway).toBe('wss://staging.fluxer.dev:8443/gateway');
+			expect(endpoints.gateway).toBe('wss://staging.conclavis.dev:8443/gateway');
 		});
 	});
 
 	describe('custom CDN domain', () => {
 		const staticCdnConfig: DomainConfig = {
-			base_domain: 'fluxer.app',
+			base_domain: 'conclavis.app',
 			public_scheme: 'https',
 			internal_scheme: 'http',
 			public_port: 443,
-			static_cdn_domain: 'cdn.fluxer.app',
+			static_cdn_domain: 'cdn.conclavis.app',
 		};
 
 		const endpoints = deriveEndpointsFromDomain(staticCdnConfig);
 
 		test('uses custom CDN domain', () => {
-			expect(endpoints.static_cdn).toBe('https://cdn.fluxer.app');
+			expect(endpoints.static_cdn).toBe('https://cdn.conclavis.app');
 		});
 
 		test('other endpoints use base domain', () => {
-			expect(endpoints.api).toBe('https://fluxer.app/api');
-			expect(endpoints.app).toBe('https://fluxer.app');
+			expect(endpoints.api).toBe('https://conclavis.app/api');
+			expect(endpoints.app).toBe('https://conclavis.app');
 		});
 	});
 
 	describe('custom invite and gift domains', () => {
 		const customConfig: DomainConfig = {
-			base_domain: 'fluxer.app',
+			base_domain: 'conclavis.app',
 			public_scheme: 'https',
 			internal_scheme: 'http',
 			public_port: 443,
-			invite_domain: 'fluxer.gg',
-			gift_domain: 'fluxer.gift',
+			invite_domain: 'conclavis.gg',
+			gift_domain: 'conclavis.gift',
 		};
 
 		const endpoints = deriveEndpointsFromDomain(customConfig);
 
 		test('uses custom invite domain', () => {
-			expect(endpoints.invite).toBe('https://fluxer.gg/invite');
+			expect(endpoints.invite).toBe('https://conclavis.gg/invite');
 		});
 
 		test('uses custom gift domain', () => {
-			expect(endpoints.gift).toBe('https://fluxer.gift/gift');
+			expect(endpoints.gift).toBe('https://conclavis.gift/gift');
 		});
 
 		test('other endpoints use base domain', () => {
-			expect(endpoints.api).toBe('https://fluxer.app/api');
-			expect(endpoints.app).toBe('https://fluxer.app');
+			expect(endpoints.api).toBe('https://conclavis.app/api');
+			expect(endpoints.app).toBe('https://conclavis.app');
 		});
 	});
 
@@ -312,41 +312,41 @@ describe('deriveEndpointsFromDomain', () => {
 
 		test('derives wss from https', () => {
 			const config: DomainConfig = {
-				base_domain: 'fluxer.app',
+				base_domain: 'conclavis.app',
 				public_scheme: 'https',
 				internal_scheme: 'http',
 				public_port: 443,
 			};
 			const endpoints = deriveEndpointsFromDomain(config);
-			expect(endpoints.gateway).toBe('wss://fluxer.app/gateway');
+			expect(endpoints.gateway).toBe('wss://conclavis.app/gateway');
 		});
 	});
 
 	describe('canary environment', () => {
 		const canaryConfig: DomainConfig = {
-			base_domain: 'canary.fluxer.app',
+			base_domain: 'canary.conclavis.app',
 			public_scheme: 'https',
 			internal_scheme: 'http',
 			public_port: 443,
-			static_cdn_domain: 'cdn-canary.fluxer.app',
+			static_cdn_domain: 'cdn-canary.conclavis.app',
 		};
 
 		const endpoints = deriveEndpointsFromDomain(canaryConfig);
 
 		test('derives api endpoint for canary', () => {
-			expect(endpoints.api).toBe('https://canary.fluxer.app/api');
+			expect(endpoints.api).toBe('https://canary.conclavis.app/api');
 		});
 
 		test('derives app endpoint for canary', () => {
-			expect(endpoints.app).toBe('https://canary.fluxer.app');
+			expect(endpoints.app).toBe('https://canary.conclavis.app');
 		});
 
 		test('derives gateway endpoint for canary', () => {
-			expect(endpoints.gateway).toBe('wss://canary.fluxer.app/gateway');
+			expect(endpoints.gateway).toBe('wss://canary.conclavis.app/gateway');
 		});
 
 		test('uses custom CDN domain for canary', () => {
-			expect(endpoints.static_cdn).toBe('https://cdn-canary.fluxer.app');
+			expect(endpoints.static_cdn).toBe('https://cdn-canary.conclavis.app');
 		});
 	});
 

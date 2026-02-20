@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ValueOf} from '@fluxer/constants/src/ValueOf';
+import type {ValueOf} from '@conclavis/constants/src/ValueOf';
 
 export const Headers = {
 	CONTENT_TYPE: 'Content-Type',
@@ -42,7 +42,7 @@ export const Headers = {
 	X_FRAME_OPTIONS: 'X-Frame-Options',
 	X_XSS_PROTECTION: 'X-XSS-Protection',
 
-	X_FLUXER_SUDO_MODE_JWT: 'X-Fluxer-Sudo-Mode-JWT',
+	X_CONCLAVIS_SUDO_MODE_JWT: 'X-Conclavis-Sudo-Mode-JWT',
 	X_AUDIT_LOG_REASON: 'X-Audit-Log-Reason',
 	X_INTERNAL_API_KEY: 'X-Internal-API-Key',
 

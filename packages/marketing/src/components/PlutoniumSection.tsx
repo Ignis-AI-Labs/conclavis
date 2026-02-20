@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {HashIcon} from '@fluxer/marketing/src/components/icons/HashIcon';
-import {SparkleIcon} from '@fluxer/marketing/src/components/icons/SparkleIcon';
-import {VideoCameraIcon} from '@fluxer/marketing/src/components/icons/VideoCameraIcon';
-import {MarketingButton} from '@fluxer/marketing/src/components/MarketingButton';
-import {Section} from '@fluxer/marketing/src/components/Section';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {getFormattedPrice, PricingTier} from '@fluxer/marketing/src/PricingUtils';
-import {href} from '@fluxer/marketing/src/UrlUtils';
+import {HashIcon} from '@conclavis/marketing/src/components/icons/HashIcon';
+import {SparkleIcon} from '@conclavis/marketing/src/components/icons/SparkleIcon';
+import {VideoCameraIcon} from '@conclavis/marketing/src/components/icons/VideoCameraIcon';
+import {MarketingButton} from '@conclavis/marketing/src/components/MarketingButton';
+import {Section} from '@conclavis/marketing/src/components/Section';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {getFormattedPrice, PricingTier} from '@conclavis/marketing/src/PricingUtils';
+import {href} from '@conclavis/marketing/src/UrlUtils';
 
 interface PlutoniumSectionProps {
 	ctx: MarketingContext;

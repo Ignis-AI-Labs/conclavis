@@ -14,13 +14,13 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
 
 runtime_dir="${DEVENV_RUNTIME:-${XDG_RUNTIME_DIR:-/tmp}}"
-lock_dir="${runtime_dir}/fluxer_dev_bootstrap.lock"
-stamp_file="${runtime_dir}/fluxer_dev_bootstrap.done"
+lock_dir="${runtime_dir}/conclavis_dev_bootstrap.lock"
+stamp_file="${runtime_dir}/conclavis_dev_bootstrap.done"
 
 mkdir -p "$repo_root/dev/logs"
 
-if [ "${FLUXER_SKIP_BOOTSTRAP:-0}" != "1" ]; then
-	if [ "${FLUXER_FORCE_BOOTSTRAP:-0}" = "1" ] || [ ! -f "$stamp_file" ]; then
+if [ "${CONCLAVIS_SKIP_BOOTSTRAP:-0}" != "1" ]; then
+	if [ "${CONCLAVIS_FORCE_BOOTSTRAP:-0}" = "1" ] || [ ! -f "$stamp_file" ]; then
 		if mkdir "$lock_dir" 2>/dev/null; then
 			trap 'rmdir "$lock_dir" 2>/dev/null || true' EXIT
 

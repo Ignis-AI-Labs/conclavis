@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {CdnEndpoints} from '@fluxer/constants/src/CdnEndpoints';
-import {createI18n} from '@fluxer/marketing/src/I18n';
-import type {MarketingConfig} from '@fluxer/marketing/src/MarketingConfig';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {getMarketingRequestInfo} from '@fluxer/marketing/src/MarketingTelemetry';
-import {getMarketingCsrfToken} from '@fluxer/marketing/src/middleware/Csrf';
-import {normalizeBasePath} from '@fluxer/marketing/src/UrlUtils';
+import {CdnEndpoints} from '@conclavis/constants/src/CdnEndpoints';
+import {createI18n} from '@conclavis/marketing/src/I18n';
+import type {MarketingConfig} from '@conclavis/marketing/src/MarketingConfig';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {getMarketingRequestInfo} from '@conclavis/marketing/src/MarketingTelemetry';
+import {getMarketingCsrfToken} from '@conclavis/marketing/src/middleware/Csrf';
+import {normalizeBasePath} from '@conclavis/marketing/src/UrlUtils';
 import type {Context as HonoContext} from 'hono';
 
 export interface CreateMarketingContextFactoryOptions {

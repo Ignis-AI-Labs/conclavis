@@ -1,43 +1,43 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {userIdToChannelId} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
-import {DMPermissionValidator} from '@fluxer/api/src/channel/services/DMPermissionValidator';
-import {SYSTEM_USER_ID} from '@fluxer/api/src/constants/Core';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {isUserAdult} from '@fluxer/api/src/utils/AgeUtils';
-import {ChannelTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildNSFWLevel} from '@fluxer/constants/src/GuildConstants';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {AccessDeniedError} from '@fluxer/errors/src/domains/core/AccessDeniedError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {NsfwContentRequiresAgeVerificationError} from '@fluxer/errors/src/domains/moderation/NsfwContentRequiresAgeVerificationError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import type {ChannelID, GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {userIdToChannelId} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
+import {DMPermissionValidator} from '@conclavis/api/src/channel/services/DMPermissionValidator';
+import {SYSTEM_USER_ID} from '@conclavis/api/src/constants/Core';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {isUserAdult} from '@conclavis/api/src/utils/AgeUtils';
+import {ChannelTypes, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildNSFWLevel} from '@conclavis/constants/src/GuildConstants';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {AccessDeniedError} from '@conclavis/errors/src/domains/core/AccessDeniedError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {NsfwContentRequiresAgeVerificationError} from '@conclavis/errors/src/domains/moderation/NsfwContentRequiresAgeVerificationError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 
 export interface ChannelAuthOptions {
 	errorOnMissingGuild: 'unknown_channel' | 'missing_permissions';

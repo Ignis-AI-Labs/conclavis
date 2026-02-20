@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
@@ -22,16 +22,16 @@ import {
 	GuildMemberProfileFlagsDescriptions,
 	SystemChannelFlags,
 	SystemChannelFlagsDescriptions,
-} from '@fluxer/constants/src/GuildConstants';
+} from '@conclavis/constants/src/GuildConstants';
 import {
 	AVATAR_MAX_SIZE,
 	EMOJI_MAX_SIZE,
 	STICKER_MAX_SIZE,
 	VALID_TEMP_BAN_DURATIONS,
-} from '@fluxer/constants/src/LimitConstants';
-import {SudoVerificationSchema} from '@fluxer/schema/src/domains/auth/AuthSchemas';
-import {VanityURLCodeType} from '@fluxer/schema/src/primitives/ChannelValidators';
-import {createBase64StringType} from '@fluxer/schema/src/primitives/FileValidators';
+} from '@conclavis/constants/src/LimitConstants';
+import {SudoVerificationSchema} from '@conclavis/schema/src/domains/auth/AuthSchemas';
+import {VanityURLCodeType} from '@conclavis/schema/src/primitives/ChannelValidators';
+import {createBase64StringType} from '@conclavis/schema/src/primitives/FileValidators';
 import {
 	DefaultMessageNotificationsSchema,
 	GuildExplicitContentFilterSchema,
@@ -39,8 +39,8 @@ import {
 	GuildVerificationLevelSchema,
 	NSFWLevelSchema,
 	SplashCardAlignmentSchema,
-} from '@fluxer/schema/src/primitives/GuildValidators';
-import {QueryBooleanType} from '@fluxer/schema/src/primitives/QueryValidators';
+} from '@conclavis/schema/src/primitives/GuildValidators';
+import {QueryBooleanType} from '@conclavis/schema/src/primitives/QueryValidators';
 import {
 	ColorType,
 	createBitflagInt32Type,
@@ -48,8 +48,8 @@ import {
 	SnowflakeType,
 	UnsignedInt64Type,
 	withFieldDescription,
-} from '@fluxer/schema/src/primitives/SchemaPrimitives';
-import {PasswordType} from '@fluxer/schema/src/primitives/UserValidators';
+} from '@conclavis/schema/src/primitives/SchemaPrimitives';
+import {PasswordType} from '@conclavis/schema/src/primitives/UserValidators';
 import {z} from 'zod';
 
 export const GuildCreateRequest = z.object({
@@ -166,7 +166,7 @@ export type MyGuildMemberUpdateRequest = z.infer<typeof MyGuildMemberUpdateReque
 export const GuildRoleCreateRequest = z.object({
 	name: createStringType(1, 100).describe('The name of the role (1-100 characters)'),
 	color: ColorType.default(0x000000).describe('The color of the role as an integer (default: 0)'),
-	permissions: UnsignedInt64Type.optional().describe('fluxer:UnsignedInt64Type The permissions bitfield for the role'),
+	permissions: UnsignedInt64Type.optional().describe('conclavis:UnsignedInt64Type The permissions bitfield for the role'),
 });
 
 export type GuildRoleCreateRequest = z.infer<typeof GuildRoleCreateRequest>;
@@ -174,7 +174,7 @@ export type GuildRoleCreateRequest = z.infer<typeof GuildRoleCreateRequest>;
 export const GuildRoleUpdateRequest = z.object({
 	name: createStringType(1, 100).optional().describe('The name of the role (1-100 characters)'),
 	color: ColorType.optional().describe('The color of the role as an integer'),
-	permissions: UnsignedInt64Type.optional().describe('fluxer:UnsignedInt64Type The permissions bitfield for the role'),
+	permissions: UnsignedInt64Type.optional().describe('conclavis:UnsignedInt64Type The permissions bitfield for the role'),
 	hoist: z.boolean().optional().describe('Whether the role should be displayed separately in the member list'),
 	hoist_position: z.number().int().nullish().describe('The position of the role in the hoisted member list'),
 	mentionable: z.boolean().optional().describe('Whether the role can be mentioned by anyone'),

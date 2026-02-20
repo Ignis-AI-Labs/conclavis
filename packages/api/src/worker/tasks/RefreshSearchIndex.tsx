@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, ReportID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createGuildID} from '@fluxer/api/src/BrandedTypes';
-import {GuildDiscoveryRepository} from '@fluxer/api/src/guild/repositories/GuildDiscoveryRepository';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
+import type {GuildID, ReportID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createGuildID} from '@conclavis/api/src/BrandedTypes';
+import {GuildDiscoveryRepository} from '@conclavis/api/src/guild/repositories/GuildDiscoveryRepository';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
 import {
 	getAuditLogSearchService,
 	getGuildMemberSearchService,
@@ -29,11 +29,11 @@ import {
 	getMessageSearchService,
 	getReportSearchService,
 	getUserSearchService,
-} from '@fluxer/api/src/SearchFactory';
-import {getWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {DiscoveryApplicationStatus} from '@fluxer/constants/src/DiscoveryConstants';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
-import type {WorkerTaskHandler, WorkerTaskHelpers} from '@fluxer/worker/src/contracts/WorkerTask';
+} from '@conclavis/api/src/SearchFactory';
+import {getWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {DiscoveryApplicationStatus} from '@conclavis/constants/src/DiscoveryConstants';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
+import type {WorkerTaskHandler, WorkerTaskHelpers} from '@conclavis/worker/src/contracts/WorkerTask';
 import {seconds} from 'itty-time';
 import {z} from 'zod';
 

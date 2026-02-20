@@ -20,7 +20,7 @@
 		reverse_proxy 127.0.0.1:49531
 	}
 
-	@server path /admin /admin/* /api /api/* /s3 /s3/* /queue /queue/* /media /media/* /_health /_ready /_live /.well-known/fluxer
+	@server path /admin /admin/* /api /api/* /s3 /s3/* /queue /queue/* /media /media/* /_health /_ready /_live /.well-known/conclavis
 	handle @server {
 		reverse_proxy 127.0.0.1:49319
 	}

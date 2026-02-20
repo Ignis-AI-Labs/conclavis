@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {createChannelID, createGuildID, createMessageID, createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {SYSTEM_USER_ID} from '@fluxer/api/src/constants/Core';
-import type {CsamResourceType, PhotoDnaMatchResult} from '@fluxer/api/src/csam/CsamTypes';
-import type {ICsamEvidenceService} from '@fluxer/api/src/csam/ICsamEvidenceService';
-import type {ICsamReportSnapshotService} from '@fluxer/api/src/csam/ICsamReportSnapshotService';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import type {ISnowflakeService} from '@fluxer/api/src/infrastructure/ISnowflakeService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {IReportRepository} from '@fluxer/api/src/report/IReportRepository';
-import {ReportStatus, ReportType} from '@fluxer/api/src/report/IReportRepository';
-import {CATEGORY_CHILD_SAFETY} from '@fluxer/constants/src/ReportCategories';
+import {createChannelID, createGuildID, createMessageID, createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {SYSTEM_USER_ID} from '@conclavis/api/src/constants/Core';
+import type {CsamResourceType, PhotoDnaMatchResult} from '@conclavis/api/src/csam/CsamTypes';
+import type {ICsamEvidenceService} from '@conclavis/api/src/csam/ICsamEvidenceService';
+import type {ICsamReportSnapshotService} from '@conclavis/api/src/csam/ICsamReportSnapshotService';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import type {ISnowflakeService} from '@conclavis/api/src/infrastructure/ISnowflakeService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {IReportRepository} from '@conclavis/api/src/report/IReportRepository';
+import {ReportStatus, ReportType} from '@conclavis/api/src/report/IReportRepository';
+import {CATEGORY_CHILD_SAFETY} from '@conclavis/constants/src/ReportCategories';
 
 export interface CreateSnapshotParams {
 	scanResult: PhotoDnaMatchResult;

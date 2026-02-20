@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {recordCounter, recordHistogram} from '@fluxer/api/src/Telemetry';
+import {recordCounter, recordHistogram} from '@conclavis/api/src/Telemetry';
 
 export type MessageDeleteType = 'single' | 'bulk' | 'moderation';
 export type AttachmentOperation = 'upload' | 'process' | 'delete';
@@ -30,7 +30,7 @@ export function recordMessageSent(params: {
 	messageType: string;
 }): void {
 	recordCounter({
-		name: 'fluxer.messages.sent.total',
+		name: 'conclavis.messages.sent.total',
 		dimensions: {
 			channel_type: params.channelType,
 			has_attachments: params.hasAttachments,
@@ -42,7 +42,7 @@ export function recordMessageSent(params: {
 
 export function recordMessageSendDuration(params: {channelType: string; durationMs: number}): void {
 	recordHistogram({
-		name: 'fluxer.messages.send.duration_ms',
+		name: 'conclavis.messages.send.duration_ms',
 		valueMs: params.durationMs,
 		dimensions: {
 			channel_type: params.channelType,
@@ -52,7 +52,7 @@ export function recordMessageSendDuration(params: {channelType: string; duration
 
 export function recordMessageEdited(params: {channelType: number}): void {
 	recordCounter({
-		name: 'fluxer.messages.edited.total',
+		name: 'conclavis.messages.edited.total',
 		dimensions: {
 			channel_type: String(params.channelType),
 		},
@@ -61,7 +61,7 @@ export function recordMessageEdited(params: {channelType: number}): void {
 
 export function recordMessageDeleted(params: {channelType: number; deleteType: MessageDeleteType}): void {
 	recordCounter({
-		name: 'fluxer.messages.deleted.total',
+		name: 'conclavis.messages.deleted.total',
 		dimensions: {
 			channel_type: String(params.channelType),
 			delete_type: params.deleteType,
@@ -71,7 +71,7 @@ export function recordMessageDeleted(params: {channelType: number; deleteType: M
 
 export function recordMessageRetrieved(params: {channelType: number; count: number}): void {
 	recordCounter({
-		name: 'fluxer.messages.retrieved.total',
+		name: 'conclavis.messages.retrieved.total',
 		dimensions: {
 			channel_type: String(params.channelType),
 			count: String(params.count),
@@ -81,7 +81,7 @@ export function recordMessageRetrieved(params: {channelType: number; count: numb
 
 export function recordMessageRetrievalDuration(params: {channelType: number; durationMs: number}): void {
 	recordHistogram({
-		name: 'fluxer.messages.retrieval.duration_ms',
+		name: 'conclavis.messages.retrieval.duration_ms',
 		valueMs: params.durationMs,
 		dimensions: {
 			channel_type: String(params.channelType),
@@ -95,7 +95,7 @@ export function recordAttachmentOperation(params: {
 	status: AttachmentStatus;
 }): void {
 	recordCounter({
-		name: 'fluxer.messages.attachments.total',
+		name: 'conclavis.messages.attachments.total',
 		dimensions: {
 			operation: params.operation,
 			content_type: params.contentType,
@@ -106,7 +106,7 @@ export function recordAttachmentOperation(params: {
 
 export function recordAttachmentUploadDuration(params: {contentType: string; durationMs: number}): void {
 	recordHistogram({
-		name: 'fluxer.messages.attachment.upload.duration_ms',
+		name: 'conclavis.messages.attachment.upload.duration_ms',
 		valueMs: params.durationMs,
 		dimensions: {
 			content_type: params.contentType,

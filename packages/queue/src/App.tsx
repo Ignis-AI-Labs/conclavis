@@ -1,36 +1,36 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AppNotFoundHandler} from '@fluxer/errors/src/domains/core/ErrorHandlers';
-import {createErrorHandler} from '@fluxer/errors/src/ErrorHandler';
-import {createInternalAuth} from '@fluxer/hono/src/middleware/InternalAuth';
-import {applyMiddlewareStack} from '@fluxer/hono/src/middleware/MiddlewareStack';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
-import type {LoggerFactory} from '@fluxer/logger/src/LoggerInterface';
-import type {AppEnv} from '@fluxer/queue/src/api/QueueApiTypes';
-import {createRoutes} from '@fluxer/queue/src/api/Routes';
-import {CronScheduler} from '@fluxer/queue/src/cron/CronScheduler';
-import {QueueEngine} from '@fluxer/queue/src/engine/QueueEngine';
-import type {QueueConfig} from '@fluxer/queue/src/types/QueueConfig';
-import type {RateLimitService} from '@fluxer/rate_limit/src/RateLimitService';
-import {captureException} from '@fluxer/sentry/src/Sentry';
+import {AppNotFoundHandler} from '@conclavis/errors/src/domains/core/ErrorHandlers';
+import {createErrorHandler} from '@conclavis/errors/src/ErrorHandler';
+import {createInternalAuth} from '@conclavis/hono/src/middleware/InternalAuth';
+import {applyMiddlewareStack} from '@conclavis/hono/src/middleware/MiddlewareStack';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
+import type {LoggerFactory} from '@conclavis/logger/src/LoggerInterface';
+import type {AppEnv} from '@conclavis/queue/src/api/QueueApiTypes';
+import {createRoutes} from '@conclavis/queue/src/api/Routes';
+import {CronScheduler} from '@conclavis/queue/src/cron/CronScheduler';
+import {QueueEngine} from '@conclavis/queue/src/engine/QueueEngine';
+import type {QueueConfig} from '@conclavis/queue/src/types/QueueConfig';
+import type {RateLimitService} from '@conclavis/rate_limit/src/RateLimitService';
+import {captureException} from '@conclavis/sentry/src/Sentry';
 import {Hono} from 'hono';
 import {createMiddleware} from 'hono/factory';
 

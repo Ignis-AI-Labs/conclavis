@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
-import {extractClientIp} from '@fluxer/ip_utils/src/ClientIp';
-import type {BucketConfig} from '@fluxer/rate_limit/src/IRateLimitService';
-import {recordCounter, recordHistogram} from '@fluxer/telemetry/src/Metrics';
+import {Config} from '@conclavis/api/src/Config';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {RateLimitError} from '@conclavis/errors/src/domains/core/RateLimitError';
+import {extractClientIp} from '@conclavis/ip_utils/src/ClientIp';
+import type {BucketConfig} from '@conclavis/rate_limit/src/IRateLimitService';
+import {recordCounter, recordHistogram} from '@conclavis/telemetry/src/Metrics';
 import type {Context, MiddlewareHandler} from 'hono';
 import {createMiddleware} from 'hono/factory';
 
@@ -32,8 +32,8 @@ export interface RouteRateLimitConfig {
 	config: BucketConfig;
 }
 
-const TEST_ENABLE_RATE_LIMITS_HEADER = 'x-fluxer-test-enable-rate-limits';
-const TEST_GLOBAL_RATE_LIMIT_OVERRIDE_HEADER = 'x-fluxer-test-global-rate-limit';
+const TEST_ENABLE_RATE_LIMITS_HEADER = 'x-conclavis-test-enable-rate-limits';
+const TEST_GLOBAL_RATE_LIMIT_OVERRIDE_HEADER = 'x-conclavis-test-global-rate-limit';
 
 function shouldEnforceRateLimits(ctx: Context<HonoEnv>): boolean {
 	if (!Config.dev.testModeEnabled) {

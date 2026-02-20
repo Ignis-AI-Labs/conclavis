@@ -42,7 +42,7 @@ export RCLONE_CONFIG_B2S3_REGION="eu-central-003"
 export RCLONE_CONFIG_B2S3_FORCE_PATH_STYLE=true
 
 LATEST_BACKUP="$(
-  rclone lsf "B2S3:fluxer" --recursive --files-only --fast-list \
+  rclone lsf "B2S3:conclavis" --recursive --files-only --fast-list \
     | grep -E '(^|/)cassandra-backup-[0-9]{8}-[0-9]{6}\.tar\.age$' \
     | sort -r \
     | head -n 1
@@ -74,7 +74,7 @@ if [ "${AGE_HOURS}" -ge 3 ]; then
   exit 1
 fi
 
-rclone copyto "B2S3:fluxer/${LATEST_BACKUP}" "${WORKDIR}/backup.tar.age" --fast-list
+rclone copyto "B2S3:conclavis/${LATEST_BACKUP}" "${WORKDIR}/backup.tar.age" --fast-list
 
 umask 077
 printf '%s' "${AGE_PRIVATE_KEY}" > "${WORKDIR}/age.key"
@@ -235,7 +235,7 @@ set -euo pipefail
 USER_COUNT=""
 for i in $(seq 1 20); do
   USER_COUNT="$(
-    docker exec "${CASS_CONTAINER}" cqlsh -e "SELECT COUNT(*) FROM fluxer.users;" 2>/dev/null \
+    docker exec "${CASS_CONTAINER}" cqlsh -e "SELECT COUNT(*) FROM conclavis.users;" 2>/dev/null \
       | awk "/^[[:space:]]*[0-9]+[[:space:]]*$/ {print \$1; exit}" || true
   )"
   if [ -n "${USER_COUNT}" ]; then

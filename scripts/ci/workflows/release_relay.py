@@ -9,14 +9,14 @@ from release_workflow import build_release_steps, run_release_workflow
 
 
 STEPS = build_release_steps(
-    title="Fluxer Relay release",
+    title="Conclavis Relay release",
     image_name_env="IMAGE_NAME",
 )
 
 
 def main() -> int:
     return run_release_workflow(
-        title="Fluxer Relay release",
+        title="Conclavis Relay release",
         image_name_arg="--image-name",
         image_name_env="IMAGE_NAME",
     )

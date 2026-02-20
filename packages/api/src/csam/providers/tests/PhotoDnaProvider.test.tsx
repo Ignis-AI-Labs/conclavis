@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {PhotoDnaProvider} from '@fluxer/api/src/csam/providers/PhotoDnaProvider';
+import {PhotoDnaProvider} from '@conclavis/api/src/csam/providers/PhotoDnaProvider';
 import {
 	createMockFrameSamples,
 	createMockMatchResult,
 	createNoopLogger,
-} from '@fluxer/api/src/csam/tests/CsamTestUtils';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import * as CsamTelemetry from '@fluxer/api/src/telemetry/CsamTelemetry';
-import {MockCsamScanQueueService} from '@fluxer/api/src/test/mocks/MockCsamScanQueueService';
-import {MockMediaService} from '@fluxer/api/src/test/mocks/MockMediaService';
-import {MockPhotoDnaHashClient} from '@fluxer/api/src/test/mocks/MockPhotoDnaHashClient';
+} from '@conclavis/api/src/csam/tests/CsamTestUtils';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import * as CsamTelemetry from '@conclavis/api/src/telemetry/CsamTelemetry';
+import {MockCsamScanQueueService} from '@conclavis/api/src/test/mocks/MockCsamScanQueueService';
+import {MockMediaService} from '@conclavis/api/src/test/mocks/MockMediaService';
+import {MockPhotoDnaHashClient} from '@conclavis/api/src/test/mocks/MockPhotoDnaHashClient';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
 describe('PhotoDnaProvider', () => {

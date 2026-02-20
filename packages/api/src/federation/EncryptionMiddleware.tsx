@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {getKeyManager, KeyManagerError} from '@fluxer/api/src/federation/KeyManager';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {DecryptionFailedError} from '@fluxer/errors/src/domains/federation/DecryptionFailedError';
-import {EmptyEncryptedBodyError} from '@fluxer/errors/src/domains/federation/EmptyEncryptedBodyError';
-import {EncryptionFailedError} from '@fluxer/errors/src/domains/federation/EncryptionFailedError';
-import {InvalidDecryptedJsonError} from '@fluxer/errors/src/domains/federation/InvalidDecryptedJsonError';
-import {InvalidEphemeralKeyError} from '@fluxer/errors/src/domains/federation/InvalidEphemeralKeyError';
-import {InvalidIvError} from '@fluxer/errors/src/domains/federation/InvalidIvError';
-import {MissingEphemeralKeyError} from '@fluxer/errors/src/domains/federation/MissingEphemeralKeyError';
-import {MissingIvError} from '@fluxer/errors/src/domains/federation/MissingIvError';
+import {getKeyManager, KeyManagerError} from '@conclavis/api/src/federation/KeyManager';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {DecryptionFailedError} from '@conclavis/errors/src/domains/federation/DecryptionFailedError';
+import {EmptyEncryptedBodyError} from '@conclavis/errors/src/domains/federation/EmptyEncryptedBodyError';
+import {EncryptionFailedError} from '@conclavis/errors/src/domains/federation/EncryptionFailedError';
+import {InvalidDecryptedJsonError} from '@conclavis/errors/src/domains/federation/InvalidDecryptedJsonError';
+import {InvalidEphemeralKeyError} from '@conclavis/errors/src/domains/federation/InvalidEphemeralKeyError';
+import {InvalidIvError} from '@conclavis/errors/src/domains/federation/InvalidIvError';
+import {MissingEphemeralKeyError} from '@conclavis/errors/src/domains/federation/MissingEphemeralKeyError';
+import {MissingIvError} from '@conclavis/errors/src/domains/federation/MissingIvError';
 import {createMiddleware} from 'hono/factory';
 
-const ENCRYPTED_CONTENT_TYPE = 'application/x-fluxer-encrypted';
-const EPHEMERAL_KEY_HEADER = 'x-fluxer-ephemeral-key';
-const IV_HEADER = 'x-fluxer-iv';
-const ENCRYPTED_RESPONSE_HEADER = 'x-fluxer-encrypted-response';
+const ENCRYPTED_CONTENT_TYPE = 'application/x-conclavis-encrypted';
+const EPHEMERAL_KEY_HEADER = 'x-conclavis-ephemeral-key';
+const IV_HEADER = 'x-conclavis-iv';
+const ENCRYPTED_RESPONSE_HEADER = 'x-conclavis-encrypted-response';
 
 export interface EncryptionContext {
 	decryptedBody: Uint8Array | null;

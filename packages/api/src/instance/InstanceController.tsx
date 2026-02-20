@@ -1,48 +1,48 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import {getKeyManager} from '@fluxer/api/src/federation/KeyManager';
-import type {InstanceConfigRepository} from '@fluxer/api/src/instance/InstanceConfigRepository';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {API_CODE_VERSION} from '@fluxer/constants/src/AppConstants';
-import {FEDERATION_PROTOCOL_VERSION} from '@fluxer/constants/src/Federation';
-import {WellKnownFluxerResponse} from '@fluxer/schema/src/domains/instance/InstanceSchemas';
+import {Config} from '@conclavis/api/src/Config';
+import {getKeyManager} from '@conclavis/api/src/federation/KeyManager';
+import type {InstanceConfigRepository} from '@conclavis/api/src/instance/InstanceConfigRepository';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {API_CODE_VERSION} from '@conclavis/constants/src/AppConstants';
+import {FEDERATION_PROTOCOL_VERSION} from '@conclavis/constants/src/Federation';
+import {WellKnownConclavisResponse} from '@conclavis/schema/src/domains/instance/InstanceSchemas';
 import type {Hono} from 'hono';
 
 export function InstanceController(app: Hono<HonoEnv>) {
 	app.get(
-		'/.well-known/fluxer',
+		'/.well-known/conclavis',
 		RateLimitMiddleware(RateLimitConfigs.INSTANCE_INFO),
 		OpenAPI({
-			operationId: 'get_well_known_fluxer',
+			operationId: 'get_well_known_conclavis',
 			summary: 'Get instance discovery document',
-			responseSchema: WellKnownFluxerResponse,
+			responseSchema: WellKnownConclavisResponse,
 			statusCode: 200,
 			security: [],
 			tags: ['Instance'],
 			description:
-				'Returns the instance discovery document including API endpoints, feature flags, limits, and federation capabilities. This is the canonical discovery endpoint for all Fluxer clients.',
+				'Returns the instance discovery document including API endpoints, feature flags, limits, and federation capabilities. This is the canonical discovery endpoint for all Conclavis clients.',
 		}),
 		async (ctx) => {
 			ctx.header('Access-Control-Allow-Origin', '*');
@@ -108,7 +108,7 @@ export function InstanceController(app: Hono<HonoEnv>) {
 				};
 
 				response.public_key = {
-					id: `https://${instanceDomain}/.well-known/fluxer#main-key`,
+					id: `https://${instanceDomain}/.well-known/conclavis#main-key`,
 					algorithm: 'x25519' as const,
 					public_key_base64: keyManager.getPublicKeyBase64(),
 				};

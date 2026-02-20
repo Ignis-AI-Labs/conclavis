@@ -1,60 +1,60 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, RoleID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createGuildID, createRoleID, createUserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {ChannelAuthService} from '@fluxer/api/src/channel/services/channel_data/ChannelAuthService';
-import type {ChannelUtilsService} from '@fluxer/api/src/channel/services/channel_data/ChannelUtilsService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import {mapGuildToGuildResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {ChannelHelpers} from '@fluxer/api/src/guild/services/channel/ChannelHelpers';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IVoiceRoomStore} from '@fluxer/api/src/infrastructure/IVoiceRoomStore';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {IInviteRepository} from '@fluxer/api/src/invite/IInviteRepository';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import {ChannelPermissionOverwrite} from '@fluxer/api/src/models/ChannelPermissionOverwrite';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {serializeChannelForAudit} from '@fluxer/api/src/utils/AuditSerializationUtils';
-import type {VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import type {VoiceRegionAvailability} from '@fluxer/api/src/voice/VoiceModel';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {ALL_PERMISSIONS, ChannelTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import {MAX_CHANNELS_PER_CATEGORY} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InvalidChannelTypeError} from '@fluxer/errors/src/domains/channel/InvalidChannelTypeError';
-import {MaxCategoryChannelsError} from '@fluxer/errors/src/domains/channel/MaxCategoryChannelsError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {CannotExecuteOnDmError} from '@fluxer/errors/src/domains/core/CannotExecuteOnDmError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {resolveLimit} from '@fluxer/limits/src/LimitResolver';
-import {ChannelNameType} from '@fluxer/schema/src/primitives/ChannelValidators';
+import type {ChannelID, GuildID, RoleID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createGuildID, createRoleID, createUserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {ChannelAuthService} from '@conclavis/api/src/channel/services/channel_data/ChannelAuthService';
+import type {ChannelUtilsService} from '@conclavis/api/src/channel/services/channel_data/ChannelUtilsService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import {mapGuildToGuildResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {ChannelHelpers} from '@conclavis/api/src/guild/services/channel/ChannelHelpers';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IVoiceRoomStore} from '@conclavis/api/src/infrastructure/IVoiceRoomStore';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {IInviteRepository} from '@conclavis/api/src/invite/IInviteRepository';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import {ChannelPermissionOverwrite} from '@conclavis/api/src/models/ChannelPermissionOverwrite';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {serializeChannelForAudit} from '@conclavis/api/src/utils/AuditSerializationUtils';
+import type {VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import type {VoiceRegionAvailability} from '@conclavis/api/src/voice/VoiceModel';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {ALL_PERMISSIONS, ChannelTypes, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import {MAX_CHANNELS_PER_CATEGORY} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InvalidChannelTypeError} from '@conclavis/errors/src/domains/channel/InvalidChannelTypeError';
+import {MaxCategoryChannelsError} from '@conclavis/errors/src/domains/channel/MaxCategoryChannelsError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {CannotExecuteOnDmError} from '@conclavis/errors/src/domains/core/CannotExecuteOnDmError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {resolveLimit} from '@conclavis/limits/src/LimitResolver';
+import {ChannelNameType} from '@conclavis/schema/src/primitives/ChannelValidators';
 
 export interface ChannelUpdateData {
 	name?: string;
@@ -308,7 +308,7 @@ export class ChannelOperationsService {
 
 			if (data.name !== undefined && channel.name !== updatedChannel.name) {
 				getMetricsService().counter({
-					name: 'fluxer.channels.renamed',
+					name: 'conclavis.channels.renamed',
 					dimensions: {
 						guild_id: guildIdValue.toString(),
 						channel_type: updatedChannel.type.toString(),
@@ -397,7 +397,7 @@ export class ChannelOperationsService {
 			}
 
 			getMetricsService().counter({
-				name: 'fluxer.channels.deleted',
+				name: 'conclavis.channels.deleted',
 				dimensions: {
 					guild_id: guildIdValue.toString(),
 					channel_type: channel.type.toString(),

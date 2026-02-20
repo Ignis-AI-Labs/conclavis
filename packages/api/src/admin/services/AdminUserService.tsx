@@ -1,45 +1,45 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {IAdminRepository} from '@fluxer/api/src/admin/IAdminRepository';
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import {AdminBanManagementService} from '@fluxer/api/src/admin/services/AdminBanManagementService';
-import {AdminUserBanService} from '@fluxer/api/src/admin/services/AdminUserBanService';
-import {AdminUserDeletionService} from '@fluxer/api/src/admin/services/AdminUserDeletionService';
-import {AdminUserLookupService} from '@fluxer/api/src/admin/services/AdminUserLookupService';
-import {AdminUserProfileService} from '@fluxer/api/src/admin/services/AdminUserProfileService';
-import {AdminUserSecurityService} from '@fluxer/api/src/admin/services/AdminUserSecurityService';
-import {AdminUserUpdatePropagator} from '@fluxer/api/src/admin/services/AdminUserUpdatePropagator';
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import {createChannelID, createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {KVBulkMessageDeletionQueueService} from '@fluxer/api/src/infrastructure/KVBulkMessageDeletionQueueService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {IAdminRepository} from '@conclavis/api/src/admin/IAdminRepository';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import {AdminBanManagementService} from '@conclavis/api/src/admin/services/AdminBanManagementService';
+import {AdminUserBanService} from '@conclavis/api/src/admin/services/AdminUserBanService';
+import {AdminUserDeletionService} from '@conclavis/api/src/admin/services/AdminUserDeletionService';
+import {AdminUserLookupService} from '@conclavis/api/src/admin/services/AdminUserLookupService';
+import {AdminUserProfileService} from '@conclavis/api/src/admin/services/AdminUserProfileService';
+import {AdminUserSecurityService} from '@conclavis/api/src/admin/services/AdminUserSecurityService';
+import {AdminUserUpdatePropagator} from '@conclavis/api/src/admin/services/AdminUserUpdatePropagator';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import {createChannelID, createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {KVBulkMessageDeletionQueueService} from '@conclavis/api/src/infrastructure/KVBulkMessageDeletionQueueService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 import type {
 	BulkScheduleUserDeletionRequest,
 	BulkUpdateUserFlagsRequest,
@@ -67,7 +67,7 @@ import type {
 	UnlinkPhoneRequest,
 	UpdateSuspiciousActivityFlagsRequest,
 	VerifyUserEmailRequest,
-} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
 import {mapUserToAdminResponse} from '../models/UserTypes';
 
 interface AdminUserServiceDeps {

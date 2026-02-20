@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
 	DEFAULT_COMPACT_MAX_FRACTION_DIGITS,
 	DEFAULT_NUMBER_FALLBACK,
 	DEFAULT_NUMBER_LOCALE,
-} from '@fluxer/number_utils/src/NumberConstants';
-import {getNumberFormatter} from '@fluxer/number_utils/src/NumberFormatterCache';
-import {parseNumberInput} from '@fluxer/number_utils/src/NumberParsing';
+} from '@conclavis/number_utils/src/NumberConstants';
+import {getNumberFormatter} from '@conclavis/number_utils/src/NumberFormatterCache';
+import {parseNumberInput} from '@conclavis/number_utils/src/NumberParsing';
 import type {
 	BoundCompactNumberFormatOptions,
 	BoundCurrencyNumberFormatOptions,
@@ -34,7 +34,7 @@ import type {
 	NumberFormatOptions,
 	NumberFormatterFactoryOptions,
 	NumberInput,
-} from '@fluxer/number_utils/src/NumberTypes';
+} from '@conclavis/number_utils/src/NumberTypes';
 
 interface ResolvedNumberFormatBaseOptions {
 	locale: string;

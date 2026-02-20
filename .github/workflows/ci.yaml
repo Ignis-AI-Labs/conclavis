@@ -27,9 +27,9 @@ jobs:
       - name: Run typecheck
         run: python3 scripts/ci/workflows/ci.py --step typecheck
         env:
-          TURBO_API: https://turborepo.fluxer.dev
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
 
   test:
     runs-on: blacksmith-8vcpu-ubuntu-2404
@@ -53,10 +53,10 @@ jobs:
       - name: Run tests
         run: python3 scripts/ci/workflows/ci.py --step test
         env:
-          FLUXER_CONFIG: config/config.test.json
-          TURBO_API: https://turborepo.fluxer.dev
+          CONCLAVIS_CONFIG: config/config.test.json
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
 
   gateway:
     runs-on: blacksmith-8vcpu-ubuntu-2404
@@ -75,9 +75,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            fluxer_gateway/_build
+            conclavis_gateway/_build
             ~/.cache/rebar3
-          key: rebar3-${{ runner.os }}-${{ hashFiles('fluxer_gateway/rebar.lock') }}
+          key: rebar3-${{ runner.os }}-${{ hashFiles('conclavis_gateway/rebar.lock') }}
           restore-keys: |
             rebar3-${{ runner.os }}-
 
@@ -90,7 +90,7 @@ jobs:
       - name: Run eunit tests
         run: python3 scripts/ci/workflows/ci.py --step gateway_eunit
         env:
-          FLUXER_CONFIG: ../config/config.test.json
+          CONCLAVIS_CONFIG: ../config/config.test.json
 
   knip:
     runs-on: blacksmith-8vcpu-ubuntu-2404
@@ -114,9 +114,9 @@ jobs:
       - name: Run knip
         run: python3 scripts/ci/workflows/ci.py --step knip
         env:
-          TURBO_API: https://turborepo.fluxer.dev
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
 
   ci-scripts:
     runs-on: blacksmith-8vcpu-ubuntu-2404

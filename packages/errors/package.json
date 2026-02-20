@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/errors",
+	"name": "@conclavis/errors",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -12,13 +12,13 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/config": "workspace:*",
-		"@fluxer/constants": "workspace:*",
-		"@fluxer/hono_types": "workspace:*",
-		"@fluxer/i18n": "workspace:*",
-		"@fluxer/logger": "workspace:*",
-		"@fluxer/sentry": "workspace:*",
-		"@fluxer/telemetry": "workspace:*",
+		"@conclavis/config": "workspace:*",
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/hono_types": "workspace:*",
+		"@conclavis/i18n": "workspace:*",
+		"@conclavis/logger": "workspace:*",
+		"@conclavis/sentry": "workspace:*",
+		"@conclavis/telemetry": "workspace:*",
 		"hono": "catalog:"
 	},
 	"devDependencies": {

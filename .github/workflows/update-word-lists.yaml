@@ -48,8 +48,8 @@ jobs:
             - https://github.com/tailscale/tailscale/blob/main/words/tails.txt
           commit-message: 'chore: update word lists from Tailscale upstream'
           files: |
-            fluxer_api/src/words/scales.txt
-            fluxer_api/src/words/tails.txt
+            conclavis_api/src/words/scales.txt
+            conclavis_api/src/words/tails.txt
           labels: automation
 
       - name: No changes detected

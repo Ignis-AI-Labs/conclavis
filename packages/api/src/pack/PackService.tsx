@@ -1,73 +1,73 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {EmojiID, GuildID, StickerID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createEmojiID, createGuildID, createStickerID} from '@fluxer/api/src/BrandedTypes';
+import type {EmojiID, GuildID, StickerID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createEmojiID, createGuildID, createStickerID} from '@conclavis/api/src/BrandedTypes';
 import {
 	mapGuildEmojisWithUsersToResponse,
 	mapGuildEmojiToResponse,
 	mapGuildStickersWithUsersToResponse,
 	mapGuildStickerToResponse,
-} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {ExpressionAssetPurger} from '@fluxer/api/src/guild/services/content/ExpressionAssetPurger';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {ExpressionPack} from '@fluxer/api/src/models/ExpressionPack';
-import type {User} from '@fluxer/api/src/models/User';
+} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {ExpressionAssetPurger} from '@conclavis/api/src/guild/services/content/ExpressionAssetPurger';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {ExpressionPack} from '@conclavis/api/src/models/ExpressionPack';
+import type {User} from '@conclavis/api/src/models/User';
 import type {
 	PackExpressionAccessResolution,
 	PackExpressionAccessResolver,
 	PackExpressionAccessResolverParams,
-} from '@fluxer/api/src/pack/PackExpressionAccessResolver';
-import {mapPackToSummary} from '@fluxer/api/src/pack/PackModel';
-import type {PackRepository, PackType} from '@fluxer/api/src/pack/PackRepository';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
+} from '@conclavis/api/src/pack/PackExpressionAccessResolver';
+import {mapPackToSummary} from '@conclavis/api/src/pack/PackModel';
+import type {PackRepository, PackType} from '@conclavis/api/src/pack/PackRepository';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
 import {
 	MAX_CREATED_PACKS_NON_PREMIUM,
 	MAX_INSTALLED_PACKS_NON_PREMIUM,
 	MAX_PACK_EXPRESSIONS,
-} from '@fluxer/constants/src/LimitConstants';
-import {ManagedTraits} from '@fluxer/constants/src/ManagedTraits';
-import {FeatureAccessError} from '@fluxer/errors/src/domains/core/FeatureAccessError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {UnknownGuildEmojiError} from '@fluxer/errors/src/domains/guild/UnknownGuildEmojiError';
-import {UnknownGuildStickerError} from '@fluxer/errors/src/domains/guild/UnknownGuildStickerError';
-import {InvalidPackTypeError} from '@fluxer/errors/src/domains/pack/InvalidPackTypeError';
-import {MaxPackExpressionsError} from '@fluxer/errors/src/domains/pack/MaxPackExpressionsError';
-import {MaxPackLimitError} from '@fluxer/errors/src/domains/pack/MaxPackLimitError';
-import {PackAccessDeniedError} from '@fluxer/errors/src/domains/pack/PackAccessDeniedError';
-import {UnknownPackError} from '@fluxer/errors/src/domains/pack/UnknownPackError';
+} from '@conclavis/constants/src/LimitConstants';
+import {ManagedTraits} from '@conclavis/constants/src/ManagedTraits';
+import {FeatureAccessError} from '@conclavis/errors/src/domains/core/FeatureAccessError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {UnknownGuildEmojiError} from '@conclavis/errors/src/domains/guild/UnknownGuildEmojiError';
+import {UnknownGuildStickerError} from '@conclavis/errors/src/domains/guild/UnknownGuildStickerError';
+import {InvalidPackTypeError} from '@conclavis/errors/src/domains/pack/InvalidPackTypeError';
+import {MaxPackExpressionsError} from '@conclavis/errors/src/domains/pack/MaxPackExpressionsError';
+import {MaxPackLimitError} from '@conclavis/errors/src/domains/pack/MaxPackLimitError';
+import {PackAccessDeniedError} from '@conclavis/errors/src/domains/pack/PackAccessDeniedError';
+import {UnknownPackError} from '@conclavis/errors/src/domains/pack/UnknownPackError';
 import type {
 	GuildEmojiResponse,
 	GuildEmojiWithUserResponse,
 	GuildStickerResponse,
 	GuildStickerWithUserResponse,
-} from '@fluxer/schema/src/domains/guild/GuildEmojiSchemas';
-import type {PackDashboardResponse, PackDashboardSectionResponse} from '@fluxer/schema/src/domains/pack/PackSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildEmojiSchemas';
+import type {PackDashboardResponse, PackDashboardSectionResponse} from '@conclavis/schema/src/domains/pack/PackSchemas';
 
 export class PackService {
 	constructor(
@@ -534,7 +534,7 @@ export class PackService {
 		});
 
 		const response = mapGuildStickerToResponse(sticker);
-		getMetricsService().counter({name: 'fluxer.stickers.created', value: 1});
+		getMetricsService().counter({name: 'conclavis.stickers.created', value: 1});
 		return response;
 	}
 
@@ -591,7 +591,7 @@ export class PackService {
 		}
 
 		for (const _ of success) {
-			getMetricsService().counter({name: 'fluxer.stickers.created', value: 1});
+			getMetricsService().counter({name: 'conclavis.stickers.created', value: 1});
 		}
 
 		return {success, failed};
@@ -649,7 +649,7 @@ export class PackService {
 			await this.assetPurger.purgeSticker(sticker.id.toString());
 		}
 
-		getMetricsService().counter({name: 'fluxer.stickers.deleted', value: 1});
+		getMetricsService().counter({name: 'conclavis.stickers.deleted', value: 1});
 	}
 
 	private resolveLimitForUser(user: User | null, key: LimitKey, fallback: number): number {

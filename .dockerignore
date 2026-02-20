@@ -37,9 +37,9 @@
 **/Thumbs.db
 **/yarn-debug.log*
 **/yarn-error.log*
-/fluxer_app/src/data/emojis.json
-/fluxer_app/src/locales/*/messages.js
+/conclavis_app/src/data/emojis.json
+/conclavis_app/src/locales/*/messages.js
 dev
-!fluxer_app/dist
-!fluxer_app/dist/**
-!fluxer_devops/cassandra/migrations
+!conclavis_app/dist
+!conclavis_app/dist/**
+!conclavis_devops/cassandra/migrations

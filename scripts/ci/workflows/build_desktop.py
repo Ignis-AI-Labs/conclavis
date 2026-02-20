@@ -141,8 +141,8 @@ ditto -xk "$ZIP" "$tmp"
 APP="$(find "$tmp" -maxdepth 2 -name "*.app" -print -quit)"
 BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")
 
-expected="app.fluxer"
-if [[ "${BUILD_CHANNEL:-stable}" == "canary" ]]; then expected="app.fluxer.canary"; fi
+expected="app.conclavis"
+if [[ "${BUILD_CHANNEL:-stable}" == "canary" ]]; then expected="app.conclavis.canary"; fi
 echo "Bundle id in zip: $BID (expected: $expected)"
 test "$BID" = "$expected"
 """,
@@ -174,7 +174,7 @@ $lines = @(
   ''
   'path = os.environ["NUPKG_PATH"]'
   'build_ver = os.environ["BUILD_VERSION"]'
-  'prefix = os.path.join(os.environ["LOCALAPPDATA"], "fluxer_app", f"app-{build_ver}", "resources", "app.asar.unpacked")'
+  'prefix = os.path.join(os.environ["LOCALAPPDATA"], "conclavis_app", f"app-{build_ver}", "resources", "app.asar.unpacked")'
   'max_len = int(os.environ.get("MAX_WINDOWS_PATH_LEN", "260"))'
   'headroom = int(os.environ.get("PATH_HEADROOM", "10"))'
   'limit = max_len - headroom'
@@ -211,7 +211,7 @@ python $scriptPath
         r"""
 New-Item -ItemType Directory -Force upload_staging | Out-Null
 
-$dist = Join-Path $env:WORKDIR "fluxer_desktop/dist-electron"
+$dist = Join-Path $env:WORKDIR "conclavis_desktop/dist-electron"
 $sqDirName = if ($env:ARCH -eq "arm64") { "squirrel-windows-arm64" } else { "squirrel-windows" }
 $sqFallbackName = if ($sqDirName -eq "squirrel-windows") { "squirrel-windows-arm64" } else { "squirrel-windows" }
 
@@ -246,7 +246,7 @@ Get-ChildItem -Force upload_staging | Format-Table -AutoSize
     "prepare_artifacts_unix": """
 set -euo pipefail
 mkdir -p upload_staging
-DIST="${WORKDIR}/fluxer_desktop/dist-electron"
+DIST="${WORKDIR}/conclavis_desktop/dist-electron"
 
 cp -f "$DIST"/*.dmg upload_staging/ 2>/dev/null || true
 cp -f "$DIST"/*.zip upload_staging/ 2>/dev/null || true
@@ -298,11 +298,11 @@ set -euo pipefail
 mkdir -p s3_payload
 
 shopt -s nullglob
-for dir in artifacts/fluxer-desktop-${CHANNEL}-*; do
+for dir in artifacts/conclavis-desktop-${CHANNEL}-*; do
   [ -d "$dir" ] || continue
 
   base="$(basename "$dir")"
-  if [[ "$base" =~ ^fluxer-desktop-[a-z]+-([a-z]+)-([a-z0-9]+)$ ]]; then
+  if [[ "$base" =~ ^conclavis-desktop-[a-z]+-([a-z]+)-([a-z0-9]+)$ ]]; then
     platform="${BASH_REMATCH[1]}"
     arch="${BASH_REMATCH[2]}"
   else

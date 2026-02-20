@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {CdnEndpoints} from '@fluxer/constants/src/CdnEndpoints';
-import type {HttpStatusCode} from '@fluxer/constants/src/HttpConstants';
-import {HttpStatus} from '@fluxer/constants/src/HttpConstants';
-import {createErrorHandler} from '@fluxer/errors/src/ErrorHandler';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import {captureException} from '@fluxer/sentry/src/Sentry';
-import {ErrorPage} from '@fluxer/ui/src/pages/ErrorPage';
+import {CdnEndpoints} from '@conclavis/constants/src/CdnEndpoints';
+import type {HttpStatusCode} from '@conclavis/constants/src/HttpConstants';
+import {HttpStatus} from '@conclavis/constants/src/HttpConstants';
+import {createErrorHandler} from '@conclavis/errors/src/ErrorHandler';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import {captureException} from '@conclavis/sentry/src/Sentry';
+import {ErrorPage} from '@conclavis/ui/src/pages/ErrorPage';
 import type {Context, ErrorHandler} from 'hono';
 
 const KNOWN_HTTP_STATUS_CODES: Array<HttpStatusCode> = Object.values(HttpStatus);
@@ -44,7 +44,7 @@ export function createAdminErrorHandler(
 		logError: (error, c) => {
 			const isExpectedError = error instanceof Error && 'isExpected' in error && error.isExpected;
 
-			if (!(error instanceof FluxerError || isExpectedError)) {
+			if (!(error instanceof ConclavisError || isExpectedError)) {
 				captureException(error);
 			}
 

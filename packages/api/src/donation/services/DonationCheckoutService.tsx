@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import type {IDonationRepository} from '@fluxer/api/src/donation/IDonationRepository';
-import type {IEmailDnsValidationService} from '@fluxer/api/src/infrastructure/IEmailDnsValidationService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {DonationAmountInvalidError} from '@fluxer/errors/src/domains/donation/DonationAmountInvalidError';
-import {StripeError} from '@fluxer/errors/src/domains/payment/StripeError';
-import {StripePaymentNotAvailableError} from '@fluxer/errors/src/domains/payment/StripePaymentNotAvailableError';
+import {Config} from '@conclavis/api/src/Config';
+import type {IDonationRepository} from '@conclavis/api/src/donation/IDonationRepository';
+import type {IEmailDnsValidationService} from '@conclavis/api/src/infrastructure/IEmailDnsValidationService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {DonationAmountInvalidError} from '@conclavis/errors/src/domains/donation/DonationAmountInvalidError';
+import {StripeError} from '@conclavis/errors/src/domains/payment/StripeError';
+import {StripePaymentNotAvailableError} from '@conclavis/errors/src/domains/payment/StripePaymentNotAvailableError';
 import type Stripe from 'stripe';
 
 const MIN_DONATION_CENTS = 500;
@@ -73,8 +73,8 @@ export class DonationCheckoutService {
 						price_data: {
 							currency: params.currency,
 							product_data: {
-								name: 'Fluxer Recurring Donation',
-								description: `${params.interval === 'month' ? 'Monthly' : 'Yearly'} donation to support Fluxer`,
+								name: 'Conclavis Recurring Donation',
+								description: `${params.interval === 'month' ? 'Monthly' : 'Yearly'} donation to support Conclavis`,
 							},
 							unit_amount: params.amountCents,
 							recurring: {
@@ -87,8 +87,8 @@ export class DonationCheckoutService {
 						price_data: {
 							currency: params.currency,
 							product_data: {
-								name: 'Fluxer Donation',
-								description: 'One-time donation to support Fluxer',
+								name: 'Conclavis Donation',
+								description: 'One-time donation to support Conclavis',
 							},
 							unit_amount: params.amountCents,
 						},

@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {SnowflakeTypeRef} from '@fluxer/openapi/src/converters/BuiltInSchemas';
-import {analyzeSecurityRequirements} from '@fluxer/openapi/src/extractors/MiddlewareAnalyzer';
+import {SnowflakeTypeRef} from '@conclavis/openapi/src/converters/BuiltInSchemas';
+import {analyzeSecurityRequirements} from '@conclavis/openapi/src/extractors/MiddlewareAnalyzer';
 import type {
 	ExtractedRoute,
 	ExtractedValidator,
@@ -28,11 +28,11 @@ import type {
 	OpenAPIResponse,
 	OpenAPISchema,
 	OpenAPISchemaOrRef,
-} from '@fluxer/openapi/src/OpenAPITypes';
-import {extractPathParameters} from '@fluxer/openapi/src/registry/ParameterRegistry';
-import {getErrorResponses, getNoContentResponse} from '@fluxer/openapi/src/registry/ResponseRegistry';
-import type {LoadedSchema} from '@fluxer/openapi/src/registry/SchemaLoader';
-import type {SchemaRegistry} from '@fluxer/openapi/src/registry/SchemaRegistry';
+} from '@conclavis/openapi/src/OpenAPITypes';
+import {extractPathParameters} from '@conclavis/openapi/src/registry/ParameterRegistry';
+import {getErrorResponses, getNoContentResponse} from '@conclavis/openapi/src/registry/ResponseRegistry';
+import type {LoadedSchema} from '@conclavis/openapi/src/registry/SchemaLoader';
+import type {SchemaRegistry} from '@conclavis/openapi/src/registry/SchemaRegistry';
 
 interface OpenAPIOperationBuilderDependencies {
 	readonly schemaRegistry: SchemaRegistry;

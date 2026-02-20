@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {EmojiID, GuildID, UserID, WebhookID} from '@fluxer/api/src/BrandedTypes';
-import {createEmojiID} from '@fluxer/api/src/BrandedTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {GuildEmoji} from '@fluxer/api/src/models/GuildEmoji';
+import type {EmojiID, GuildID, UserID, WebhookID} from '@conclavis/api/src/BrandedTypes';
+import {createEmojiID} from '@conclavis/api/src/BrandedTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {GuildEmoji} from '@conclavis/api/src/models/GuildEmoji';
 import type {
 	PackExpressionAccessResolution,
 	PackExpressionAccessResolver,
-} from '@fluxer/api/src/pack/PackExpressionAccessResolver';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
+} from '@conclavis/api/src/pack/PackExpressionAccessResolver';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
 
 type EmojiGuildRepository = Pick<IGuildRepositoryAggregate, 'getEmoji' | 'getEmojiById'>;
 type EmojiUserRepository = Pick<IUserAccountRepository, 'findUnique'>;

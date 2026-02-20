@@ -3,7 +3,7 @@
 	"compilerOptions": {
 		"lib": ["ESNext", "DOM"],
 		"paths": {
-			"@fluxer/*": ["./../../packages/*"]
+			"@conclavis/*": ["./../../packages/*"]
 		}
 	},
 	"include": ["src/**/*.tsx", "src/**/*.ts"]

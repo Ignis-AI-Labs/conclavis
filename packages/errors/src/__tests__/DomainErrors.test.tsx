@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
-import {HttpStatus} from '@fluxer/constants/src/HttpConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InvalidPhoneNumberError} from '@fluxer/errors/src/domains/auth/InvalidPhoneNumberError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {BadRequestError} from '@fluxer/errors/src/domains/core/BadRequestError';
-import {ForbiddenError} from '@fluxer/errors/src/domains/core/ForbiddenError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {InternalServerError} from '@fluxer/errors/src/domains/core/InternalServerError';
-import {NotFoundError} from '@fluxer/errors/src/domains/core/NotFoundError';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
+import {HttpStatus} from '@conclavis/constants/src/HttpConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InvalidPhoneNumberError} from '@conclavis/errors/src/domains/auth/InvalidPhoneNumberError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {BadRequestError} from '@conclavis/errors/src/domains/core/BadRequestError';
+import {ForbiddenError} from '@conclavis/errors/src/domains/core/ForbiddenError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {InternalServerError} from '@conclavis/errors/src/domains/core/InternalServerError';
+import {NotFoundError} from '@conclavis/errors/src/domains/core/NotFoundError';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
 import {describe, expect, it} from 'vitest';
 
 interface ErrorResponse {
@@ -84,9 +84,9 @@ describe('Domain Errors', () => {
 				expect(error.messageVariables).toEqual({count: 5});
 			});
 
-			it('should be instance of FluxerError', () => {
+			it('should be instance of ConclavisError', () => {
 				const error = new BadRequestError({code: APIErrorCodes.INVALID_REQUEST});
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 			});
 		});
 
@@ -108,9 +108,9 @@ describe('Domain Errors', () => {
 				expect(error.messageVariables).toEqual({userId: '12345'});
 			});
 
-			it('should be instance of FluxerError', () => {
+			it('should be instance of ConclavisError', () => {
 				const error = new NotFoundError({code: APIErrorCodes.UNKNOWN_USER});
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 			});
 		});
 
@@ -123,9 +123,9 @@ describe('Domain Errors', () => {
 				expect(error.message).toBe(APIErrorCodes.ACCESS_DENIED);
 			});
 
-			it('should be instance of FluxerError', () => {
+			it('should be instance of ConclavisError', () => {
 				const error = new ForbiddenError({code: APIErrorCodes.ACCESS_DENIED});
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 			});
 		});
 
@@ -138,9 +138,9 @@ describe('Domain Errors', () => {
 				expect(error.message).toBe(APIErrorCodes.GENERAL_ERROR);
 			});
 
-			it('should be instance of FluxerError', () => {
+			it('should be instance of ConclavisError', () => {
 				const error = new InternalServerError({code: APIErrorCodes.GENERAL_ERROR});
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 			});
 		});
 
@@ -228,9 +228,9 @@ describe('Domain Errors', () => {
 				expect(error).toBeInstanceOf(BadRequestError);
 			});
 
-			it('should be instance of FluxerError', () => {
+			it('should be instance of ConclavisError', () => {
 				const error = new InvalidPhoneNumberError();
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 			});
 		});
 	});
@@ -249,9 +249,9 @@ describe('Domain Errors', () => {
 				expect(error).toBeInstanceOf(NotFoundError);
 			});
 
-			it('should be instance of FluxerError', () => {
+			it('should be instance of ConclavisError', () => {
 				const error = new UnknownChannelError();
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 			});
 		});
 
@@ -344,7 +344,7 @@ describe('Domain Errors', () => {
 
 			expect(error).toBeInstanceOf(InvalidPhoneNumberError);
 			expect(error).toBeInstanceOf(BadRequestError);
-			expect(error).toBeInstanceOf(FluxerError);
+			expect(error).toBeInstanceOf(ConclavisError);
 			expect(error).toBeInstanceOf(Error);
 		});
 
@@ -362,7 +362,7 @@ describe('Domain Errors', () => {
 			try {
 				throw error;
 			} catch (e) {
-				if (e instanceof FluxerError) {
+				if (e instanceof ConclavisError) {
 					expect(e.status).toBe(404);
 				}
 			}

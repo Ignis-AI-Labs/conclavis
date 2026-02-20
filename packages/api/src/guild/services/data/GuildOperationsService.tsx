@@ -1,45 +1,45 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createGuildID, guildIdToRoleId} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import {BatchBuilder} from '@fluxer/api/src/database/Cassandra';
-import type {GuildRow} from '@fluxer/api/src/database/types/GuildTypes';
-import {mapGuildToGuildResponse, mapGuildToPartialResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildDiscoveryRepository} from '@fluxer/api/src/guild/repositories/GuildDiscoveryRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildDataHelpers} from '@fluxer/api/src/guild/services/data/GuildDataHelpers';
-import type {EntityAssetService, PreparedAssetUpload} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {Guild} from '@fluxer/api/src/models/Guild';
-import type {User} from '@fluxer/api/src/models/User';
-import {getGuildSearchService} from '@fluxer/api/src/SearchFactory';
-import type {GuildDiscoveryContext} from '@fluxer/api/src/search/guild/GuildSearchSerializer';
+import type {ChannelID, GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createGuildID, guildIdToRoleId} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import {BatchBuilder} from '@conclavis/api/src/database/Cassandra';
+import type {GuildRow} from '@conclavis/api/src/database/types/GuildTypes';
+import {mapGuildToGuildResponse, mapGuildToPartialResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildDiscoveryRepository} from '@conclavis/api/src/guild/repositories/GuildDiscoveryRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildDataHelpers} from '@conclavis/api/src/guild/services/data/GuildDataHelpers';
+import type {EntityAssetService, PreparedAssetUpload} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {Guild} from '@conclavis/api/src/models/Guild';
+import type {User} from '@conclavis/api/src/models/User';
+import {getGuildSearchService} from '@conclavis/api/src/SearchFactory';
+import type {GuildDiscoveryContext} from '@conclavis/api/src/search/guild/GuildSearchSerializer';
 import {
 	Channels,
 	ChannelsByGuild,
@@ -47,36 +47,36 @@ import {
 	GuildMembersByUserId,
 	GuildRoles,
 	Guilds,
-} from '@fluxer/api/src/Tables';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import {withSpan} from '@fluxer/api/src/telemetry/Tracing';
-import type {GuildManagedTraitService} from '@fluxer/api/src/traits/GuildManagedTraitService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserSettingsToResponse} from '@fluxer/api/src/user/UserMappers';
-import {removeGuildFromUserFolders} from '@fluxer/api/src/user/utils/GuildFolderUtils';
-import {areFeatureSetsEqual} from '@fluxer/api/src/utils/featureUtils';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {ChannelTypes, DEFAULT_PERMISSIONS, Permissions} from '@fluxer/constants/src/ChannelConstants';
+} from '@conclavis/api/src/Tables';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import {withSpan} from '@conclavis/api/src/telemetry/Tracing';
+import type {GuildManagedTraitService} from '@conclavis/api/src/traits/GuildManagedTraitService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserSettingsToResponse} from '@conclavis/api/src/user/UserMappers';
+import {removeGuildFromUserFolders} from '@conclavis/api/src/user/utils/GuildFolderUtils';
+import {areFeatureSetsEqual} from '@conclavis/api/src/utils/featureUtils';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {ChannelTypes, DEFAULT_PERMISSIONS, Permissions} from '@conclavis/constants/src/ChannelConstants';
 import {
 	GuildFeatures,
 	GuildSplashCardAlignment,
 	type GuildSplashCardAlignmentValue,
 	JoinSourceTypes,
 	SystemChannelFlags,
-} from '@fluxer/constants/src/GuildConstants';
-import {MAX_GUILDS_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
-import {DEFAULT_GUILD_FOLDER_ICON, UNCATEGORIZED_FOLDER_ID} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {AccessDeniedError} from '@fluxer/errors/src/domains/core/AccessDeniedError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {MaxGuildsError} from '@fluxer/errors/src/domains/guild/MaxGuildsError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {resolveLimit} from '@fluxer/limits/src/LimitResolver';
-import type {GuildCreateRequest, GuildUpdateRequest} from '@fluxer/schema/src/domains/guild/GuildRequestSchemas';
-import type {GuildPartialResponse, GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import {extractTimestamp} from '@fluxer/snowflake/src/SnowflakeUtils';
+} from '@conclavis/constants/src/GuildConstants';
+import {MAX_GUILDS_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
+import {DEFAULT_GUILD_FOLDER_ICON, UNCATEGORIZED_FOLDER_ID} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {AccessDeniedError} from '@conclavis/errors/src/domains/core/AccessDeniedError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {MaxGuildsError} from '@conclavis/errors/src/domains/guild/MaxGuildsError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {resolveLimit} from '@conclavis/limits/src/LimitResolver';
+import type {GuildCreateRequest, GuildUpdateRequest} from '@conclavis/schema/src/domains/guild/GuildRequestSchemas';
+import type {GuildPartialResponse, GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import {extractTimestamp} from '@conclavis/snowflake/src/SnowflakeUtils';
 
 interface PreparedGuildAssets {
 	icon: PreparedAssetUpload | null;
@@ -224,7 +224,7 @@ export class GuildOperationsService {
 		params: {user: User; data: GuildCreateRequest},
 		_auditLogReason?: string | null,
 	): Promise<GuildResponse> {
-		return await withBusinessSpan('fluxer.guild.create', 'fluxer.guilds.created', {}, () =>
+		return await withBusinessSpan('conclavis.guild.create', 'conclavis.guilds.created', {}, () =>
 			this.performCreateGuild(params, _auditLogReason),
 		);
 	}
@@ -450,7 +450,7 @@ export class GuildOperationsService {
 			}
 
 			getMetricsService().counter({
-				name: 'fluxer.guilds.created',
+				name: 'conclavis.guilds.created',
 				dimensions: {
 					guild_id: guildId.toString(),
 				},
@@ -803,7 +803,7 @@ export class GuildOperationsService {
 
 		if (data.name !== undefined && currentGuild.name !== updatedGuild.name) {
 			getMetricsService().counter({
-				name: 'fluxer.guilds.updated',
+				name: 'conclavis.guilds.updated',
 				dimensions: {
 					guild_id: guildId.toString(),
 					update_type: 'name',
@@ -812,7 +812,7 @@ export class GuildOperationsService {
 		}
 		if (data.icon !== undefined && currentGuild.iconHash !== updatedGuild.iconHash) {
 			getMetricsService().counter({
-				name: 'fluxer.guilds.updated',
+				name: 'conclavis.guilds.updated',
 				dimensions: {
 					guild_id: guildId.toString(),
 					update_type: 'icon',
@@ -821,7 +821,7 @@ export class GuildOperationsService {
 		}
 		if (data.banner !== undefined && currentGuild.bannerHash !== updatedGuild.bannerHash) {
 			getMetricsService().counter({
-				name: 'fluxer.guilds.updated',
+				name: 'conclavis.guilds.updated',
 				dimensions: {
 					guild_id: guildId.toString(),
 					update_type: 'banner',
@@ -889,7 +889,7 @@ export class GuildOperationsService {
 	private async performGuildDeletion(guildId: GuildID): Promise<void> {
 		return await withSpan(
 			{
-				name: 'fluxer.guild.delete',
+				name: 'conclavis.guild.delete',
 				attributes: {},
 			},
 			async () => {
@@ -951,7 +951,7 @@ export class GuildOperationsService {
 					}
 
 					getMetricsService().counter({
-						name: 'fluxer.guilds.deleted',
+						name: 'conclavis.guilds.deleted',
 						dimensions: {
 							guild_id: guildId.toString(),
 						},

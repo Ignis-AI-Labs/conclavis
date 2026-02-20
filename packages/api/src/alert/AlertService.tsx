@@ -1,25 +1,25 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Logger} from '@fluxer/api/src/Logger';
-import * as FetchUtils from '@fluxer/api/src/utils/FetchUtils';
-import {FLUXER_USER_AGENT} from '@fluxer/constants/src/Core';
+import {Logger} from '@conclavis/api/src/Logger';
+import * as FetchUtils from '@conclavis/api/src/utils/FetchUtils';
+import {CONCLAVIS_USER_AGENT} from '@conclavis/constants/src/Core';
 import {ms} from 'itty-time';
 
 export interface GuildCrashAlertParams {
@@ -46,7 +46,7 @@ export class AlertService {
 		if (!this.webhookUrl) return;
 
 		const timestamp = params.timestamp ?? new Date().toISOString();
-		const boundary = `----FluxerCrash${Date.now()}`;
+		const boundary = `----ConclavisCrash${Date.now()}`;
 		const payload = {
 			content: 'Guild crash detected on the gateway.',
 			embeds: [
@@ -59,7 +59,7 @@ export class AlertService {
 						{name: 'Timestamp', value: timestamp, inline: true},
 					],
 					footer: {
-						text: 'Fluxer Gateway Alerts',
+						text: 'Conclavis Gateway Alerts',
 					},
 					timestamp,
 				},
@@ -88,7 +88,7 @@ export class AlertService {
 				method: 'POST',
 				headers: {
 					'Content-Type': `multipart/form-data; boundary=${boundary}`,
-					'User-Agent': FLUXER_USER_AGENT,
+					'User-Agent': CONCLAVIS_USER_AGENT,
 				},
 				body,
 				timeout: ms('15 seconds'),

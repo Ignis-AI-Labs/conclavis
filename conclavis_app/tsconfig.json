@@ -1,0 +1,33 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "../tsconfigs/frontend.json",
+	"compilerOptions": {
+		"target": "ES2023",
+		"lib": ["DOM", "DOM.Iterable", "ES2023"],
+		"moduleDetection": "force",
+		"verbatimModuleSyntax": true,
+		"allowArbitraryExtensions": true,
+		"sourceMap": true,
+		"noImplicitReturns": true,
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"downlevelIteration": true,
+		"paths": {
+			"@app/*": ["./src/*"],
+			"@app_scripts/*": ["./scripts/*"],
+			"@pkgs/*": ["./pkgs/*"],
+			"@conclavis/constants/src/*": ["./../packages/constants/src/*"],
+			"@conclavis/date_utils/src/*": ["./../packages/date_utils/src/*"],
+			"@conclavis/geo_utils/src/*": ["./../packages/geo_utils/src/*"],
+			"@conclavis/limits/src/*": ["./../packages/limits/src/*"],
+			"@conclavis/list_utils/src/*": ["./../packages/list_utils/src/*"],
+			"@conclavis/markdown_parser/src/*": ["./../packages/markdown_parser/src/*"],
+			"@conclavis/number_utils/src/*": ["./../packages/number_utils/src/*"],
+			"@conclavis/schema/src/*": ["./../packages/schema/src/*"],
+			"@conclavis/snowflake/src/*": ["./../packages/snowflake/src/*"],
+			"@conclavis/ui/src/*": ["./../packages/ui/src/*"]
+		}
+	},
+	"include": ["./src/**/*", "./scripts/**/*"],
+	"exclude": ["node_modules", "dist", "coverage"]
+}

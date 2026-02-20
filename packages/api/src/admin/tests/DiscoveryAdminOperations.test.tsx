@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createTestAccount, setUserACLs, type TestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {createGuild, getGuild} from '@fluxer/api/src/guild/tests/GuildTestUtils';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS, TEST_IDS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilder, createBuilderWithoutAuth} from '@fluxer/api/src/test/TestRequestBuilder';
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
-import {DiscoveryCategories} from '@fluxer/constants/src/DiscoveryConstants';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import type {DiscoveryApplicationResponse} from '@fluxer/schema/src/domains/guild/GuildDiscoverySchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import {createTestAccount, setUserACLs, type TestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {createGuild, getGuild} from '@conclavis/api/src/guild/tests/GuildTestUtils';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS, TEST_IDS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilder, createBuilderWithoutAuth} from '@conclavis/api/src/test/TestRequestBuilder';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
+import {DiscoveryCategories} from '@conclavis/constants/src/DiscoveryConstants';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import type {DiscoveryApplicationResponse} from '@conclavis/schema/src/domains/guild/GuildDiscoverySchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 import {afterEach, beforeEach, describe, expect, test} from 'vitest';
 
 async function setGuildMemberCount(harness: ApiTestHarness, guildId: string, memberCount: number): Promise<void> {

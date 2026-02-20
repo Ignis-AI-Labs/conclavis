@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {ExactRow} from '@fluxer/api/src/database/types/DatabaseRowTypes';
-import type {GiftCodeRow, PaymentBySubscriptionRow, PaymentRow} from '@fluxer/api/src/database/types/PaymentTypes';
-import type {PushSubscriptionRow, RecentMentionRow} from '@fluxer/api/src/database/types/UserTypes';
-import type {GiftCode} from '@fluxer/api/src/models/GiftCode';
-import type {Payment} from '@fluxer/api/src/models/Payment';
-import type {PushSubscription} from '@fluxer/api/src/models/PushSubscription';
-import type {RecentMention} from '@fluxer/api/src/models/RecentMention';
-import type {SavedMessage} from '@fluxer/api/src/models/SavedMessage';
-import type {VisionarySlot} from '@fluxer/api/src/models/VisionarySlot';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {ExactRow} from '@conclavis/api/src/database/types/DatabaseRowTypes';
+import type {GiftCodeRow, PaymentBySubscriptionRow, PaymentRow} from '@conclavis/api/src/database/types/PaymentTypes';
+import type {PushSubscriptionRow, RecentMentionRow} from '@conclavis/api/src/database/types/UserTypes';
+import type {GiftCode} from '@conclavis/api/src/models/GiftCode';
+import type {Payment} from '@conclavis/api/src/models/Payment';
+import type {PushSubscription} from '@conclavis/api/src/models/PushSubscription';
+import type {RecentMention} from '@conclavis/api/src/models/RecentMention';
+import type {SavedMessage} from '@conclavis/api/src/models/SavedMessage';
+import type {VisionarySlot} from '@conclavis/api/src/models/VisionarySlot';
 
 export interface IUserContentRepository {
 	getRecentMention(userId: UserID, messageId: MessageID): Promise<RecentMention | null>;

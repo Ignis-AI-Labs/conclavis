@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Parser} from '@fluxer/markdown_parser/src/parser/Parser';
-import {NodeType, ParserFlags} from '@fluxer/markdown_parser/src/types/Enums';
-import type {TextNode} from '@fluxer/markdown_parser/src/types/Nodes';
+import {Parser} from '@conclavis/markdown_parser/src/parser/Parser';
+import {NodeType, ParserFlags} from '@conclavis/markdown_parser/src/types/Enums';
+import type {TextNode} from '@conclavis/markdown_parser/src/types/Nodes';
 import {describe, expect, test} from 'vitest';
 
-describe('Fluxer Markdown Parser', () => {
+describe('Conclavis Markdown Parser', () => {
 	test('inline nodes', () => {
 		const input =
 			'This is **strong**, *emphasis*, __underline__, ~~strikethrough~~, `inline code`, and a [link](https://example.com). Also, visit https://rust-lang.org.';

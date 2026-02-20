@@ -1,47 +1,47 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {createHash, randomBytes} from 'node:crypto';
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
 import {
 	parseTokenEndpointResponse,
 	sanitizeSsoRedirectTo,
 	tryDiscoverOidcProviderMetadata,
-} from '@fluxer/api/src/auth/services/SsoUtils';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {KVActivityTracker} from '@fluxer/api/src/infrastructure/KVActivityTracker';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {InstanceConfigRepository, InstanceSsoConfig} from '@fluxer/api/src/instance/InstanceConfigRepository';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import * as FetchUtils from '@fluxer/api/src/utils/FetchUtils';
-import {generateRandomUsername} from '@fluxer/api/src/utils/UsernameGenerator';
-import {deriveUsernameFromDisplayName} from '@fluxer/api/src/utils/UsernameSuggestionUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {SsoRequiredError} from '@fluxer/errors/src/domains/auth/SsoRequiredError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {createPublicInternetRequestUrlPolicy} from '@fluxer/http_client/src/PublicInternetRequestUrlPolicy';
+} from '@conclavis/api/src/auth/services/SsoUtils';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {KVActivityTracker} from '@conclavis/api/src/infrastructure/KVActivityTracker';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {InstanceConfigRepository, InstanceSsoConfig} from '@conclavis/api/src/instance/InstanceConfigRepository';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import * as FetchUtils from '@conclavis/api/src/utils/FetchUtils';
+import {generateRandomUsername} from '@conclavis/api/src/utils/UsernameGenerator';
+import {deriveUsernameFromDisplayName} from '@conclavis/api/src/utils/UsernameSuggestionUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {SsoRequiredError} from '@conclavis/errors/src/domains/auth/SsoRequiredError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {createPublicInternetRequestUrlPolicy} from '@conclavis/http_client/src/PublicInternetRequestUrlPolicy';
 import {ms, seconds} from 'itty-time';
 import {
 	type CryptoKey,

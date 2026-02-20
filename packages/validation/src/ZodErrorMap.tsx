@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {resolveZodIssueValidationErrorCode} from '@fluxer/validation/src/error_map/ZodIssueErrorCodeResolver';
-import {isValidationErrorCode} from '@fluxer/validation/src/shared/ValidationErrorCodeUtils';
+import {resolveZodIssueValidationErrorCode} from '@conclavis/validation/src/error_map/ZodIssueErrorCodeResolver';
+import {isValidationErrorCode} from '@conclavis/validation/src/shared/ValidationErrorCodeUtils';
 import {z} from 'zod';
 
-let isFluxerErrorMapInitialized = false;
+let isConclavisErrorMapInitialized = false;
 
-export function fluxerZodErrorMap(
+export function conclavisZodErrorMap(
 	issue: Parameters<z.core.$ZodErrorMap>[0],
 ): {message: string} | string | undefined | null {
 	if (typeof issue.message === 'string' && isValidationErrorCode(issue.message)) {
@@ -33,11 +33,11 @@ export function fluxerZodErrorMap(
 	return {message: resolveZodIssueValidationErrorCode(issue)};
 }
 
-export function initializeFluxerErrorMap(): void {
-	if (isFluxerErrorMapInitialized) {
+export function initializeConclavisErrorMap(): void {
+	if (isConclavisErrorMapInitialized) {
 		return;
 	}
 
-	z.config({customError: fluxerZodErrorMap});
-	isFluxerErrorMapInitialized = true;
+	z.config({customError: conclavisZodErrorMap});
+	isConclavisErrorMapInitialized = true;
 }

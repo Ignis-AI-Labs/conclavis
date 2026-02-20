@@ -1,41 +1,41 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {SudoVerificationResult} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {userHasMfa} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {createEmailVerificationToken} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {MfaBackupCode} from '@fluxer/api/src/models/MfaBackupCode';
-import type {User} from '@fluxer/api/src/models/User';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserAuthRepository} from '@fluxer/api/src/user/repositories/IUserAuthRepository';
-import {mapUserToPrivateResponse} from '@fluxer/api/src/user/UserMappers';
-import * as RandomUtils from '@fluxer/api/src/utils/RandomUtils';
-import {UserAuthenticatorTypes} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {MfaNotDisabledError} from '@fluxer/errors/src/domains/auth/MfaNotDisabledError';
-import {MfaNotEnabledError} from '@fluxer/errors/src/domains/auth/MfaNotEnabledError';
-import {SudoModeRequiredError} from '@fluxer/errors/src/domains/auth/SudoModeRequiredError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {SudoVerificationResult} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {userHasMfa} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {createEmailVerificationToken} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {MfaBackupCode} from '@conclavis/api/src/models/MfaBackupCode';
+import type {User} from '@conclavis/api/src/models/User';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserAuthRepository} from '@conclavis/api/src/user/repositories/IUserAuthRepository';
+import {mapUserToPrivateResponse} from '@conclavis/api/src/user/UserMappers';
+import * as RandomUtils from '@conclavis/api/src/utils/RandomUtils';
+import {UserAuthenticatorTypes} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {MfaNotDisabledError} from '@conclavis/errors/src/domains/auth/MfaNotDisabledError';
+import {MfaNotEnabledError} from '@conclavis/errors/src/domains/auth/MfaNotEnabledError';
+import {SudoModeRequiredError} from '@conclavis/errors/src/domains/auth/SudoModeRequiredError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
 
 export class UserAuthService {
 	constructor(

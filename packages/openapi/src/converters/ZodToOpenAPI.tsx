@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
@@ -29,33 +29,33 @@ import {
 	SnowflakeTypeRef,
 	UnsignedInt64TypeRef,
 	UsernameTypeRef,
-} from '@fluxer/openapi/src/converters/BuiltInSchemas';
-import {CustomSchemaType} from '@fluxer/openapi/src/schemas/CustomSchemaType';
-import type {OpenAPISchema, OpenAPISchemaOrRef} from '@fluxer/openapi/src/Types';
+} from '@conclavis/openapi/src/converters/BuiltInSchemas';
+import {CustomSchemaType} from '@conclavis/openapi/src/schemas/CustomSchemaType';
+import type {OpenAPISchema, OpenAPISchemaOrRef} from '@conclavis/openapi/src/Types';
 import type {ZodTypeAny} from 'zod';
 
-const FLUXER_SCHEMA_NAME = Symbol('fluxer.openapi.schemaName');
-const FLUXER_CUSTOM_TYPE_KEY = '__fluxer_custom_type__';
+const CONCLAVIS_SCHEMA_NAME = Symbol('conclavis.openapi.schemaName');
+const CONCLAVIS_CUSTOM_TYPE_KEY = '__conclavis_custom_type__';
 
 const bitflagSchemaRegistry = new Map<string, OpenAPISchema>();
 const int32EnumSchemaRegistry = new Map<string, OpenAPISchema>();
 
 export function setSchemaName(schema: ZodTypeAny, name: string): void {
-	(schema as {[FLUXER_SCHEMA_NAME]?: string})[FLUXER_SCHEMA_NAME] = name;
+	(schema as {[CONCLAVIS_SCHEMA_NAME]?: string})[CONCLAVIS_SCHEMA_NAME] = name;
 }
 
 function getSchemaName(schema: ZodTypeAny): string | undefined {
-	return (schema as {[FLUXER_SCHEMA_NAME]?: string})[FLUXER_SCHEMA_NAME];
+	return (schema as {[CONCLAVIS_SCHEMA_NAME]?: string})[CONCLAVIS_SCHEMA_NAME];
 }
 
 export function setCustomType(schema: ZodTypeAny, typeName: string): ZodTypeAny {
-	(schema as unknown as Record<string, unknown>)[FLUXER_CUSTOM_TYPE_KEY] = typeName;
+	(schema as unknown as Record<string, unknown>)[CONCLAVIS_CUSTOM_TYPE_KEY] = typeName;
 	return schema;
 }
 
 function getCustomType(schema: ZodTypeAny, depth = 0): string | undefined {
 	if (depth > 20) return undefined;
-	const direct = (schema as unknown as Record<string, unknown>)[FLUXER_CUSTOM_TYPE_KEY];
+	const direct = (schema as unknown as Record<string, unknown>)[CONCLAVIS_CUSTOM_TYPE_KEY];
 	if (typeof direct === 'string') return direct;
 	const parent = (schema as {_zod?: {parent?: ZodTypeAny}})._zod?.parent;
 	if (parent) {
@@ -80,7 +80,7 @@ interface EnumEntry {
 	description?: string;
 }
 
-interface FluxerTypeAnnotation {
+interface ConclavisTypeAnnotation {
 	typeName: string;
 	userDescription: string | undefined;
 	enumNames?: Array<string>;
@@ -210,10 +210,10 @@ function splitTypeAndDescription(rest: string): {typeAndData: string; userDescri
 	};
 }
 
-function parseFluxerTypeAnnotation(description: string | undefined): FluxerTypeAnnotation | null {
-	if (!description?.startsWith('fluxer:')) return null;
+function parseConclavisTypeAnnotation(description: string | undefined): ConclavisTypeAnnotation | null {
+	if (!description?.startsWith('conclavis:')) return null;
 
-	const rest = description.slice('fluxer:'.length);
+	const rest = description.slice('conclavis:'.length);
 	const {typeAndData, userDescription: rawUserDescription} = splitTypeAndDescription(rest);
 
 	let userDescription = rawUserDescription;
@@ -676,8 +676,8 @@ function getDescription(schema: ZodTypeAny): string | undefined {
 
 function getUserDescription(schema: ZodTypeAny): string | undefined {
 	const description = getDescription(schema);
-	const fluxer = parseFluxerTypeAnnotation(description);
-	if (fluxer) return fluxer.userDescription;
+	const conclavis = parseConclavisTypeAnnotation(description);
+	if (conclavis) return conclavis.userDescription;
 	return description;
 }
 
@@ -769,7 +769,7 @@ function getRefForCustomTypeName(typeName: string): OpenAPISchemaOrRef | null {
 	}
 }
 
-function getFluxerCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchemaOrRef | null {
+function getConclavisCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchemaOrRef | null {
 	if (depth > 15) return null;
 
 	const customType = getCustomType(schema);
@@ -779,46 +779,46 @@ function getFluxerCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 	}
 
 	const description = getDescription(schema);
-	const fluxer = parseFluxerTypeAnnotation(description);
-	if (fluxer) {
-		const ref = getRefForCustomTypeName(fluxer.typeName);
+	const conclavis = parseConclavisTypeAnnotation(description);
+	if (conclavis) {
+		const ref = getRefForCustomTypeName(conclavis.typeName);
 		if (ref) return ref;
 
-		if (fluxer.typeName === 'Int32Enum') {
-			if (fluxer.bitflagTypeName) {
-				const schemaName = fluxer.bitflagTypeName;
+		if (conclavis.typeName === 'Int32Enum') {
+			if (conclavis.bitflagTypeName) {
+				const schemaName = conclavis.bitflagTypeName;
 				if (!int32EnumSchemaRegistry.has(schemaName)) {
 					const schema: OpenAPISchema = {type: 'integer', format: 'int32'};
-					if (fluxer.enumEntries && fluxer.enumEntries.length > 0) {
-						const enumValues = fluxer.enumEntries.map((entry) => entry.value);
+					if (conclavis.enumEntries && conclavis.enumEntries.length > 0) {
+						const enumValues = conclavis.enumEntries.map((entry) => entry.value);
 						if (enumValues.every((value) => typeof value === 'number')) {
 							schema.enum = enumValues as Array<number>;
-							(schema as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = fluxer.enumEntries.map(
+							(schema as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = conclavis.enumEntries.map(
 								(e) => e.name,
 							);
-							const descriptions: Array<string | null> = fluxer.enumEntries.map((e) => e.description ?? null);
+							const descriptions: Array<string | null> = conclavis.enumEntries.map((e) => e.description ?? null);
 							if (descriptions.some((d) => d != null)) {
 								(schema as OpenAPISchema & Record<string, unknown>)['x-enumDescriptions'] = descriptions;
 							}
 						}
 					}
-					if (fluxer.userDescription) {
-						schema.description = fluxer.userDescription;
+					if (conclavis.userDescription) {
+						schema.description = conclavis.userDescription;
 					}
 					int32EnumSchemaRegistry.set(schemaName, schema);
 				}
-				if (fluxer.fieldDescription) {
-					return {$ref: `#/components/schemas/${schemaName}`, description: fluxer.fieldDescription};
+				if (conclavis.fieldDescription) {
+					return {$ref: `#/components/schemas/${schemaName}`, description: conclavis.fieldDescription};
 				}
 				return {$ref: `#/components/schemas/${schemaName}`};
 			}
 			const result: OpenAPISchema = {type: 'integer', format: 'int32'};
-			if (fluxer.enumEntries && fluxer.enumEntries.length > 0) {
-				const enumValues = fluxer.enumEntries.map((entry) => entry.value);
+			if (conclavis.enumEntries && conclavis.enumEntries.length > 0) {
+				const enumValues = conclavis.enumEntries.map((entry) => entry.value);
 				if (enumValues.every((value) => typeof value === 'number')) {
 					result.enum = enumValues as Array<number>;
-					(result as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = fluxer.enumEntries.map((e) => e.name);
-					const descriptions: Array<string | null> = fluxer.enumEntries.map((e) => e.description ?? null);
+					(result as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = conclavis.enumEntries.map((e) => e.name);
+					const descriptions: Array<string | null> = conclavis.enumEntries.map((e) => e.description ?? null);
 					if (descriptions.some((d) => d != null)) {
 						(result as OpenAPISchema & Record<string, unknown>)['x-enumDescriptions'] = descriptions;
 					}
@@ -827,82 +827,82 @@ function getFluxerCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 			return result;
 		}
 
-		if (fluxer.typeName === 'Bitflags64') {
-			if (fluxer.bitflagTypeName) {
-				const schemaName = fluxer.bitflagTypeName;
+		if (conclavis.typeName === 'Bitflags64') {
+			if (conclavis.bitflagTypeName) {
+				const schemaName = conclavis.bitflagTypeName;
 				if (!bitflagSchemaRegistry.has(schemaName)) {
 					const schema: OpenAPISchema = {type: 'string', format: 'int64', pattern: '^[0-9]+$'};
-					if (fluxer.bitflagValues && fluxer.bitflagValues.length > 0) {
-						(schema as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = fluxer.bitflagValues;
+					if (conclavis.bitflagValues && conclavis.bitflagValues.length > 0) {
+						(schema as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = conclavis.bitflagValues;
 					}
-					if (fluxer.userDescription) {
-						schema.description = fluxer.userDescription;
+					if (conclavis.userDescription) {
+						schema.description = conclavis.userDescription;
 					}
 					bitflagSchemaRegistry.set(schemaName, schema);
 				}
-				if (fluxer.fieldDescription) {
-					return {$ref: `#/components/schemas/${schemaName}`, description: fluxer.fieldDescription};
+				if (conclavis.fieldDescription) {
+					return {$ref: `#/components/schemas/${schemaName}`, description: conclavis.fieldDescription};
 				}
 				return {$ref: `#/components/schemas/${schemaName}`};
 			}
 			const result: OpenAPISchema = {type: 'string', format: 'int64', pattern: '^[0-9]+$'};
-			if (fluxer.bitflagValues && fluxer.bitflagValues.length > 0) {
-				(result as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = fluxer.bitflagValues;
+			if (conclavis.bitflagValues && conclavis.bitflagValues.length > 0) {
+				(result as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = conclavis.bitflagValues;
 			}
 			return result;
 		}
 
-		if (fluxer.typeName === 'Bitflags32') {
-			if (fluxer.bitflagTypeName) {
-				const schemaName = fluxer.bitflagTypeName;
+		if (conclavis.typeName === 'Bitflags32') {
+			if (conclavis.bitflagTypeName) {
+				const schemaName = conclavis.bitflagTypeName;
 				if (!bitflagSchemaRegistry.has(schemaName)) {
 					const schema: OpenAPISchema = {type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647};
-					if (fluxer.bitflagValues && fluxer.bitflagValues.length > 0) {
-						(schema as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = fluxer.bitflagValues;
+					if (conclavis.bitflagValues && conclavis.bitflagValues.length > 0) {
+						(schema as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = conclavis.bitflagValues;
 					}
-					if (fluxer.userDescription) {
-						schema.description = fluxer.userDescription;
+					if (conclavis.userDescription) {
+						schema.description = conclavis.userDescription;
 					}
 					bitflagSchemaRegistry.set(schemaName, schema);
 				}
-				if (fluxer.fieldDescription) {
-					return {$ref: `#/components/schemas/${schemaName}`, description: fluxer.fieldDescription};
+				if (conclavis.fieldDescription) {
+					return {$ref: `#/components/schemas/${schemaName}`, description: conclavis.fieldDescription};
 				}
 				return {$ref: `#/components/schemas/${schemaName}`};
 			}
 			const result: OpenAPISchema = {type: 'integer', format: 'int32', minimum: 0, maximum: 2147483647};
-			if (fluxer.bitflagValues && fluxer.bitflagValues.length > 0) {
-				(result as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = fluxer.bitflagValues;
+			if (conclavis.bitflagValues && conclavis.bitflagValues.length > 0) {
+				(result as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = conclavis.bitflagValues;
 			}
 			return result;
 		}
 
-		if (fluxer.typeName === 'Permissions') {
-			if (fluxer.bitflagTypeName) {
-				const schemaName = fluxer.bitflagTypeName;
+		if (conclavis.typeName === 'Permissions') {
+			if (conclavis.bitflagTypeName) {
+				const schemaName = conclavis.bitflagTypeName;
 				if (!bitflagSchemaRegistry.has(schemaName)) {
 					const schema: OpenAPISchema = {type: 'string', format: 'int64', pattern: '^[0-9]+$'};
-					if (fluxer.bitflagValues && fluxer.bitflagValues.length > 0) {
-						(schema as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = fluxer.bitflagValues;
+					if (conclavis.bitflagValues && conclavis.bitflagValues.length > 0) {
+						(schema as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = conclavis.bitflagValues;
 					}
-					if (fluxer.userDescription) {
-						schema.description = fluxer.userDescription;
+					if (conclavis.userDescription) {
+						schema.description = conclavis.userDescription;
 					}
 					bitflagSchemaRegistry.set(schemaName, schema);
 				}
-				if (fluxer.fieldDescription) {
-					return {$ref: `#/components/schemas/${schemaName}`, description: fluxer.fieldDescription};
+				if (conclavis.fieldDescription) {
+					return {$ref: `#/components/schemas/${schemaName}`, description: conclavis.fieldDescription};
 				}
 				return {$ref: `#/components/schemas/${schemaName}`};
 			}
 			const result: OpenAPISchema = {type: 'string', format: 'int64', pattern: '^[0-9]+$'};
-			if (fluxer.bitflagValues && fluxer.bitflagValues.length > 0) {
-				(result as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = fluxer.bitflagValues;
+			if (conclavis.bitflagValues && conclavis.bitflagValues.length > 0) {
+				(result as OpenAPISchema & Record<string, unknown>)['x-bitflagValues'] = conclavis.bitflagValues;
 			}
 			return result;
 		}
 
-		const customSchema = FLUXER_CUSTOM_TYPES[fluxer.typeName];
+		const customSchema = CONCLAVIS_CUSTOM_TYPES[conclavis.typeName];
 		return customSchema ? {...customSchema} : null;
 	}
 
@@ -920,7 +920,7 @@ function getFluxerCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 				}
 			}
 
-			const innerCustomSchema = getFluxerCustomTypeSchema(inner, depth + 1);
+			const innerCustomSchema = getConclavisCustomTypeSchema(inner, depth + 1);
 			if (innerCustomSchema) {
 				return innerCustomSchema;
 			}
@@ -937,7 +937,7 @@ function getFluxerCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 	) {
 		const inner = getInnerType(schema);
 		if (inner) {
-			const innerCustomSchema = getFluxerCustomTypeSchema(inner, depth + 1);
+			const innerCustomSchema = getConclavisCustomTypeSchema(inner, depth + 1);
 			if (innerCustomSchema) {
 				return innerCustomSchema;
 			}
@@ -950,7 +950,7 @@ function getFluxerCustomTypeSchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 function isSnowflakeType(schema: ZodTypeAny, depth = 0): boolean {
 	if (depth > 10) return false;
 
-	const customTypeSchema = getFluxerCustomTypeSchema(schema, depth);
+	const customTypeSchema = getConclavisCustomTypeSchema(schema, depth);
 	if (customTypeSchema === SnowflakeTypeRef) {
 		return true;
 	}
@@ -1045,7 +1045,7 @@ export function zodToOpenAPISchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 		return {$ref: `#/components/schemas/${schemaName}`};
 	}
 
-	const customTypeSchema = getFluxerCustomTypeSchema(schema);
+	const customTypeSchema = getConclavisCustomTypeSchema(schema);
 	if (customTypeSchema) {
 		return addDescription(customTypeSchema, schema);
 	}
@@ -1231,13 +1231,13 @@ export function zodToOpenAPISchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 			}
 
 			const description = getDescription(schema);
-			const fluxer = parseFluxerTypeAnnotation(description);
-			if (fluxer?.typeName === 'EnumValues' && fluxer.enumEntries && fluxer.enumEntries.length > 0) {
-				const enumValues = fluxer.enumEntries.map((entry) => entry.value);
+			const conclavis = parseConclavisTypeAnnotation(description);
+			if (conclavis?.typeName === 'EnumValues' && conclavis.enumEntries && conclavis.enumEntries.length > 0) {
+				const enumValues = conclavis.enumEntries.map((entry) => entry.value);
 				if (enumValues.every((value) => typeof value === 'number')) {
 					result.enum = enumValues as Array<number>;
-					(result as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = fluxer.enumEntries.map((e) => e.name);
-					const descriptions: Array<string | null> = fluxer.enumEntries.map((e) => e.description ?? null);
+					(result as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = conclavis.enumEntries.map((e) => e.name);
+					const descriptions: Array<string | null> = conclavis.enumEntries.map((e) => e.description ?? null);
 					if (descriptions.some((d) => d != null)) {
 						(result as OpenAPISchema & Record<string, unknown>)['x-enumDescriptions'] = descriptions;
 					}
@@ -1376,17 +1376,17 @@ export function zodToOpenAPISchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 			}
 
 			const description = getDescription(schema);
-			const fluxer = parseFluxerTypeAnnotation(description);
+			const conclavis = parseConclavisTypeAnnotation(description);
 
-			if (fluxer?.typeName === 'FlexibleEnumValues' && fluxer.enumEntries && fluxer.enumEntries.length > 0) {
+			if (conclavis?.typeName === 'FlexibleEnumValues' && conclavis.enumEntries && conclavis.enumEntries.length > 0) {
 				const result: OpenAPISchema = {type: 'string'};
-				(result as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = fluxer.enumEntries.map((e) => e.name);
-				const descriptions: Array<string | null> = fluxer.enumEntries.map((e) => e.description ?? null);
+				(result as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = conclavis.enumEntries.map((e) => e.name);
+				const descriptions: Array<string | null> = conclavis.enumEntries.map((e) => e.description ?? null);
 				if (descriptions.some((d) => d != null)) {
 					(result as OpenAPISchema & Record<string, unknown>)['x-enumDescriptions'] = descriptions;
 				}
-				const knownValues = fluxer.enumEntries.map((e) => String(e.value)).join(', ');
-				const baseDescription = fluxer.userDescription ?? '';
+				const knownValues = conclavis.enumEntries.map((e) => String(e.value)).join(', ');
+				const baseDescription = conclavis.userDescription ?? '';
 				result.description = baseDescription
 					? `${baseDescription} Known values: ${knownValues} (other values allowed)`
 					: `Known values: ${knownValues} (other values allowed)`;
@@ -1402,18 +1402,18 @@ export function zodToOpenAPISchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 				if (literalValues.every((vals) => Array.isArray(vals) && vals.length > 0)) {
 					const flattened = literalValues.flatMap((vals) => vals ?? []);
 					const literalSchema = getLiteralSchema(flattened);
-					const fluxerForLiterals = parseFluxerTypeAnnotation(description);
+					const conclavisForLiterals = parseConclavisTypeAnnotation(description);
 					if (
-						fluxerForLiterals?.typeName === 'EnumValues' &&
-						fluxerForLiterals.enumNames &&
-						fluxerForLiterals.enumNames.length === flattened.length
+						conclavisForLiterals?.typeName === 'EnumValues' &&
+						conclavisForLiterals.enumNames &&
+						conclavisForLiterals.enumNames.length === flattened.length
 					) {
-						(literalSchema as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = fluxerForLiterals.enumNames;
-						if (fluxerForLiterals.enumEntries && fluxerForLiterals.enumEntries.length === flattened.length) {
+						(literalSchema as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = conclavisForLiterals.enumNames;
+						if (conclavisForLiterals.enumEntries && conclavisForLiterals.enumEntries.length === flattened.length) {
 							const descriptions: Array<string | null> = [];
 							for (let i = 0; i < flattened.length; i++) {
 								const literalValue = flattened[i];
-								const entry = fluxerForLiterals.enumEntries[i];
+								const entry = conclavisForLiterals.enumEntries[i];
 								if (entry && (entry.value === literalValue || String(entry.value) === String(literalValue))) {
 									descriptions.push(entry.description ?? null);
 								} else {
@@ -1504,12 +1504,12 @@ export function zodToOpenAPISchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 				}
 				const literalSchema = getLiteralSchema(values);
 				const description = getDescription(schema);
-				const fluxer = parseFluxerTypeAnnotation(description);
-				if (fluxer?.typeName === 'EnumValue' && fluxer.enumNames && fluxer.enumNames.length > 0) {
-					(literalSchema as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = fluxer.enumNames;
-					if (fluxer.enumEntries && fluxer.enumEntries.length > 0 && fluxer.enumEntries[0].description) {
+				const conclavis = parseConclavisTypeAnnotation(description);
+				if (conclavis?.typeName === 'EnumValue' && conclavis.enumNames && conclavis.enumNames.length > 0) {
+					(literalSchema as OpenAPISchema & Record<string, unknown>)['x-enumNames'] = conclavis.enumNames;
+					if (conclavis.enumEntries && conclavis.enumEntries.length > 0 && conclavis.enumEntries[0].description) {
 						(literalSchema as OpenAPISchema & Record<string, unknown>)['x-enumDescriptions'] = [
-							fluxer.enumEntries[0].description,
+							conclavis.enumEntries[0].description,
 						];
 					}
 				}
@@ -1807,7 +1807,7 @@ export function zodToOpenAPISchema(schema: ZodTypeAny, depth = 0): OpenAPISchema
 	}
 }
 
-export const FLUXER_CUSTOM_TYPES: Record<string, OpenAPISchema> = {
+export const CONCLAVIS_CUSTOM_TYPES: Record<string, OpenAPISchema> = {
 	Int64Type: {type: 'string', format: 'int64', pattern: '^-?[0-9]+$'},
 	Int64StringType: {type: 'string', format: 'int64', pattern: '^-?[0-9]+$'},
 	UnsignedInt64Type: {type: 'string', format: 'int64', pattern: '^[0-9]+$'},
@@ -1835,7 +1835,7 @@ export const FLUXER_CUSTOM_TYPES: Record<string, OpenAPISchema> = {
 };
 
 export function getCustomTypeSchema(typeName: string): OpenAPISchema | null {
-	return FLUXER_CUSTOM_TYPES[typeName] ?? null;
+	return CONCLAVIS_CUSTOM_TYPES[typeName] ?? null;
 }
 
 export function getRegisteredBitflagSchemas(): Record<string, OpenAPISchema> {

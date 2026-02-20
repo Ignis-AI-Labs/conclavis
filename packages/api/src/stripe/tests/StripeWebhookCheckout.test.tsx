@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {createTestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {clearDonationTestEmails, listDonationTestEmails} from '@fluxer/api/src/donation/tests/DonationTestUtils';
-import {ProductType} from '@fluxer/api/src/stripe/ProductRegistry';
-import {createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
+import {createTestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {clearDonationTestEmails, listDonationTestEmails} from '@conclavis/api/src/donation/tests/DonationTestUtils';
+import {ProductType} from '@conclavis/api/src/stripe/ProductRegistry';
+import {createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
 import {
 	createCheckoutCompletedEvent,
 	createMockWebhookPayload,
 	createStripeApiHandlers,
 	type StripeWebhookEventData,
-} from '@fluxer/api/src/test/msw/handlers/StripeApiHandlers';
-import {server} from '@fluxer/api/src/test/msw/server';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
-import {UserPremiumTypes} from '@fluxer/constants/src/UserConstants';
+} from '@conclavis/api/src/test/msw/handlers/StripeApiHandlers';
+import {server} from '@conclavis/api/src/test/msw/server';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
+import {UserPremiumTypes} from '@conclavis/constants/src/UserConstants';
 import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, test} from 'vitest';
 
 const MOCK_PRICES = {
@@ -119,8 +119,8 @@ describe('StripeWebhookService - checkout.session.completed', () => {
 		test('processes completed premium checkout session successfully', async () => {
 			const account = await createTestAccount(harness);
 
-			const {PaymentRepository} = await import('@fluxer/api/src/user/repositories/PaymentRepository');
-			const {UserRepository} = await import('@fluxer/api/src/user/repositories/UserRepository');
+			const {PaymentRepository} = await import('@conclavis/api/src/user/repositories/PaymentRepository');
+			const {UserRepository} = await import('@conclavis/api/src/user/repositories/UserRepository');
 			const paymentRepository = new PaymentRepository();
 			const userRepository = new UserRepository();
 
@@ -156,8 +156,8 @@ describe('StripeWebhookService - checkout.session.completed', () => {
 		test('updates user with Stripe customer ID on first purchase', async () => {
 			const account = await createTestAccount(harness);
 
-			const {PaymentRepository} = await import('@fluxer/api/src/user/repositories/PaymentRepository');
-			const {UserRepository} = await import('@fluxer/api/src/user/repositories/UserRepository');
+			const {PaymentRepository} = await import('@conclavis/api/src/user/repositories/PaymentRepository');
+			const {UserRepository} = await import('@conclavis/api/src/user/repositories/UserRepository');
 			const paymentRepository = new PaymentRepository();
 			const userRepository = new UserRepository();
 
@@ -187,7 +187,7 @@ describe('StripeWebhookService - checkout.session.completed', () => {
 		test('skips already processed payment', async () => {
 			const account = await createTestAccount(harness);
 
-			const {PaymentRepository} = await import('@fluxer/api/src/user/repositories/PaymentRepository');
+			const {PaymentRepository} = await import('@conclavis/api/src/user/repositories/PaymentRepository');
 			const paymentRepository = new PaymentRepository();
 
 			await paymentRepository.createPayment({
@@ -259,8 +259,8 @@ describe('StripeWebhookService - checkout.session.completed', () => {
 		test('handles gift purchase correctly', async () => {
 			const account = await createTestAccount(harness);
 
-			const {PaymentRepository} = await import('@fluxer/api/src/user/repositories/PaymentRepository');
-			const {UserRepository} = await import('@fluxer/api/src/user/repositories/UserRepository');
+			const {PaymentRepository} = await import('@conclavis/api/src/user/repositories/PaymentRepository');
+			const {UserRepository} = await import('@conclavis/api/src/user/repositories/UserRepository');
 			const paymentRepository = new PaymentRepository();
 			const userRepository = new UserRepository();
 
@@ -313,7 +313,7 @@ describe('StripeWebhookService - checkout.session.completed', () => {
 			const result = await sendWebhook(eventData);
 			expect(result.received).toBe(true);
 
-			const {DonationRepository} = await import('@fluxer/api/src/donation/DonationRepository');
+			const {DonationRepository} = await import('@conclavis/api/src/donation/DonationRepository');
 			const donationRepository = new DonationRepository();
 
 			const donor = await donationRepository.findDonorByEmail(donationEmail);

@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import {AdminGuildBulkService} from '@fluxer/api/src/admin/services/guild/AdminGuildBulkService';
-import {AdminGuildLookupService} from '@fluxer/api/src/admin/services/guild/AdminGuildLookupService';
-import {AdminGuildManagementService} from '@fluxer/api/src/admin/services/guild/AdminGuildManagementService';
-import {AdminGuildMembershipService} from '@fluxer/api/src/admin/services/guild/AdminGuildMembershipService';
-import {AdminGuildUpdatePropagator} from '@fluxer/api/src/admin/services/guild/AdminGuildUpdatePropagator';
-import {AdminGuildUpdateService} from '@fluxer/api/src/admin/services/guild/AdminGuildUpdateService';
-import {AdminGuildVanityService} from '@fluxer/api/src/admin/services/guild/AdminGuildVanityService';
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {IGuildDiscoveryRepository} from '@fluxer/api/src/guild/repositories/GuildDiscoveryRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import {AdminGuildBulkService} from '@conclavis/api/src/admin/services/guild/AdminGuildBulkService';
+import {AdminGuildLookupService} from '@conclavis/api/src/admin/services/guild/AdminGuildLookupService';
+import {AdminGuildManagementService} from '@conclavis/api/src/admin/services/guild/AdminGuildManagementService';
+import {AdminGuildMembershipService} from '@conclavis/api/src/admin/services/guild/AdminGuildMembershipService';
+import {AdminGuildUpdatePropagator} from '@conclavis/api/src/admin/services/guild/AdminGuildUpdatePropagator';
+import {AdminGuildUpdateService} from '@conclavis/api/src/admin/services/guild/AdminGuildUpdateService';
+import {AdminGuildVanityService} from '@conclavis/api/src/admin/services/guild/AdminGuildVanityService';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {IGuildDiscoveryRepository} from '@conclavis/api/src/guild/repositories/GuildDiscoveryRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
 import type {
 	BanGuildMemberRequest,
 	BulkAddGuildMembersRequest,
@@ -49,8 +49,8 @@ import type {
 	UpdateGuildNameRequest,
 	UpdateGuildSettingsRequest,
 	UpdateGuildVanityRequest,
-} from '@fluxer/schema/src/domains/admin/AdminGuildSchemas';
-import type {ListGuildEmojisResponse, ListGuildStickersResponse} from '@fluxer/schema/src/domains/admin/AdminSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminGuildSchemas';
+import type {ListGuildEmojisResponse, ListGuildStickersResponse} from '@conclavis/schema/src/domains/admin/AdminSchemas';
 
 interface AdminGuildServiceDeps {
 	guildRepository: IGuildRepositoryAggregate;

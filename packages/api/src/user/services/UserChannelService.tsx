@@ -1,58 +1,58 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createMessageID, createUserID} from '@fluxer/api/src/BrandedTypes';
-import {mapChannelToResponse} from '@fluxer/api/src/channel/ChannelMappers';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import {dispatchMessageCreate} from '@fluxer/api/src/channel/services/group_dm/GroupDmHelpers';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserChannelRepository} from '@fluxer/api/src/user/repositories/IUserChannelRepository';
-import type {IUserRelationshipRepository} from '@fluxer/api/src/user/repositories/IUserRelationshipRepository';
-import type {UserPermissionUtils} from '@fluxer/api/src/utils/UserPermissionUtils';
-import {ChannelTypes, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_GROUP_DM_RECIPIENTS, MAX_GROUP_DMS_PER_USER} from '@fluxer/constants/src/LimitConstants';
-import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {CannotSendMessagesToUserError} from '@fluxer/errors/src/domains/channel/CannotSendMessagesToUserError';
-import {MaxGroupDmRecipientsError} from '@fluxer/errors/src/domains/channel/MaxGroupDmRecipientsError';
-import {MaxGroupDmsError} from '@fluxer/errors/src/domains/channel/MaxGroupDmsError';
-import {UnclaimedAccountCannotSendDirectMessagesError} from '@fluxer/errors/src/domains/channel/UnclaimedAccountCannotSendDirectMessagesError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
-import {NotFriendsWithUserError} from '@fluxer/errors/src/domains/user/NotFriendsWithUserError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {CreatePrivateChannelRequest} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
-import * as BucketUtils from '@fluxer/snowflake/src/SnowflakeBuckets';
+import type {ChannelID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createMessageID, createUserID} from '@conclavis/api/src/BrandedTypes';
+import {mapChannelToResponse} from '@conclavis/api/src/channel/ChannelMappers';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import {dispatchMessageCreate} from '@conclavis/api/src/channel/services/group_dm/GroupDmHelpers';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserChannelRepository} from '@conclavis/api/src/user/repositories/IUserChannelRepository';
+import type {IUserRelationshipRepository} from '@conclavis/api/src/user/repositories/IUserRelationshipRepository';
+import type {UserPermissionUtils} from '@conclavis/api/src/utils/UserPermissionUtils';
+import {ChannelTypes, MessageTypes} from '@conclavis/constants/src/ChannelConstants';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_GROUP_DM_RECIPIENTS, MAX_GROUP_DMS_PER_USER} from '@conclavis/constants/src/LimitConstants';
+import {RelationshipTypes} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {CannotSendMessagesToUserError} from '@conclavis/errors/src/domains/channel/CannotSendMessagesToUserError';
+import {MaxGroupDmRecipientsError} from '@conclavis/errors/src/domains/channel/MaxGroupDmRecipientsError';
+import {MaxGroupDmsError} from '@conclavis/errors/src/domains/channel/MaxGroupDmsError';
+import {UnclaimedAccountCannotSendDirectMessagesError} from '@conclavis/errors/src/domains/channel/UnclaimedAccountCannotSendDirectMessagesError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
+import {NotFriendsWithUserError} from '@conclavis/errors/src/domains/user/NotFriendsWithUserError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {CreatePrivateChannelRequest} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
+import * as BucketUtils from '@conclavis/snowflake/src/SnowflakeBuckets';
 
 export class UserChannelService {
 	constructor(

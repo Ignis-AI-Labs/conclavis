@@ -1,32 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {DesktopHandoffService} from '@fluxer/api/src/auth/services/DesktopHandoffService';
-import type {SsoService} from '@fluxer/api/src/auth/services/SsoService';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {User} from '@fluxer/api/src/models/User';
-import {generateUsernameSuggestions} from '@fluxer/api/src/utils/UsernameSuggestionUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {AuthWalletService} from '@conclavis/api/src/auth/services/AuthWalletService';
+import type {DesktopHandoffService} from '@conclavis/api/src/auth/services/DesktopHandoffService';
+import type {SsoService} from '@conclavis/api/src/auth/services/SsoService';
+import {createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {User} from '@conclavis/api/src/models/User';
+import {generateUsernameSuggestions} from '@conclavis/api/src/utils/UsernameSuggestionUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
 import type {
 	AuthLoginResponse,
 	AuthorizeIpRequest,
@@ -48,9 +49,10 @@ import type {
 	SsoStartRequest,
 	UsernameSuggestionsResponse,
 	VerifyEmailRequest,
+	WalletRegisterRequest,
 	WebAuthnAuthenticateRequest,
 	WebAuthnMfaRequest,
-} from '@fluxer/schema/src/domains/auth/AuthSchemas';
+} from '@conclavis/schema/src/domains/auth/AuthSchemas';
 
 interface AuthRegisterRequest {
 	data: RegisterRequest;
@@ -130,12 +132,21 @@ interface AuthHandoffStatusRequest {
 	code: string;
 }
 
+interface AuthWalletRegisterRequest {
+	data: WalletRegisterRequest;
+	request: Request;
+	requestCache: RequestCache;
+	walletAddress: string;
+	chainType: string;
+}
+
 export class AuthRequestService {
 	constructor(
 		private authService: AuthService,
 		private ssoService: SsoService,
 		private cacheService: ICacheService,
 		private desktopHandoffService: DesktopHandoffService,
+		private authWalletService: AuthWalletService,
 	) {}
 
 	getSsoStatus() {
@@ -299,6 +310,28 @@ export class AuthRequestService {
 
 	async cancelHandoff({code}: AuthHandoffStatusRequest): Promise<void> {
 		await this.desktopHandoffService.cancelHandoff(code);
+	}
+
+	async registerWalletUser({
+		data,
+		request,
+		requestCache,
+		walletAddress,
+		chainType,
+	}: AuthWalletRegisterRequest): Promise<AuthTokenWithUserIdResponse> {
+		const registerData: RegisterRequest = {
+			username: data.username,
+			global_name: data.global_name ?? undefined,
+			date_of_birth: data.date_of_birth,
+			consent: data.consent,
+		};
+
+		const result = await this.authService.register({data: registerData, request, requestCache});
+
+		const userId = createUserID(BigInt(result.user_id));
+		await this.authWalletService.createWalletCredentialForNewUser(userId, walletAddress, chainType);
+
+		return result;
 	}
 
 	private toAuthLoginResponse(

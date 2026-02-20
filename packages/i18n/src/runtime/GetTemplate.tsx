@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {compileTemplate} from '@fluxer/i18n/src/runtime/CompileTemplate';
-import {getEffectiveLocale} from '@fluxer/i18n/src/runtime/GetEffectiveLocale';
-import type {I18nResult, I18nState, TemplateCompiler} from '@fluxer/i18n/src/runtime/I18nTypes';
-import {loadLocaleIfNotLoaded} from '@fluxer/i18n/src/runtime/LoadLocale';
+import {compileTemplate} from '@conclavis/i18n/src/runtime/CompileTemplate';
+import {getEffectiveLocale} from '@conclavis/i18n/src/runtime/GetEffectiveLocale';
+import type {I18nResult, I18nState, TemplateCompiler} from '@conclavis/i18n/src/runtime/I18nTypes';
+import {loadLocaleIfNotLoaded} from '@conclavis/i18n/src/runtime/LoadLocale';
 import MessageFormat from '@messageformat/core';
 
 export function getTemplate<TKey extends string, TValue, TVariables>(

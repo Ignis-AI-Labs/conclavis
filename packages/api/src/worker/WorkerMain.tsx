@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import {getMetricsService, initializeMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {getKVClient, setInjectedWorkerService} from '@fluxer/api/src/middleware/ServiceRegistry';
-import {initializeSearch} from '@fluxer/api/src/SearchFactory';
-import {CronScheduler} from '@fluxer/api/src/worker/CronScheduler';
-import {JetStreamWorkerQueue} from '@fluxer/api/src/worker/JetStreamWorkerQueue';
-import {setWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {initializeWorkerDependencies, shutdownWorkerDependencies} from '@fluxer/api/src/worker/WorkerDependencies';
-import {WorkerMetricsCollector} from '@fluxer/api/src/worker/WorkerMetricsCollector';
-import {WorkerRunner} from '@fluxer/api/src/worker/WorkerRunner';
-import {WorkerService} from '@fluxer/api/src/worker/WorkerService';
-import {workerTasks} from '@fluxer/api/src/worker/WorkerTaskRegistry';
-import {setupGracefulShutdown} from '@fluxer/hono/src/Server';
-import {JetStreamConnectionManager} from '@fluxer/nats/src/JetStreamConnectionManager';
-import {captureException, flushSentry as flush} from '@fluxer/sentry/src/Sentry';
+import {Config} from '@conclavis/api/src/Config';
+import {getMetricsService, initializeMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {getKVClient, setInjectedWorkerService} from '@conclavis/api/src/middleware/ServiceRegistry';
+import {initializeSearch} from '@conclavis/api/src/SearchFactory';
+import {CronScheduler} from '@conclavis/api/src/worker/CronScheduler';
+import {JetStreamWorkerQueue} from '@conclavis/api/src/worker/JetStreamWorkerQueue';
+import {setWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {initializeWorkerDependencies, shutdownWorkerDependencies} from '@conclavis/api/src/worker/WorkerDependencies';
+import {WorkerMetricsCollector} from '@conclavis/api/src/worker/WorkerMetricsCollector';
+import {WorkerRunner} from '@conclavis/api/src/worker/WorkerRunner';
+import {WorkerService} from '@conclavis/api/src/worker/WorkerService';
+import {workerTasks} from '@conclavis/api/src/worker/WorkerTaskRegistry';
+import {setupGracefulShutdown} from '@conclavis/hono/src/Server';
+import {JetStreamConnectionManager} from '@conclavis/nats/src/JetStreamConnectionManager';
+import {captureException, flushSentry as flush} from '@conclavis/sentry/src/Sentry';
 import {ms} from 'itty-time';
 
 const WORKER_CONCURRENCY = 20;
@@ -65,7 +65,7 @@ export async function startWorkerMain(): Promise<void> {
 	const jsConnectionManager = new JetStreamConnectionManager({
 		url: Config.nats.jetStreamUrl,
 		token: Config.nats.authToken || undefined,
-		name: 'fluxer-worker',
+		name: 'conclavis-worker',
 	});
 	await jsConnectionManager.connect();
 	Logger.info('JetStream connection established');

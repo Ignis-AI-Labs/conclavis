@@ -1,65 +1,65 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {IAdminRepository} from '@fluxer/api/src/admin/IAdminRepository';
-import {SystemDmJobRepository} from '@fluxer/api/src/admin/repositories/SystemDmJobRepository';
-import {AdminAssetPurgeService} from '@fluxer/api/src/admin/services/AdminAssetPurgeService';
-import {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import {AdminCodeGenerationService} from '@fluxer/api/src/admin/services/AdminCodeGenerationService';
-import {AdminGuildService} from '@fluxer/api/src/admin/services/AdminGuildService';
-import {AdminMessageDeletionService} from '@fluxer/api/src/admin/services/AdminMessageDeletionService';
-import {AdminMessageService} from '@fluxer/api/src/admin/services/AdminMessageService';
-import {AdminMessageShredService} from '@fluxer/api/src/admin/services/AdminMessageShredService';
-import {AdminReportService} from '@fluxer/api/src/admin/services/AdminReportService';
-import {AdminSearchService} from '@fluxer/api/src/admin/services/AdminSearchService';
-import {AdminSnowflakeReservationService} from '@fluxer/api/src/admin/services/AdminSnowflakeReservationService';
-import {AdminUserService} from '@fluxer/api/src/admin/services/AdminUserService';
-import {AdminVisionarySlotService} from '@fluxer/api/src/admin/services/AdminVisionarySlotService';
-import {AdminVoiceService} from '@fluxer/api/src/admin/services/AdminVoiceService';
-import {SystemDmService} from '@fluxer/api/src/admin/services/SystemDmService';
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {AttachmentID, ChannelID, GuildID, ReportID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {GuildDiscoveryRepository} from '@fluxer/api/src/guild/repositories/GuildDiscoveryRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IAssetDeletionQueue} from '@fluxer/api/src/infrastructure/IAssetDeletionQueue';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {KVBulkMessageDeletionQueueService} from '@fluxer/api/src/infrastructure/KVBulkMessageDeletionQueueService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {SnowflakeReservationRepository} from '@fluxer/api/src/instance/SnowflakeReservationRepository';
-import type {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import type {ReportService} from '@fluxer/api/src/report/ReportService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {VisionarySlotRepository} from '@fluxer/api/src/user/repositories/VisionarySlotRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import type {VoiceRepository} from '@fluxer/api/src/voice/VoiceRepository';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
+import type {IAdminRepository} from '@conclavis/api/src/admin/IAdminRepository';
+import {SystemDmJobRepository} from '@conclavis/api/src/admin/repositories/SystemDmJobRepository';
+import {AdminAssetPurgeService} from '@conclavis/api/src/admin/services/AdminAssetPurgeService';
+import {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import {AdminCodeGenerationService} from '@conclavis/api/src/admin/services/AdminCodeGenerationService';
+import {AdminGuildService} from '@conclavis/api/src/admin/services/AdminGuildService';
+import {AdminMessageDeletionService} from '@conclavis/api/src/admin/services/AdminMessageDeletionService';
+import {AdminMessageService} from '@conclavis/api/src/admin/services/AdminMessageService';
+import {AdminMessageShredService} from '@conclavis/api/src/admin/services/AdminMessageShredService';
+import {AdminReportService} from '@conclavis/api/src/admin/services/AdminReportService';
+import {AdminSearchService} from '@conclavis/api/src/admin/services/AdminSearchService';
+import {AdminSnowflakeReservationService} from '@conclavis/api/src/admin/services/AdminSnowflakeReservationService';
+import {AdminUserService} from '@conclavis/api/src/admin/services/AdminUserService';
+import {AdminVisionarySlotService} from '@conclavis/api/src/admin/services/AdminVisionarySlotService';
+import {AdminVoiceService} from '@conclavis/api/src/admin/services/AdminVoiceService';
+import {SystemDmService} from '@conclavis/api/src/admin/services/SystemDmService';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {AttachmentID, ChannelID, GuildID, ReportID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {GuildDiscoveryRepository} from '@conclavis/api/src/guild/repositories/GuildDiscoveryRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IAssetDeletionQueue} from '@conclavis/api/src/infrastructure/IAssetDeletionQueue';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {KVBulkMessageDeletionQueueService} from '@conclavis/api/src/infrastructure/KVBulkMessageDeletionQueueService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {SnowflakeReservationRepository} from '@conclavis/api/src/instance/SnowflakeReservationRepository';
+import type {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import type {ReportService} from '@conclavis/api/src/report/ReportService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {VisionarySlotRepository} from '@conclavis/api/src/user/repositories/VisionarySlotRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import type {VoiceRepository} from '@conclavis/api/src/voice/VoiceRepository';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
 import type {
 	BanGuildMemberRequest,
 	BulkAddGuildMembersRequest,
@@ -74,14 +74,14 @@ import type {
 	UpdateGuildNameRequest,
 	UpdateGuildSettingsRequest,
 	UpdateGuildVanityRequest,
-} from '@fluxer/schema/src/domains/admin/AdminGuildSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminGuildSchemas';
 import type {
 	DeleteAllUserMessagesRequest,
 	DeleteMessageRequest,
 	LookupMessageByAttachmentRequest,
 	LookupMessageRequest,
 	MessageShredRequest,
-} from '@fluxer/schema/src/domains/admin/AdminMessageSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminMessageSchemas';
 import type {
 	ListAuditLogsRequest,
 	ListGuildEmojisResponse,
@@ -90,7 +90,7 @@ import type {
 	PurgeGuildAssetsResponse,
 	SearchReportsRequest,
 	SystemDmJobResponse,
-} from '@fluxer/schema/src/domains/admin/AdminSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminSchemas';
 import type {
 	BulkScheduleUserDeletionRequest,
 	BulkUpdateUserFlagsRequest,
@@ -117,7 +117,7 @@ import type {
 	UnlinkPhoneRequest,
 	UpdateSuspiciousActivityFlagsRequest,
 	VerifyUserEmailRequest,
-} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
 import type {
 	CreateVoiceRegionRequest,
 	CreateVoiceServerRequest,
@@ -129,8 +129,8 @@ import type {
 	ListVoiceServersRequest,
 	UpdateVoiceRegionRequest,
 	UpdateVoiceServerRequest,
-} from '@fluxer/schema/src/domains/admin/AdminVoiceSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/schema/src/domains/admin/AdminVoiceSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 interface ForceAddUserToGuildParams {
 	data: ForceAddUserToGuildRequest;
@@ -448,7 +448,7 @@ export class AdminService {
 	async banIp(data: {ip: string}, adminUserId: UserID, auditLogReason: string | null) {
 		const result = await this.userService.banIp(data, adminUserId, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.admin_bans.ip.created',
+			name: 'conclavis.admin_bans.ip.created',
 			dimensions: {
 				reason_type: auditLogReason ? 'provided' : 'none',
 			},
@@ -459,7 +459,7 @@ export class AdminService {
 	async unbanIp(data: {ip: string}, adminUserId: UserID, auditLogReason: string | null) {
 		const result = await this.userService.unbanIp(data, adminUserId, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.admin_bans.ip.deleted',
+			name: 'conclavis.admin_bans.ip.deleted',
 			dimensions: {
 				reason_type: auditLogReason ? 'provided' : 'none',
 			},
@@ -478,7 +478,7 @@ export class AdminService {
 	async banEmail(data: {email: string}, adminUserId: UserID, auditLogReason: string | null) {
 		const result = await this.userService.banEmail(data, adminUserId, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.admin_bans.email.created',
+			name: 'conclavis.admin_bans.email.created',
 			dimensions: {
 				reason_type: auditLogReason ? 'provided' : 'none',
 			},
@@ -489,7 +489,7 @@ export class AdminService {
 	async unbanEmail(data: {email: string}, adminUserId: UserID, auditLogReason: string | null) {
 		const result = await this.userService.unbanEmail(data, adminUserId, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.admin_bans.email.deleted',
+			name: 'conclavis.admin_bans.email.deleted',
 			dimensions: {
 				reason_type: auditLogReason ? 'provided' : 'none',
 			},
@@ -508,7 +508,7 @@ export class AdminService {
 	async banPhone(data: {phone: string}, adminUserId: UserID, auditLogReason: string | null) {
 		const result = await this.userService.banPhone(data, adminUserId, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.admin_bans.phone.created',
+			name: 'conclavis.admin_bans.phone.created',
 			dimensions: {
 				reason_type: auditLogReason ? 'provided' : 'none',
 			},
@@ -519,7 +519,7 @@ export class AdminService {
 	async unbanPhone(data: {phone: string}, adminUserId: UserID, auditLogReason: string | null) {
 		const result = await this.userService.unbanPhone(data, adminUserId, auditLogReason);
 		getMetricsService().counter({
-			name: 'fluxer.admin_bans.phone.deleted',
+			name: 'conclavis.admin_bans.phone.deleted',
 			dimensions: {
 				reason_type: auditLogReason ? 'provided' : 'none',
 			},

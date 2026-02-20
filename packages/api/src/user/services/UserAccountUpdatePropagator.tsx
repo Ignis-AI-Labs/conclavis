@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import {BaseUserUpdatePropagator} from '@fluxer/api/src/user/services/BaseUserUpdatePropagator';
-import {mapUserGuildSettingsToResponse, mapUserSettingsToResponse} from '@fluxer/api/src/user/UserMappers';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import {BaseUserUpdatePropagator} from '@conclavis/api/src/user/services/BaseUserUpdatePropagator';
+import {mapUserGuildSettingsToResponse, mapUserSettingsToResponse} from '@conclavis/api/src/user/UserMappers';
 
 interface UserAccountUpdatePropagatorDeps {
 	userCacheService: UserCacheService;

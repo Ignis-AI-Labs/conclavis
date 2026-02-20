@@ -5,7 +5,7 @@ on:
     branches:
       - canary
     paths:
-      - fluxer_relay_directory/**
+      - conclavis_relay_directory/**
       - .github/workflows/deploy-relay-directory.yaml
   workflow_dispatch:
     inputs:
@@ -16,7 +16,7 @@ on:
         description: Optional git ref (defaults to the triggering branch)
 
 concurrency:
-  group: deploy-fluxer-relay-directory
+  group: deploy-conclavis-relay-directory
   cancel-in-progress: true
 
 permissions:
@@ -28,8 +28,8 @@ jobs:
     runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 25
     env:
-      STACK: fluxer-relay-directory
-      CACHE_SCOPE: deploy-fluxer-relay-directory
+      STACK: conclavis-relay-directory
+      CACHE_SCOPE: deploy-conclavis-relay-directory
       IS_CANARY: true
 
     steps:
@@ -57,7 +57,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: fluxer_relay_directory/Dockerfile
+          file: conclavis_relay_directory/Dockerfile
           tags: |
             ${{ env.STACK }}:${{ env.DEPLOY_SHA }}
           load: true

@@ -1,63 +1,63 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {ArrowUpIcon} from '@fluxer/marketing/src/components/icons/ArrowUpIcon';
-import {BlueskyIcon} from '@fluxer/marketing/src/components/icons/BlueskyIcon';
-import {BugIcon} from '@fluxer/marketing/src/components/icons/BugIcon';
-import {CalendarCheckIcon} from '@fluxer/marketing/src/components/icons/CalendarCheckIcon';
-import {ChatCenteredTextIcon} from '@fluxer/marketing/src/components/icons/ChatCenteredTextIcon';
-import {ChatsCircleIcon} from '@fluxer/marketing/src/components/icons/ChatsCircleIcon';
-import {ChatsIcon} from '@fluxer/marketing/src/components/icons/ChatsIcon';
-import {CodeIcon} from '@fluxer/marketing/src/components/icons/CodeIcon';
-import {CoinsIcon} from '@fluxer/marketing/src/components/icons/CoinsIcon';
-import {DevicesIcon} from '@fluxer/marketing/src/components/icons/DevicesIcon';
-import {FluxerPartnerIcon} from '@fluxer/marketing/src/components/icons/FluxerPartnerIcon';
-import {FluxerPremiumIcon} from '@fluxer/marketing/src/components/icons/FluxerPremiumIcon';
-import {FluxerStaffIcon} from '@fluxer/marketing/src/components/icons/FluxerStaffIcon';
-import {GearIcon} from '@fluxer/marketing/src/components/icons/GearIcon';
-import {GifIcon} from '@fluxer/marketing/src/components/icons/GifIcon';
-import {GlobeIcon} from '@fluxer/marketing/src/components/icons/GlobeIcon';
-import {HashIcon} from '@fluxer/marketing/src/components/icons/HashIcon';
-import {HeartIcon} from '@fluxer/marketing/src/components/icons/HeartIcon';
-import {InfinityIcon} from '@fluxer/marketing/src/components/icons/InfinityIcon';
-import {LinkIcon} from '@fluxer/marketing/src/components/icons/LinkIcon';
-import {MagnifyingGlassIcon} from '@fluxer/marketing/src/components/icons/MagnifyingGlassIcon';
-import {MedalIcon} from '@fluxer/marketing/src/components/icons/MedalIcon';
-import {MicrophoneIcon} from '@fluxer/marketing/src/components/icons/MicrophoneIcon';
-import {NewspaperIcon} from '@fluxer/marketing/src/components/icons/NewspaperIcon';
-import {PaletteIcon} from '@fluxer/marketing/src/components/icons/PaletteIcon';
-import {RocketIcon} from '@fluxer/marketing/src/components/icons/RocketIcon';
-import {RocketLaunchIcon} from '@fluxer/marketing/src/components/icons/RocketLaunchIcon';
-import {SealCheckIcon} from '@fluxer/marketing/src/components/icons/SealCheckIcon';
-import {ShieldCheckIcon} from '@fluxer/marketing/src/components/icons/ShieldCheckIcon';
-import {SmileyIcon} from '@fluxer/marketing/src/components/icons/SmileyIcon';
-import {SparkleIcon} from '@fluxer/marketing/src/components/icons/SparkleIcon';
-import {SpeakerHighIcon} from '@fluxer/marketing/src/components/icons/SpeakerHighIcon';
-import {TranslateIcon} from '@fluxer/marketing/src/components/icons/TranslateIcon';
-import {TshirtIcon} from '@fluxer/marketing/src/components/icons/TshirtIcon';
-import {UserCircleIcon} from '@fluxer/marketing/src/components/icons/UserCircleIcon';
-import {UserPlusIcon} from '@fluxer/marketing/src/components/icons/UserPlusIcon';
-import {VideoCameraIcon} from '@fluxer/marketing/src/components/icons/VideoCameraIcon';
-import {VideoIcon} from '@fluxer/marketing/src/components/icons/VideoIcon';
+import {ArrowUpIcon} from '@conclavis/marketing/src/components/icons/ArrowUpIcon';
+import {BlueskyIcon} from '@conclavis/marketing/src/components/icons/BlueskyIcon';
+import {BugIcon} from '@conclavis/marketing/src/components/icons/BugIcon';
+import {CalendarCheckIcon} from '@conclavis/marketing/src/components/icons/CalendarCheckIcon';
+import {ChatCenteredTextIcon} from '@conclavis/marketing/src/components/icons/ChatCenteredTextIcon';
+import {ChatsCircleIcon} from '@conclavis/marketing/src/components/icons/ChatsCircleIcon';
+import {ChatsIcon} from '@conclavis/marketing/src/components/icons/ChatsIcon';
+import {CodeIcon} from '@conclavis/marketing/src/components/icons/CodeIcon';
+import {CoinsIcon} from '@conclavis/marketing/src/components/icons/CoinsIcon';
+import {DevicesIcon} from '@conclavis/marketing/src/components/icons/DevicesIcon';
+import {ConclavisPartnerIcon} from '@conclavis/marketing/src/components/icons/ConclavisPartnerIcon';
+import {ConclavisPremiumIcon} from '@conclavis/marketing/src/components/icons/ConclavisPremiumIcon';
+import {ConclavisStaffIcon} from '@conclavis/marketing/src/components/icons/ConclavisStaffIcon';
+import {GearIcon} from '@conclavis/marketing/src/components/icons/GearIcon';
+import {GifIcon} from '@conclavis/marketing/src/components/icons/GifIcon';
+import {GlobeIcon} from '@conclavis/marketing/src/components/icons/GlobeIcon';
+import {HashIcon} from '@conclavis/marketing/src/components/icons/HashIcon';
+import {HeartIcon} from '@conclavis/marketing/src/components/icons/HeartIcon';
+import {InfinityIcon} from '@conclavis/marketing/src/components/icons/InfinityIcon';
+import {LinkIcon} from '@conclavis/marketing/src/components/icons/LinkIcon';
+import {MagnifyingGlassIcon} from '@conclavis/marketing/src/components/icons/MagnifyingGlassIcon';
+import {MedalIcon} from '@conclavis/marketing/src/components/icons/MedalIcon';
+import {MicrophoneIcon} from '@conclavis/marketing/src/components/icons/MicrophoneIcon';
+import {NewspaperIcon} from '@conclavis/marketing/src/components/icons/NewspaperIcon';
+import {PaletteIcon} from '@conclavis/marketing/src/components/icons/PaletteIcon';
+import {RocketIcon} from '@conclavis/marketing/src/components/icons/RocketIcon';
+import {RocketLaunchIcon} from '@conclavis/marketing/src/components/icons/RocketLaunchIcon';
+import {SealCheckIcon} from '@conclavis/marketing/src/components/icons/SealCheckIcon';
+import {ShieldCheckIcon} from '@conclavis/marketing/src/components/icons/ShieldCheckIcon';
+import {SmileyIcon} from '@conclavis/marketing/src/components/icons/SmileyIcon';
+import {SparkleIcon} from '@conclavis/marketing/src/components/icons/SparkleIcon';
+import {SpeakerHighIcon} from '@conclavis/marketing/src/components/icons/SpeakerHighIcon';
+import {TranslateIcon} from '@conclavis/marketing/src/components/icons/TranslateIcon';
+import {TshirtIcon} from '@conclavis/marketing/src/components/icons/TshirtIcon';
+import {UserCircleIcon} from '@conclavis/marketing/src/components/icons/UserCircleIcon';
+import {UserPlusIcon} from '@conclavis/marketing/src/components/icons/UserPlusIcon';
+import {VideoCameraIcon} from '@conclavis/marketing/src/components/icons/VideoCameraIcon';
+import {VideoIcon} from '@conclavis/marketing/src/components/icons/VideoIcon';
 
 const ICON_MAP = {
 	chats: ChatsIcon,
@@ -72,7 +72,7 @@ const ICON_MAP = {
 	newspaper: NewspaperIcon,
 
 	rocket_launch: RocketLaunchIcon,
-	fluxer_partner: FluxerPartnerIcon,
+	conclavis_partner: ConclavisPartnerIcon,
 	chat_centered_text: ChatCenteredTextIcon,
 	bluesky: BlueskyIcon,
 	bug: BugIcon,
@@ -80,8 +80,8 @@ const ICON_MAP = {
 	translate: TranslateIcon,
 	shield_check: ShieldCheckIcon,
 
-	fluxer_premium: FluxerPremiumIcon,
-	fluxer_staff: FluxerStaffIcon,
+	conclavis_premium: ConclavisPremiumIcon,
+	conclavis_staff: ConclavisStaffIcon,
 	seal_check: SealCheckIcon,
 	link: LinkIcon,
 	arrow_up: ArrowUpIcon,

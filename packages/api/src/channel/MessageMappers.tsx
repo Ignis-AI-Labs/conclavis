@@ -1,53 +1,53 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {makeAttachmentCdnUrl} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Attachment} from '@fluxer/api/src/models/Attachment';
-import type {Embed} from '@fluxer/api/src/models/Embed';
-import type {EmbedField} from '@fluxer/api/src/models/EmbedField';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {MessageReaction} from '@fluxer/api/src/models/MessageReaction';
-import type {MessageRef} from '@fluxer/api/src/models/MessageRef';
-import type {StickerItem} from '@fluxer/api/src/models/StickerItem';
-import type {User} from '@fluxer/api/src/models/User';
-import type {AttachmentDecayRow} from '@fluxer/api/src/types/AttachmentDecayTypes';
-import {getCachedUserPartialResponse, getCachedUserPartialResponses} from '@fluxer/api/src/user/UserCacheHelpers';
-import {MessageFlags, MessageReferenceTypes} from '@fluxer/constants/src/ChannelConstants';
-import {getContentTypeFromFilename} from '@fluxer/mime_utils/src/ContentTypeUtils';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {makeAttachmentCdnUrl} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Attachment} from '@conclavis/api/src/models/Attachment';
+import type {Embed} from '@conclavis/api/src/models/Embed';
+import type {EmbedField} from '@conclavis/api/src/models/EmbedField';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {MessageReaction} from '@conclavis/api/src/models/MessageReaction';
+import type {MessageRef} from '@conclavis/api/src/models/MessageRef';
+import type {StickerItem} from '@conclavis/api/src/models/StickerItem';
+import type {User} from '@conclavis/api/src/models/User';
+import type {AttachmentDecayRow} from '@conclavis/api/src/types/AttachmentDecayTypes';
+import {getCachedUserPartialResponse, getCachedUserPartialResponses} from '@conclavis/api/src/user/UserCacheHelpers';
+import {MessageFlags, MessageReferenceTypes} from '@conclavis/constants/src/ChannelConstants';
+import {getContentTypeFromFilename} from '@conclavis/mime_utils/src/ContentTypeUtils';
 import type {
 	EmbedFieldResponse,
 	MessageEmbedChildResponse,
 	MessageEmbedResponse,
-} from '@fluxer/schema/src/domains/message/EmbedSchemas';
+} from '@conclavis/schema/src/domains/message/EmbedSchemas';
 import type {
 	MessageAttachmentResponse,
 	MessageReactionResponse,
 	MessageReferenceResponse,
 	MessageResponse,
 	MessageStickerResponse,
-} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import type {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import type {UserPartialResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 interface MapMessageToResponseParams {
 	message: Message;

@@ -20,12 +20,12 @@ from ci_utils import run_step
 STEPS: dict[str, str] = {
     "install_dependencies": """
 set -euo pipefail
-cd fluxer_app
+cd conclavis_app
 pnpm install --frozen-lockfile
 """,
     "run_lingui": """
 set -euo pipefail
-cd fluxer_app
+cd conclavis_app
 pnpm lingui:extract
 pnpm lingui:compile --strict
 """,
@@ -41,24 +41,24 @@ fi
 """,
     "generate_wasm": """
 set -euo pipefail
-cd fluxer_app
+cd conclavis_app
 pnpm wasm:codegen
 """,
     "add_known_hosts": ADD_KNOWN_HOSTS_SCRIPT,
     "fetch_deployment_config": """
 set -euo pipefail
 if [[ "${RELEASE_CHANNEL}" == "canary" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
-ssh "${SERVER}" "cat ${CONFIG_PATH}" > fluxer_app/config.json
+ssh "${SERVER}" "cat ${CONFIG_PATH}" > conclavis_app/config.json
 """,
     "build_application": """
 set -euo pipefail
-cd fluxer_app
+cd conclavis_app
 pnpm build
-node -e "const fs = require('fs'); const {execSync} = require('child_process'); const cfg = JSON.parse(fs.readFileSync(process.env.FLUXER_CONFIG, 'utf8')); const app = cfg.app_public || {}; let sha = app.build_sha || ''; if (!sha) { try { sha = execSync('git rev-parse --short HEAD', {stdio:['ignore','pipe','ignore']}).toString().trim(); } catch {} } const timestamp = Number(app.build_timestamp ?? Math.floor(Date.now() / 1000)); const buildNumber = Number(app.build_number ?? 0); const env = app.project_env ?? cfg.sentry?.release_channel ?? cfg.env ?? ''; const payload = { sha, buildNumber, timestamp, env }; fs.writeFileSync('dist/version.json', JSON.stringify(payload, null, 2));"
+node -e "const fs = require('fs'); const {execSync} = require('child_process'); const cfg = JSON.parse(fs.readFileSync(process.env.CONCLAVIS_CONFIG, 'utf8')); const app = cfg.app_public || {}; let sha = app.build_sha || ''; if (!sha) { try { sha = execSync('git rev-parse --short HEAD', {stdio:['ignore','pipe','ignore']}).toString().trim(); } catch {} } const timestamp = Number(app.build_timestamp ?? Math.floor(Date.now() / 1000)); const buildNumber = Number(app.build_number ?? 0); const env = app.project_env ?? cfg.sentry?.release_channel ?? cfg.env ?? ''; const payload = { sha, buildNumber, timestamp, env }; fs.writeFileSync('dist/version.json', JSON.stringify(payload, null, 2));"
 """,
     "install_rclone": INSTALL_RCLONE_SCRIPT,
     "upload_assets": rclone_config_script(
@@ -67,7 +67,7 @@ node -e "const fs = require('fs'); const {execSync} = require('child_process'); 
         expand_vars=True,
     )
     + """
-rclone copy fluxer_app/dist/assets ovh:fluxer-static/assets \
+rclone copy conclavis_app/dist/assets ovh:conclavis-static/assets \
   --transfers 32 \
   --checkers 16 \
   --size-only \
@@ -87,9 +87,9 @@ ssh "${SERVER}" \
   "IMAGE_TAG=${IMAGE_TAG} SERVICE_NAME=${SERVICE_NAME} COMPOSE_STACK=${COMPOSE_STACK} RELEASE_CHANNEL=${RELEASE_CHANNEL} APP_REPLICAS=${APP_REPLICAS} bash" << 'REMOTE_EOF'
 set -euo pipefail
 if [[ "${RELEASE_CHANNEL}" == "canary" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 read -r CADDY_APP_DOMAIN <<EOF
 $(python3 - <<'PY' "${CONFIG_PATH}"
@@ -127,9 +127,9 @@ PY
 )
 EOF
 if [[ "${RELEASE_CHANNEL}" == "canary" ]]; then
-  API_TARGET="fluxer-api-canary_app"
+  API_TARGET="conclavis-api-canary_app"
 else
-  API_TARGET="fluxer-api_app"
+  API_TARGET="conclavis-api_app"
 fi
 sudo mkdir -p "/opt/${SERVICE_NAME}"
 sudo chown -R "${USER}:${USER}" "/opt/${SERVICE_NAME}"
@@ -160,7 +160,7 @@ x-common-caddy-headers: &common_caddy_headers
   caddy.header.Expires: "0"
 
 x-env-base: &env_base
-  FLUXER_CONFIG: /etc/fluxer/config.json
+  CONCLAVIS_CONFIG: /etc/conclavis/config.json
 
 x-healthcheck: &healthcheck
   test: ['CMD', 'curl', '-f', 'http://localhost:8080/_health']
@@ -173,24 +173,24 @@ services:
   app:
     image: ${IMAGE_TAG}
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
     deploy:
       <<: *deploy_base
       replicas: ${APP_REPLICAS}
       labels:
         <<: *common_caddy_headers
         caddy: ${CADDY_APP_DOMAIN}
-        caddy.redir: "/.well-known/fluxer /api/.well-known/fluxer 301"
+        caddy.redir: "/.well-known/conclavis /api/.well-known/conclavis 301"
         caddy.handle_path_0: /api*
         caddy.handle_path_0.reverse_proxy: "http://${API_TARGET}:8080"
         caddy.reverse_proxy: "{{upstreams 8080}}"
     environment:
       <<: *env_base
-    networks: [fluxer-shared]
+    networks: [conclavis-shared]
     healthcheck: *healthcheck
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createInitializer, createShutdown} from '@fluxer/api/src/app/APILifecycle';
-import {registerControllers} from '@fluxer/api/src/app/ControllerRegistry';
-import {configureMiddleware} from '@fluxer/api/src/app/MiddlewarePipeline';
-import type {APIConfig} from '@fluxer/api/src/config/APIConfig';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import type {HonoApp, HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {AppErrorHandler, AppNotFoundHandler} from '@fluxer/errors/src/domains/core/ErrorHandlers';
-import {setIsDevelopment} from '@fluxer/schema/src/primitives/UrlValidators';
+import {createInitializer, createShutdown} from '@conclavis/api/src/app/APILifecycle';
+import {registerControllers} from '@conclavis/api/src/app/ControllerRegistry';
+import {configureMiddleware} from '@conclavis/api/src/app/MiddlewarePipeline';
+import type {APIConfig} from '@conclavis/api/src/config/APIConfig';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import type {HonoApp, HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {AppErrorHandler, AppNotFoundHandler} from '@conclavis/errors/src/domains/core/ErrorHandlers';
+import {setIsDevelopment} from '@conclavis/schema/src/primitives/UrlValidators';
 import {Hono} from 'hono';
 
 export interface CreateAPIAppOptions {

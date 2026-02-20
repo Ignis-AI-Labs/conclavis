@@ -1,41 +1,41 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomUUID} from 'node:crypto';
-import type {AttachmentToProcess} from '@fluxer/api/src/channel/AttachmentDTOs';
-import {AttachmentProcessingService} from '@fluxer/api/src/channel/services/message/AttachmentProcessingService';
-import {createDefaultLimitConfig} from '@fluxer/api/src/constants/LimitConfig';
-import type {PhotoDnaMatchResult} from '@fluxer/api/src/csam/CsamTypes';
-import type {ScanMediaParams} from '@fluxer/api/src/csam/SynchronousCsamScanner';
-import {createMockGuildResponse, TEST_FIXTURES} from '@fluxer/api/src/csam/tests/CsamTestUtils';
-import {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {MockAssetDeletionQueue} from '@fluxer/api/src/test/mocks/MockAssetDeletionQueue';
-import {MockCsamReportSnapshotService} from '@fluxer/api/src/test/mocks/MockCsamReportSnapshotService';
-import {MockMediaService} from '@fluxer/api/src/test/mocks/MockMediaService';
-import {MockSnowflakeService} from '@fluxer/api/src/test/mocks/MockSnowflakeService';
-import {MockStorageService} from '@fluxer/api/src/test/mocks/MockStorageService';
-import {MockSynchronousCsamScanner} from '@fluxer/api/src/test/mocks/MockSynchronousCsamScanner';
-import {MockVirusScanService} from '@fluxer/api/src/test/mocks/MockVirusScanService';
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
-import {ContentBlockedError} from '@fluxer/errors/src/domains/content/ContentBlockedError';
+import type {AttachmentToProcess} from '@conclavis/api/src/channel/AttachmentDTOs';
+import {AttachmentProcessingService} from '@conclavis/api/src/channel/services/message/AttachmentProcessingService';
+import {createDefaultLimitConfig} from '@conclavis/api/src/constants/LimitConfig';
+import type {PhotoDnaMatchResult} from '@conclavis/api/src/csam/CsamTypes';
+import type {ScanMediaParams} from '@conclavis/api/src/csam/SynchronousCsamScanner';
+import {createMockGuildResponse, TEST_FIXTURES} from '@conclavis/api/src/csam/tests/CsamTestUtils';
+import {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {MockAssetDeletionQueue} from '@conclavis/api/src/test/mocks/MockAssetDeletionQueue';
+import {MockCsamReportSnapshotService} from '@conclavis/api/src/test/mocks/MockCsamReportSnapshotService';
+import {MockMediaService} from '@conclavis/api/src/test/mocks/MockMediaService';
+import {MockSnowflakeService} from '@conclavis/api/src/test/mocks/MockSnowflakeService';
+import {MockStorageService} from '@conclavis/api/src/test/mocks/MockStorageService';
+import {MockSynchronousCsamScanner} from '@conclavis/api/src/test/mocks/MockSynchronousCsamScanner';
+import {MockVirusScanService} from '@conclavis/api/src/test/mocks/MockVirusScanService';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
+import {ContentBlockedError} from '@conclavis/errors/src/domains/content/ContentBlockedError';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
 function createMockMatchResult(options?: {trackingId?: string}): PhotoDnaMatchResult {

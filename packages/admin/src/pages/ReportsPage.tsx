@@ -1,44 +1,44 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {getErrorMessage} from '@fluxer/admin/src/api/Errors';
-import {type Report, searchReports} from '@fluxer/admin/src/api/Reports';
-import {ErrorAlert} from '@fluxer/admin/src/components/ErrorDisplay';
-import {Layout} from '@fluxer/admin/src/components/Layout';
-import {PageHeader} from '@fluxer/admin/src/components/ui/Layout/PageHeader';
-import {ResourceLink} from '@fluxer/admin/src/components/ui/ResourceLink';
-import {Text} from '@fluxer/admin/src/components/ui/Typography';
-import {buildPaginationUrl} from '@fluxer/admin/src/hooks/usePaginationUrl';
-import type {Session} from '@fluxer/admin/src/types/App';
-import type {AdminConfig as Config} from '@fluxer/admin/src/types/Config';
-import {formatTimestamp} from '@fluxer/date_utils/src/DateFormatting';
-import type {Flash} from '@fluxer/hono/src/Flash';
-import type {UserAdminResponse} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import {Pill} from '@fluxer/ui/src/components/Badge';
-import {Button} from '@fluxer/ui/src/components/Button';
-import {Card, CardEmpty} from '@fluxer/ui/src/components/Card';
-import {CsrfInput} from '@fluxer/ui/src/components/CsrfInput';
-import {Checkbox, Input, Select} from '@fluxer/ui/src/components/Form';
-import {FlexRow, Stack} from '@fluxer/ui/src/components/Layout';
+import {getErrorMessage} from '@conclavis/admin/src/api/Errors';
+import {type Report, searchReports} from '@conclavis/admin/src/api/Reports';
+import {ErrorAlert} from '@conclavis/admin/src/components/ErrorDisplay';
+import {Layout} from '@conclavis/admin/src/components/Layout';
+import {PageHeader} from '@conclavis/admin/src/components/ui/Layout/PageHeader';
+import {ResourceLink} from '@conclavis/admin/src/components/ui/ResourceLink';
+import {Text} from '@conclavis/admin/src/components/ui/Typography';
+import {buildPaginationUrl} from '@conclavis/admin/src/hooks/usePaginationUrl';
+import type {Session} from '@conclavis/admin/src/types/App';
+import type {AdminConfig as Config} from '@conclavis/admin/src/types/Config';
+import {formatTimestamp} from '@conclavis/date_utils/src/DateFormatting';
+import type {Flash} from '@conclavis/hono/src/Flash';
+import type {UserAdminResponse} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import {Pill} from '@conclavis/ui/src/components/Badge';
+import {Button} from '@conclavis/ui/src/components/Button';
+import {Card, CardEmpty} from '@conclavis/ui/src/components/Card';
+import {CsrfInput} from '@conclavis/ui/src/components/CsrfInput';
+import {Checkbox, Input, Select} from '@conclavis/ui/src/components/Form';
+import {FlexRow, Stack} from '@conclavis/ui/src/components/Layout';
 import {
 	Table,
 	TableBody,
@@ -47,7 +47,7 @@ import {
 	TableHead,
 	TableHeaderCell,
 	TableRow,
-} from '@fluxer/ui/src/components/Table';
+} from '@conclavis/ui/src/components/Table';
 import type {FC} from 'hono/jsx';
 
 const REPORT_CATEGORY_OPTIONS: Array<{value: string; label: string}> = [

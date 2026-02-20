@@ -1,44 +1,44 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IDonationRepository} from '@fluxer/api/src/donation/IDonationRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {GiftCode} from '@fluxer/api/src/models/GiftCode';
-import type {User} from '@fluxer/api/src/models/User';
-import {ProductRegistry} from '@fluxer/api/src/stripe/ProductRegistry';
-import type {CreateCheckoutSessionParams} from '@fluxer/api/src/stripe/services/StripeCheckoutService';
-import {StripeCheckoutService} from '@fluxer/api/src/stripe/services/StripeCheckoutService';
-import {StripeGiftService} from '@fluxer/api/src/stripe/services/StripeGiftService';
-import {StripePremiumService} from '@fluxer/api/src/stripe/services/StripePremiumService';
-import {StripeSubscriptionService} from '@fluxer/api/src/stripe/services/StripeSubscriptionService';
-import type {HandleWebhookParams} from '@fluxer/api/src/stripe/services/StripeWebhookService';
-import {StripeWebhookService} from '@fluxer/api/src/stripe/services/StripeWebhookService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {Currency} from '@fluxer/api/src/utils/CurrencyUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IDonationRepository} from '@conclavis/api/src/donation/IDonationRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {GiftCode} from '@conclavis/api/src/models/GiftCode';
+import type {User} from '@conclavis/api/src/models/User';
+import {ProductRegistry} from '@conclavis/api/src/stripe/ProductRegistry';
+import type {CreateCheckoutSessionParams} from '@conclavis/api/src/stripe/services/StripeCheckoutService';
+import {StripeCheckoutService} from '@conclavis/api/src/stripe/services/StripeCheckoutService';
+import {StripeGiftService} from '@conclavis/api/src/stripe/services/StripeGiftService';
+import {StripePremiumService} from '@conclavis/api/src/stripe/services/StripePremiumService';
+import {StripeSubscriptionService} from '@conclavis/api/src/stripe/services/StripeSubscriptionService';
+import type {HandleWebhookParams} from '@conclavis/api/src/stripe/services/StripeWebhookService';
+import {StripeWebhookService} from '@conclavis/api/src/stripe/services/StripeWebhookService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {Currency} from '@conclavis/api/src/utils/CurrencyUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
 import Stripe from 'stripe';
 
 export class StripeService {

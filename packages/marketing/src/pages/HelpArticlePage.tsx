@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {getFormattedLongDate} from '@fluxer/date_utils/src/DateFormatting';
-import {getHelpArticle, type HelpArticle} from '@fluxer/marketing/src/help/HelpContentLoader';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {renderMarkdownWithBase} from '@fluxer/marketing/src/markdown/MarkdownRenderer';
-import {renderContentLayout} from '@fluxer/marketing/src/pages/Layout';
-import {articlePageMeta, withModifiedTime} from '@fluxer/marketing/src/pages/layout/Meta';
-import {renderNotFoundPage} from '@fluxer/marketing/src/pages/NotFoundPage';
-import {href} from '@fluxer/marketing/src/UrlUtils';
+import {getFormattedLongDate} from '@conclavis/date_utils/src/DateFormatting';
+import {getHelpArticle, type HelpArticle} from '@conclavis/marketing/src/help/HelpContentLoader';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {renderMarkdownWithBase} from '@conclavis/marketing/src/markdown/MarkdownRenderer';
+import {renderContentLayout} from '@conclavis/marketing/src/pages/Layout';
+import {articlePageMeta, withModifiedTime} from '@conclavis/marketing/src/pages/layout/Meta';
+import {renderNotFoundPage} from '@conclavis/marketing/src/pages/NotFoundPage';
+import {href} from '@conclavis/marketing/src/UrlUtils';
 import type {Context} from 'hono';
 
 const HELP_TOC_SCRIPT = `

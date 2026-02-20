@@ -1,44 +1,44 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {IBlueskyOAuthService} from '@fluxer/api/src/bluesky/IBlueskyOAuthService';
-import {Config} from '@fluxer/api/src/Config';
-import {DisabledLiveKitService} from '@fluxer/api/src/infrastructure/DisabledLiveKitService';
-import {GatewayService as ProdGatewayService} from '@fluxer/api/src/infrastructure/GatewayService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {InMemoryVoiceRoomStore} from '@fluxer/api/src/infrastructure/InMemoryVoiceRoomStore';
-import type {IVoiceRoomStore} from '@fluxer/api/src/infrastructure/IVoiceRoomStore';
-import {LiveKitService} from '@fluxer/api/src/infrastructure/LiveKitService';
-import {MediaService as ProdMediaService} from '@fluxer/api/src/infrastructure/MediaService';
-import {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {VoiceRoomStore} from '@fluxer/api/src/infrastructure/VoiceRoomStore';
-import {setInjectedSearchProvider} from '@fluxer/api/src/SearchFactory';
-import type {ISearchProvider} from '@fluxer/api/src/search/ISearchProvider';
-import {VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import {VoiceRepository} from '@fluxer/api/src/voice/VoiceRepository';
-import {VoiceTopology} from '@fluxer/api/src/voice/VoiceTopology';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
-import {KVClient} from '@fluxer/kv_client/src/KVClient';
-import type {S3Service} from '@fluxer/s3/src/s3/S3Service';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {IBlueskyOAuthService} from '@conclavis/api/src/bluesky/IBlueskyOAuthService';
+import {Config} from '@conclavis/api/src/Config';
+import {DisabledLiveKitService} from '@conclavis/api/src/infrastructure/DisabledLiveKitService';
+import {GatewayService as ProdGatewayService} from '@conclavis/api/src/infrastructure/GatewayService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {InMemoryVoiceRoomStore} from '@conclavis/api/src/infrastructure/InMemoryVoiceRoomStore';
+import type {IVoiceRoomStore} from '@conclavis/api/src/infrastructure/IVoiceRoomStore';
+import {LiveKitService} from '@conclavis/api/src/infrastructure/LiveKitService';
+import {MediaService as ProdMediaService} from '@conclavis/api/src/infrastructure/MediaService';
+import {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {VoiceRoomStore} from '@conclavis/api/src/infrastructure/VoiceRoomStore';
+import {setInjectedSearchProvider} from '@conclavis/api/src/SearchFactory';
+import type {ISearchProvider} from '@conclavis/api/src/search/ISearchProvider';
+import {VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import {VoiceRepository} from '@conclavis/api/src/voice/VoiceRepository';
+import {VoiceTopology} from '@conclavis/api/src/voice/VoiceTopology';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
+import {KVClient} from '@conclavis/kv_client/src/KVClient';
+import type {S3Service} from '@conclavis/s3/src/s3/S3Service';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 let _kvClient: IKVProvider | null = null;
 let _injectedKVProvider: IKVProvider | undefined;

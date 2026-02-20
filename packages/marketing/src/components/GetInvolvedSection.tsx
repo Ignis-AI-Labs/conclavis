@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {BlueskyIcon} from '@fluxer/marketing/src/components/icons/BlueskyIcon';
-import {MarketingButton} from '@fluxer/marketing/src/components/MarketingButton';
-import {MarketingCard} from '@fluxer/marketing/src/components/MarketingCard';
-import {Section} from '@fluxer/marketing/src/components/Section';
-import {SupportCard} from '@fluxer/marketing/src/components/SupportCard';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
+import {BlueskyIcon} from '@conclavis/marketing/src/components/icons/BlueskyIcon';
+import {MarketingButton} from '@conclavis/marketing/src/components/MarketingButton';
+import {MarketingCard} from '@conclavis/marketing/src/components/MarketingCard';
+import {Section} from '@conclavis/marketing/src/components/Section';
+import {SupportCard} from '@conclavis/marketing/src/components/SupportCard';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
 
 interface GetInvolvedSectionProps {
 	ctx: MarketingContext;
@@ -39,7 +39,7 @@ export function GetInvolvedSection(props: GetInvolvedSectionProps): JSX.Element 
 			variant="light"
 			title={ctx.i18n.getMessage('company_and_resources.source_and_contribution.get_involved', ctx.locale)}
 			description={ctx.i18n.getMessage(
-				'company_and_resources.source_and_contribution.fluxer_built_in_open',
+				'company_and_resources.source_and_contribution.conclavis_built_in_open',
 				ctx.locale,
 			)}
 			className="md:py-28"
@@ -58,10 +58,10 @@ export function GetInvolvedSection(props: GetInvolvedSectionProps): JSX.Element 
 				<SupportCard
 					ctx={ctx}
 					icon="chat_centered_text"
-					title={ctx.i18n.getMessage('misc_labels.join_fluxer_hq', ctx.locale)}
+					title={ctx.i18n.getMessage('misc_labels.join_conclavis_hq', ctx.locale)}
 					description={ctx.i18n.getMessage('misc_labels.get_updates', ctx.locale)}
-					buttonText={ctx.i18n.getMessage('misc_labels.join_fluxer_hq', ctx.locale)}
-					buttonHref="https://fluxer.gg/fluxer-hq"
+					buttonText={ctx.i18n.getMessage('misc_labels.join_conclavis_hq', ctx.locale)}
+					buttonHref="https://conclavis.gg/conclavis-hq"
 					theme="light"
 				/>
 				<MarketingCard
@@ -79,7 +79,7 @@ export function GetInvolvedSection(props: GetInvolvedSectionProps): JSX.Element 
 						<p class="body-lg text-gray-700 leading-relaxed">
 							{ctx.i18n.getMessage('social_and_feeds.stay_updated_cta', ctx.locale)}{' '}
 							<a
-								href="https://bsky.app/profile/fluxer.app/rss"
+								href="https://bsky.app/profile/conclavis.app/rss"
 								class="underline hover:text-[#4641D9]"
 								target="_blank"
 								rel="noopener noreferrer"
@@ -88,7 +88,7 @@ export function GetInvolvedSection(props: GetInvolvedSectionProps): JSX.Element 
 							</a>{' '}
 							{ctx.i18n.getMessage('general.or', ctx.locale)}{' '}
 							<a
-								href="https://blog.fluxer.app/rss/"
+								href="https://blog.conclavis.app/rss/"
 								class="underline hover:text-[#4641D9]"
 								target="_blank"
 								rel="noopener noreferrer"
@@ -100,13 +100,13 @@ export function GetInvolvedSection(props: GetInvolvedSectionProps): JSX.Element 
 					</div>
 					<div class="mt-auto flex flex-col items-center">
 						<MarketingButton
-							href="https://bsky.app/profile/fluxer.app"
+							href="https://bsky.app/profile/conclavis.app"
 							size="medium"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="label w-full text-center md:text-lg"
 						>
-							{ctx.i18n.getMessage('social_and_feeds.follow_fluxer', ctx.locale)}
+							{ctx.i18n.getMessage('social_and_feeds.follow_conclavis', ctx.locale)}
 						</MarketingButton>
 					</div>
 				</MarketingCard>
@@ -125,7 +125,7 @@ export function GetInvolvedSection(props: GetInvolvedSectionProps): JSX.Element 
 					title={ctx.i18n.getMessage('company_and_resources.source_and_contribution.contribute_code', ctx.locale)}
 					description={ctx.i18n.getMessage('product_positioning.open_source.fully_open_source_agplv3', ctx.locale)}
 					buttonText={ctx.i18n.getMessage('company_and_resources.source_and_contribution.view_repository', ctx.locale)}
-					buttonHref="https://github.com/fluxerapp/fluxer"
+					buttonHref="https://github.com/conclavisapp/conclavis"
 					theme="light"
 				/>
 				<SupportCard

@@ -1,56 +1,56 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {createRequireAuth} from '@fluxer/admin/src/middleware/Auth';
-import {csrfMiddleware, initializeCsrf} from '@fluxer/admin/src/middleware/Csrf';
-import {createAdminErrorHandler} from '@fluxer/admin/src/middleware/ErrorHandler';
-import {resolveAdminPublicDir} from '@fluxer/admin/src/PublicDir';
-import {createAdminRoutes} from '@fluxer/admin/src/routes/Admin';
-import {createAuthRoutes} from '@fluxer/admin/src/routes/Auth';
-import {createBansRoutes} from '@fluxer/admin/src/routes/Bans';
-import {createCodesRoutes} from '@fluxer/admin/src/routes/Codes';
-import {createDiscoveryRoutes} from '@fluxer/admin/src/routes/Discovery';
-import {createGuildsRoutes} from '@fluxer/admin/src/routes/Guilds';
-import {createMessagesRoutes} from '@fluxer/admin/src/routes/Messages';
-import {createReportsRoutes} from '@fluxer/admin/src/routes/Reports';
-import type {RouteFactory} from '@fluxer/admin/src/routes/RouteTypes';
-import {createSystemRoutes} from '@fluxer/admin/src/routes/System';
-import {createUsersRoutes} from '@fluxer/admin/src/routes/Users';
-import {createVisionarySlotsRoutes} from '@fluxer/admin/src/routes/VisionarySlots';
-import {createVoiceRoutes} from '@fluxer/admin/src/routes/Voice';
-import type {AppVariables} from '@fluxer/admin/src/types/App';
-import type {AdminConfig} from '@fluxer/admin/src/types/Config';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {KVCacheProvider} from '@fluxer/cache/src/providers/KVCacheProvider';
-import {cacheHeaders} from '@fluxer/hono/src/middleware/CacheHeaders';
-import {applyMiddlewareStack} from '@fluxer/hono/src/middleware/MiddlewareStack';
-import {normalizeEndpointOrigin, validateOutboundEndpointUrl} from '@fluxer/hono/src/security/OutboundEndpoint';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
-import {KVClient} from '@fluxer/kv_client/src/KVClient';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import {throwKVRequiredError} from '@fluxer/rate_limit/src/KVRequiredError';
-import {RateLimitService} from '@fluxer/rate_limit/src/RateLimitService';
+import {createRequireAuth} from '@conclavis/admin/src/middleware/Auth';
+import {csrfMiddleware, initializeCsrf} from '@conclavis/admin/src/middleware/Csrf';
+import {createAdminErrorHandler} from '@conclavis/admin/src/middleware/ErrorHandler';
+import {resolveAdminPublicDir} from '@conclavis/admin/src/PublicDir';
+import {createAdminRoutes} from '@conclavis/admin/src/routes/Admin';
+import {createAuthRoutes} from '@conclavis/admin/src/routes/Auth';
+import {createBansRoutes} from '@conclavis/admin/src/routes/Bans';
+import {createCodesRoutes} from '@conclavis/admin/src/routes/Codes';
+import {createDiscoveryRoutes} from '@conclavis/admin/src/routes/Discovery';
+import {createGuildsRoutes} from '@conclavis/admin/src/routes/Guilds';
+import {createMessagesRoutes} from '@conclavis/admin/src/routes/Messages';
+import {createReportsRoutes} from '@conclavis/admin/src/routes/Reports';
+import type {RouteFactory} from '@conclavis/admin/src/routes/RouteTypes';
+import {createSystemRoutes} from '@conclavis/admin/src/routes/System';
+import {createUsersRoutes} from '@conclavis/admin/src/routes/Users';
+import {createVisionarySlotsRoutes} from '@conclavis/admin/src/routes/VisionarySlots';
+import {createVoiceRoutes} from '@conclavis/admin/src/routes/Voice';
+import type {AppVariables} from '@conclavis/admin/src/types/App';
+import type {AdminConfig} from '@conclavis/admin/src/types/Config';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {KVCacheProvider} from '@conclavis/cache/src/providers/KVCacheProvider';
+import {cacheHeaders} from '@conclavis/hono/src/middleware/CacheHeaders';
+import {applyMiddlewareStack} from '@conclavis/hono/src/middleware/MiddlewareStack';
+import {normalizeEndpointOrigin, validateOutboundEndpointUrl} from '@conclavis/hono/src/security/OutboundEndpoint';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
+import {KVClient} from '@conclavis/kv_client/src/KVClient';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import {throwKVRequiredError} from '@conclavis/rate_limit/src/KVRequiredError';
+import {RateLimitService} from '@conclavis/rate_limit/src/RateLimitService';
 import {serveStatic} from '@hono/node-server/serve-static';
 import {Hono} from 'hono';
 
@@ -103,7 +103,7 @@ export function createAdminApp(options: CreateAdminAppOptions): AdminAppResult {
 		throwKVRequiredError({
 			serviceName: 'Admin panel',
 			configPath: 'config.kvUrl',
-			fluxerServerHint: 'kvProvider is passed in as an option',
+			conclavisServerHint: 'kvProvider is passed in as an option',
 		});
 	}
 

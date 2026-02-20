@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {PatchObject} from '@fluxer/api/src/database/Cassandra';
+import type {PatchObject} from '@conclavis/api/src/database/Cassandra';
 import {
 	BatchBuilder,
 	Db,
@@ -25,24 +25,24 @@ import {
 	executeVersionedUpdate,
 	fetchMany,
 	fetchOne,
-} from '@fluxer/api/src/database/Cassandra';
+} from '@conclavis/api/src/database/Cassandra';
 import type {
 	DonorByStripeCustomerIdRow,
 	DonorByStripeSubscriptionIdRow,
 	DonorMagicLinkTokenByEmailRow,
 	DonorMagicLinkTokenRow,
 	DonorRow,
-} from '@fluxer/api/src/database/types/DonationTypes';
+} from '@conclavis/api/src/database/types/DonationTypes';
 import {
 	DonorMagicLinkTokens,
 	DonorMagicLinkTokensByEmail,
 	Donors,
 	DonorsByStripeCustomerId,
 	DonorsByStripeSubscriptionId,
-} from '@fluxer/api/src/donation/DonationTables';
-import {IDonationRepository} from '@fluxer/api/src/donation/IDonationRepository';
-import {Donor} from '@fluxer/api/src/donation/models/Donor';
-import {DonorMagicLinkToken} from '@fluxer/api/src/donation/models/DonorMagicLinkToken';
+} from '@conclavis/api/src/donation/DonationTables';
+import {IDonationRepository} from '@conclavis/api/src/donation/IDonationRepository';
+import {Donor} from '@conclavis/api/src/donation/models/Donor';
+import {DonorMagicLinkToken} from '@conclavis/api/src/donation/models/DonorMagicLinkToken';
 
 const FETCH_DONOR_BY_EMAIL_QUERY = Donors.selectCql({
 	where: Donors.where.eq('email'),

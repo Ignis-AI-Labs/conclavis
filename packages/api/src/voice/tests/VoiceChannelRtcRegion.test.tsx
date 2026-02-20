@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createTestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {createChannel, createGuild, getChannel} from '@fluxer/api/src/channel/tests/ChannelTestUtils';
-import {ensureSessionStarted} from '@fluxer/api/src/message/tests/MessageTestUtils';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import type {ChannelResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
+import {createTestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {createChannel, createGuild, getChannel} from '@conclavis/api/src/channel/tests/ChannelTestUtils';
+import {ensureSessionStarted} from '@conclavis/api/src/message/tests/MessageTestUtils';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import type {ChannelResponse} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
 import {afterAll, beforeAll, beforeEach, describe, expect, it} from 'vitest';
 
 describe('Voice Channel RTC Region', () => {

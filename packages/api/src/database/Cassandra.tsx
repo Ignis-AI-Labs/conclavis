@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {Config} from '@fluxer/api/src/Config';
-import {encodeKey, getKvStore} from '@fluxer/api/src/database/SqliteKV';
-import {Logger} from '@fluxer/api/src/Logger';
-import {recordCounter, recordHistogram} from '@fluxer/telemetry/src/Metrics';
+import {Config} from '@conclavis/api/src/Config';
+import {encodeKey, getKvStore} from '@conclavis/api/src/database/SqliteKV';
+import {Logger} from '@conclavis/api/src/Logger';
+import {recordCounter, recordHistogram} from '@conclavis/telemetry/src/Metrics';
 import cassandra from 'cassandra-driver';
 import {z} from 'zod';
 

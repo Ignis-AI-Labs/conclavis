@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID} from '@fluxer/api/src/BrandedTypes';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {getMessageSearchService} from '@fluxer/api/src/SearchFactory';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {MessageSearchFilters} from '@fluxer/schema/src/contracts/search/SearchDocumentTypes';
-import type {MessageSearchRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {ChannelID, MessageID} from '@conclavis/api/src/BrandedTypes';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {getMessageSearchService} from '@conclavis/api/src/SearchFactory';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {MessageSearchFilters} from '@conclavis/schema/src/contracts/search/SearchDocumentTypes';
+import type {MessageSearchRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 export class MessageSearchService {
 	constructor(

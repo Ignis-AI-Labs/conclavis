@@ -1,50 +1,50 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import {GuildDiscoveryRepository} from '@fluxer/api/src/guild/repositories/GuildDiscoveryRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {GuildDataHelpers} from '@fluxer/api/src/guild/services/data/GuildDataHelpers';
-import {GuildOperationsService} from '@fluxer/api/src/guild/services/data/GuildOperationsService';
-import {GuildOwnershipService} from '@fluxer/api/src/guild/services/data/GuildOwnershipService';
-import {GuildVanityService} from '@fluxer/api/src/guild/services/data/GuildVanityService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {User} from '@fluxer/api/src/models/User';
-import type {GuildManagedTraitService} from '@fluxer/api/src/traits/GuildManagedTraitService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import type {GuildCreateRequest, GuildUpdateRequest} from '@fluxer/schema/src/domains/guild/GuildRequestSchemas';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import {GuildDiscoveryRepository} from '@conclavis/api/src/guild/repositories/GuildDiscoveryRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {GuildDataHelpers} from '@conclavis/api/src/guild/services/data/GuildDataHelpers';
+import {GuildOperationsService} from '@conclavis/api/src/guild/services/data/GuildOperationsService';
+import {GuildOwnershipService} from '@conclavis/api/src/guild/services/data/GuildOwnershipService';
+import {GuildVanityService} from '@conclavis/api/src/guild/services/data/GuildVanityService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {User} from '@conclavis/api/src/models/User';
+import type {GuildManagedTraitService} from '@conclavis/api/src/traits/GuildManagedTraitService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import type {GuildCreateRequest, GuildUpdateRequest} from '@conclavis/schema/src/domains/guild/GuildRequestSchemas';
 import type {
 	GuildPartialResponse,
 	GuildResponse,
 	GuildVanityURLResponse,
-} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 
 export class GuildDataService {
 	private readonly helpers: GuildDataHelpers;

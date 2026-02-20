@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {CsamScanContext, ICsamScanQueueService} from '@fluxer/api/src/csam/CsamScanQueueService';
-import type {CsamResourceType, FrameSample, PhotoDnaMatchResult} from '@fluxer/api/src/csam/CsamTypes';
-import type {ISynchronousCsamScanner} from '@fluxer/api/src/csam/ISynchronousCsamScanner';
-import type {IPhotoDnaHashClient} from '@fluxer/api/src/csam/PhotoDnaHashClient';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import {recordCsamMatch, recordCsamScan, recordCsamScanDuration} from '@fluxer/api/src/telemetry/CsamTelemetry';
+import type {CsamScanContext, ICsamScanQueueService} from '@conclavis/api/src/csam/CsamScanQueueService';
+import type {CsamResourceType, FrameSample, PhotoDnaMatchResult} from '@conclavis/api/src/csam/CsamTypes';
+import type {ISynchronousCsamScanner} from '@conclavis/api/src/csam/ISynchronousCsamScanner';
+import type {IPhotoDnaHashClient} from '@conclavis/api/src/csam/PhotoDnaHashClient';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import {recordCsamMatch, recordCsamScan, recordCsamScanDuration} from '@conclavis/api/src/telemetry/CsamTelemetry';
 
 export interface SynchronousCsamScannerOptions {
 	enabled: boolean;
@@ -123,8 +123,8 @@ export class SynchronousCsamScanner implements ISynchronousCsamScanner {
 		}
 
 		return await withBusinessSpan(
-			'fluxer.csam.scan_media',
-			'fluxer.csam.scans.media',
+			'conclavis.csam.scan_media',
+			'conclavis.csam.scans.media',
 			{resource_type: context.resourceType},
 			async () => {
 				const startTime = Date.now();
@@ -233,8 +233,8 @@ export class SynchronousCsamScanner implements ISynchronousCsamScanner {
 		}
 
 		return await withBusinessSpan(
-			'fluxer.csam.scan_base64',
-			'fluxer.csam.scans.base64',
+			'conclavis.csam.scan_base64',
+			'conclavis.csam.scans.base64',
 			{resource_type: context.resourceType},
 			async () => {
 				const startTime = Date.now();

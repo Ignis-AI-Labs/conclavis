@@ -1,54 +1,54 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createEmojiID, type EmojiID, type GuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {mapGuildEmojisWithUsersToResponse, mapGuildEmojiToResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {ContentHelpers} from '@fluxer/api/src/guild/services/content/ContentHelpers';
-import type {ExpressionAssetPurger} from '@fluxer/api/src/guild/services/content/ExpressionAssetPurger';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {GuildEmoji} from '@fluxer/api/src/models/GuildEmoji';
-import type {User} from '@fluxer/api/src/models/User';
-import {getCachedUserPartialResponse} from '@fluxer/api/src/user/UserCacheHelpers';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
+import {createEmojiID, type EmojiID, type GuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {mapGuildEmojisWithUsersToResponse, mapGuildEmojiToResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {ContentHelpers} from '@conclavis/api/src/guild/services/content/ContentHelpers';
+import type {ExpressionAssetPurger} from '@conclavis/api/src/guild/services/content/ExpressionAssetPurger';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {GuildEmoji} from '@conclavis/api/src/models/GuildEmoji';
+import type {User} from '@conclavis/api/src/models/User';
+import {getCachedUserPartialResponse} from '@conclavis/api/src/user/UserCacheHelpers';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
 import {
 	MAX_GUILD_EMOJIS_ANIMATED,
 	MAX_GUILD_EMOJIS_ANIMATED_MORE_EMOJI,
 	MAX_GUILD_EMOJIS_STATIC,
 	MAX_GUILD_EMOJIS_STATIC_MORE_EMOJI,
 	MAX_GUILD_EXPRESSION_SLOTS_UNLIMITED,
-} from '@fluxer/constants/src/LimitConstants';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
-import {MaxGuildEmojisAnimatedError} from '@fluxer/errors/src/domains/guild/MaxGuildEmojisAnimatedError';
-import {MaxGuildEmojisStaticError} from '@fluxer/errors/src/domains/guild/MaxGuildEmojisStaticError';
-import {UnknownGuildEmojiError} from '@fluxer/errors/src/domains/guild/UnknownGuildEmojiError';
-import {resolveLimit} from '@fluxer/limits/src/LimitResolver';
-import type {GuildEmojiResponse, GuildEmojiWithUserResponse} from '@fluxer/schema/src/domains/guild/GuildEmojiSchemas';
-import type {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+} from '@conclavis/constants/src/LimitConstants';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
+import {MaxGuildEmojisAnimatedError} from '@conclavis/errors/src/domains/guild/MaxGuildEmojisAnimatedError';
+import {MaxGuildEmojisStaticError} from '@conclavis/errors/src/domains/guild/MaxGuildEmojisStaticError';
+import {UnknownGuildEmojiError} from '@conclavis/errors/src/domains/guild/UnknownGuildEmojiError';
+import {resolveLimit} from '@conclavis/limits/src/LimitResolver';
+import type {GuildEmojiResponse, GuildEmojiWithUserResponse} from '@conclavis/schema/src/domains/guild/GuildEmojiSchemas';
+import type {UserPartialResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
 
 export class EmojiService {
 	constructor(

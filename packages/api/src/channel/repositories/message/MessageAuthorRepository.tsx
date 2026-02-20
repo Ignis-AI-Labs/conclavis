@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createMessageID} from '@fluxer/api/src/BrandedTypes';
-import type {MessageDataRepository} from '@fluxer/api/src/channel/repositories/message/MessageDataRepository';
-import type {MessageDeletionRepository} from '@fluxer/api/src/channel/repositories/message/MessageDeletionRepository';
-import {BatchBuilder, Db, deleteOneOrMany, fetchMany, fetchOne, upsertOne} from '@fluxer/api/src/database/Cassandra';
-import {Messages, MessagesByAuthor, MessagesByAuthorV2} from '@fluxer/api/src/Tables';
-import * as BucketUtils from '@fluxer/snowflake/src/SnowflakeBuckets';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createMessageID} from '@conclavis/api/src/BrandedTypes';
+import type {MessageDataRepository} from '@conclavis/api/src/channel/repositories/message/MessageDataRepository';
+import type {MessageDeletionRepository} from '@conclavis/api/src/channel/repositories/message/MessageDeletionRepository';
+import {BatchBuilder, Db, deleteOneOrMany, fetchMany, fetchOne, upsertOne} from '@conclavis/api/src/database/Cassandra';
+import {Messages, MessagesByAuthor, MessagesByAuthorV2} from '@conclavis/api/src/Tables';
+import * as BucketUtils from '@conclavis/snowflake/src/SnowflakeBuckets';
 
 const SELECT_FROM_OLD_TABLE = MessagesByAuthor.select({
 	where: [MessagesByAuthor.where.eq('author_id')],

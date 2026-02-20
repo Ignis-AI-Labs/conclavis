@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	buildPatchFromData,
 	deleteOneOrMany,
 	executeVersionedUpdate,
 	fetchMany,
 	fetchOne,
-} from '@fluxer/api/src/database/Cassandra';
-import type {ExactRow} from '@fluxer/api/src/database/types/DatabaseRowTypes';
-import type {UserGuildSettingsRow, UserSettingsRow} from '@fluxer/api/src/database/types/UserTypes';
-import {USER_GUILD_SETTINGS_COLUMNS, USER_SETTINGS_COLUMNS} from '@fluxer/api/src/database/types/UserTypes';
-import {Logger} from '@fluxer/api/src/Logger';
-import {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import {UserGuildSettings as UserGuildSettingsTable, UserSettings as UserSettingsTable} from '@fluxer/api/src/Tables';
-import type {IUserSettingsRepository} from '@fluxer/api/src/user/repositories/IUserSettingsRepository';
+} from '@conclavis/api/src/database/Cassandra';
+import type {ExactRow} from '@conclavis/api/src/database/types/DatabaseRowTypes';
+import type {UserGuildSettingsRow, UserSettingsRow} from '@conclavis/api/src/database/types/UserTypes';
+import {USER_GUILD_SETTINGS_COLUMNS, USER_SETTINGS_COLUMNS} from '@conclavis/api/src/database/types/UserTypes';
+import {Logger} from '@conclavis/api/src/Logger';
+import {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import {UserGuildSettings as UserGuildSettingsTable, UserSettings as UserSettingsTable} from '@conclavis/api/src/Tables';
+import type {IUserSettingsRepository} from '@conclavis/api/src/user/repositories/IUserSettingsRepository';
 
 const FETCH_USER_SETTINGS_CQL = UserSettingsTable.selectCql({
 	where: UserSettingsTable.where.eq('user_id'),

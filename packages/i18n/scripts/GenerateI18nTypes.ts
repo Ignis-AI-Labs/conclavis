@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import * as fs from 'node:fs';
@@ -35,18 +35,18 @@ interface PackageConfig {
 
 const PACKAGES: Array<PackageConfig> = [
 	{
-		name: '@fluxer/errors',
+		name: '@conclavis/errors',
 		localesPath: path.join(ROOT_DIR, 'errors/src/i18n/locales'),
 		outputFile: path.join(ROOT_DIR, 'errors/src/i18n/ErrorI18nTypes.generated.tsx'),
 	},
 	{
-		name: '@fluxer/email',
+		name: '@conclavis/email',
 		localesPath: path.join(ROOT_DIR, 'email/src/email_i18n/locales'),
 		outputFile: path.join(ROOT_DIR, 'email/src/email_i18n/EmailI18nTypes.generated.tsx'),
 		isEmail: true,
 	},
 	{
-		name: '@fluxer/marketing',
+		name: '@conclavis/marketing',
 		localesPath: path.join(ROOT_DIR, 'marketing/src/marketing_i18n/locales'),
 		outputFile: path.join(ROOT_DIR, 'marketing/src/marketing_i18n/MarketingI18nTypes.generated.tsx'),
 	},
@@ -101,22 +101,22 @@ ${unionType};
 
 function getLicenceHeader(): string {
 	return `/*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 `;
 }
@@ -132,11 +132,11 @@ function generatePackageTypes(config: PackageConfig): void {
 	const keys = extractKeysFromYaml(messagesFile, config.isEmail);
 
 	let content: string;
-	if (config.name === '@fluxer/errors') {
+	if (config.name === '@conclavis/errors') {
 		content = generateErrorI18nTypes(keys);
-	} else if (config.name === '@fluxer/email') {
+	} else if (config.name === '@conclavis/email') {
 		content = generateEmailI18nTypes(keys);
-	} else if (config.name === '@fluxer/marketing') {
+	} else if (config.name === '@conclavis/marketing') {
 		content = generateMarketingI18nTypes(keys);
 	} else {
 		throw new Error(`unknown package: ${config.name}`);

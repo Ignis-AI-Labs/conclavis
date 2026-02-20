@@ -3,8 +3,8 @@
 	imports = lib.optional (builtins.pathExists ./devenv.local.nix) ./devenv.local.nix;
 
 	env = {
-		FLUXER_CONFIG = "${config.git.root}/config/config.json";
-		FLUXER_DATABASE = "sqlite";
+		CONCLAVIS_CONFIG = "${config.git.root}/config/config.json";
+		CONCLAVIS_DATABASE = "sqlite";
 		PC_DISABLE_TUI = "1";
 	};
 
@@ -37,16 +37,16 @@
 							restart = "always";
 						};
 				};
-					fluxer_app = {
-						command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh fluxer_app env FORCE_COLOR=1 FLUXER_APP_DEV_PORT=49427 ${config.git.root}/scripts/dev_fluxer_app.sh";
-						log_location = "${config.git.root}/dev/logs/fluxer_app.log";
+					conclavis_app = {
+						command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh conclavis_app env FORCE_COLOR=1 CONCLAVIS_APP_DEV_PORT=49427 ${config.git.root}/scripts/dev_conclavis_app.sh";
+						log_location = "${config.git.root}/dev/logs/conclavis_app.log";
 							availability = {
 								restart = "always";
 							};
 					};
-				fluxer_gateway = {
-					command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh fluxer_gateway env FLUXER_GATEWAY_NO_SHELL=1 ${config.git.root}/scripts/dev_gateway.sh";
-					log_location = "${config.git.root}/dev/logs/fluxer_gateway.log";
+				conclavis_gateway = {
+					command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh conclavis_gateway env CONCLAVIS_GATEWAY_NO_SHELL=1 ${config.git.root}/scripts/dev_gateway.sh";
+					log_location = "${config.git.root}/dev/logs/conclavis_gateway.log";
 					log_configuration = {
 						flush_each_line = true;
 					};
@@ -54,9 +54,9 @@
 							restart = "always";
 						};
 				};
-				fluxer_server = {
-					command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh fluxer_server pnpm --filter fluxer_server dev";
-					log_location = "${config.git.root}/dev/logs/fluxer_server.log";
+				conclavis_server = {
+					command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh conclavis_server pnpm --filter conclavis_server dev";
+					log_location = "${config.git.root}/dev/logs/conclavis_server.log";
 						availability = {
 							restart = "always";
 						};
@@ -90,7 +90,7 @@
 						};
 				};
 				marketing_dev = {
-					command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh marketing_dev env FORCE_COLOR=1 pnpm --filter fluxer_marketing dev";
+					command = lib.mkForce "exec ${config.git.root}/scripts/dev_process_entry.sh marketing_dev env FORCE_COLOR=1 pnpm --filter conclavis_marketing dev";
 					log_location = "${config.git.root}/dev/logs/marketing_dev.log";
 						availability = {
 							restart = "always";
@@ -145,15 +145,15 @@
 		uv
 	];
 
-	tasks."fluxer:bootstrap" = {
+	tasks."conclavis:bootstrap" = {
 		exec = "${config.git.root}/scripts/dev_bootstrap.sh";
 		before = [
 			"devenv:processes:meilisearch"
-			"devenv:processes:fluxer_server"
-			"devenv:processes:fluxer_app"
+			"devenv:processes:conclavis_server"
+			"devenv:processes:conclavis_app"
 			"devenv:processes:marketing_dev"
 			"devenv:processes:css_watch"
-			"devenv:processes:fluxer_gateway"
+			"devenv:processes:conclavis_gateway"
 			"devenv:processes:livekit"
 			"devenv:processes:mailpit"
 			"devenv:processes:valkey"
@@ -170,14 +170,14 @@
 				echo "Missing --input name" >&2
 				exit 1
 			fi
-			cd "${config.git.root}/fluxer_api"
+			cd "${config.git.root}/conclavis_api"
 			pnpm tsx scripts/CassandraMigrate.tsx create "$name"
 		'';
 	};
 
 	tasks."cassandra:mig:check" = {
 		exec = ''
-			cd "${config.git.root}/fluxer_api"
+			cd "${config.git.root}/conclavis_api"
 			pnpm tsx scripts/CassandraMigrate.tsx check
 		'';
 	};
@@ -187,7 +187,7 @@
 			host="$(echo "$DEVENV_TASK_INPUT" | jq -r '.host // "localhost"')"
 			user="$(echo "$DEVENV_TASK_INPUT" | jq -r '.user // "cassandra"')"
 			pass="$(echo "$DEVENV_TASK_INPUT" | jq -r '.pass // "cassandra"')"
-			cd "${config.git.root}/fluxer_api"
+			cd "${config.git.root}/conclavis_api"
 			pnpm tsx scripts/CassandraMigrate.tsx --host "$host" --username "$user" --password "$pass" status
 		'';
 	};
@@ -197,14 +197,14 @@
 			host="$(echo "$DEVENV_TASK_INPUT" | jq -r '.host // "localhost"')"
 			user="$(echo "$DEVENV_TASK_INPUT" | jq -r '.user // "cassandra"')"
 			pass="$(echo "$DEVENV_TASK_INPUT" | jq -r '.pass // "cassandra"')"
-			cd "${config.git.root}/fluxer_api"
+			cd "${config.git.root}/conclavis_api"
 			pnpm tsx scripts/CassandraMigrate.tsx --host "$host" --username "$user" --password "$pass" up
 		'';
 	};
 
 	tasks."licence:check" = {
 		exec = ''
-			cd "${config.git.root}/fluxer_api"
+			cd "${config.git.root}/conclavis_api"
 			pnpm tsx scripts/LicenseEnforcer.tsx
 		'';
 	};
@@ -224,11 +224,11 @@
 	};
 
 	processes = {
-		fluxer_server.exec = "cd ${config.git.root} && pnpm --filter fluxer_server dev";
-		fluxer_app.exec = "cd ${config.git.root} && FORCE_COLOR=1 FLUXER_APP_DEV_PORT=49427 pnpm --filter fluxer_app dev";
-		marketing_dev.exec = "cd ${config.git.root} && FORCE_COLOR=1 pnpm --filter fluxer_marketing dev";
+		conclavis_server.exec = "cd ${config.git.root} && pnpm --filter conclavis_server dev";
+		conclavis_app.exec = "cd ${config.git.root} && FORCE_COLOR=1 CONCLAVIS_APP_DEV_PORT=49427 pnpm --filter conclavis_app dev";
+		marketing_dev.exec = "cd ${config.git.root} && FORCE_COLOR=1 pnpm --filter conclavis_marketing dev";
 		css_watch.exec = "cd ${config.git.root} && ${config.git.root}/scripts/dev_css_watch.sh";
-		fluxer_gateway.exec = "cd ${config.git.root} && ${config.git.root}/scripts/dev_gateway.sh";
+		conclavis_gateway.exec = "cd ${config.git.root} && ${config.git.root}/scripts/dev_gateway.sh";
 		meilisearch.exec = ''
 			MEILI_NO_ANALYTICS=true exec meilisearch \
 				--env development \

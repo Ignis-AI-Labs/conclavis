@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {initializeLogger} from '@fluxer/api/src/Logger';
-import {NoopLogger} from '@fluxer/api/src/test/mocks/NoopLogger';
+import {initializeLogger} from '@conclavis/api/src/Logger';
+import {NoopLogger} from '@conclavis/api/src/test/mocks/NoopLogger';
 import {
 	type ISweegoGatewayService,
 	type ISweegoUserRepository,
 	type SweegoEvent,
 	SweegoWebhookService,
-} from '@fluxer/api/src/webhook/SweegoWebhookService';
-import {SuspiciousActivityFlags} from '@fluxer/constants/src/UserConstants';
+} from '@conclavis/api/src/webhook/SweegoWebhookService';
+import {SuspiciousActivityFlags} from '@conclavis/constants/src/UserConstants';
 import {beforeAll, describe, expect, it, vi} from 'vitest';
 
 beforeAll(() => {

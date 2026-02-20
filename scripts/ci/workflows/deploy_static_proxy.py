@@ -17,9 +17,9 @@ ssh "${SERVER}" "IMAGE_TAG=${IMAGE_TAG} SERVICE_NAME=${SERVICE_NAME} COMPOSE_STA
 set -euo pipefail
 
 if [[ "${RELEASE_CHANNEL}" == "canary" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 sudo mkdir -p "/opt/${SERVICE_NAME}"
 sudo chown -R "${USER}:${USER}" "/opt/${SERVICE_NAME}"
@@ -31,10 +31,10 @@ services:
     image: ${IMAGE_TAG}
     command: ['pnpm', 'start']
     environment:
-      - FLUXER_CONFIG=/etc/fluxer/config.json
-      - FLUXER_CONFIG__SERVICES__MEDIA_PROXY__STATIC_MODE=true
+      - CONCLAVIS_CONFIG=/etc/conclavis/config.json
+      - CONCLAVIS_CONFIG__SERVICES__MEDIA_PROXY__STATIC_MODE=true
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
     deploy:
       replicas: 2
       restart_policy:
@@ -49,7 +49,7 @@ services:
         parallelism: 1
         delay: 10s
       labels:
-        - 'caddy=http://fluxerstatic.com'
+        - 'caddy=http://conclavisstatic.com'
         - 'caddy.reverse_proxy={{upstreams 8080}}'
         - 'caddy.header.X-Robots-Tag="noindex, nofollow, nosnippet, noimageindex"'
         - 'caddy.header.Strict-Transport-Security="max-age=31536000; includeSubDomains; preload"'
@@ -59,7 +59,7 @@ services:
         - 'caddy.header.X-Frame-Options=DENY'
         - 'caddy.header.Expect-Ct="max-age=86400, report-uri=\"https://o4510149383094272.ingest.us.sentry.io/api/4510205811556352/security/?sentry_key=2670068cd12b6a62f3a30a7f0055f0f1\""'
     networks:
-      - fluxer-shared
+      - conclavis-shared
     healthcheck:
       test: ['CMD', 'curl', '-f', 'http://localhost:8080/_health']
       interval: 30s
@@ -68,7 +68,7 @@ services:
       start_period: 40s
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

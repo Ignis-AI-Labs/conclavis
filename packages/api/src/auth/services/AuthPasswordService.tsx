@@ -1,43 +1,43 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {createPasswordResetToken} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IEmailDnsValidationService} from '@fluxer/api/src/infrastructure/IEmailDnsValidationService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
+import {createPasswordResetToken} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IEmailDnsValidationService} from '@conclavis/api/src/infrastructure/IEmailDnsValidationService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
 import {
 	hashPassword as hashPasswordUtil,
 	verifyPassword as verifyPasswordUtil,
-} from '@fluxer/api/src/utils/PasswordUtils';
-import {FLUXER_USER_AGENT} from '@fluxer/constants/src/Core';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
-import {requireClientIp} from '@fluxer/ip_utils/src/ClientIp';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {ForgotPasswordRequest, ResetPasswordRequest} from '@fluxer/schema/src/domains/auth/AuthSchemas';
+} from '@conclavis/api/src/utils/PasswordUtils';
+import {CONCLAVIS_USER_AGENT} from '@conclavis/constants/src/Core';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {RateLimitError} from '@conclavis/errors/src/domains/core/RateLimitError';
+import {requireClientIp} from '@conclavis/ip_utils/src/ClientIp';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {ForgotPasswordRequest, ResetPasswordRequest} from '@conclavis/schema/src/domains/auth/AuthSchemas';
 import {ms} from 'itty-time';
 
 interface CacheEntry {
@@ -150,7 +150,7 @@ export class AuthPasswordService {
 		try {
 			const response = await fetch(`https://api.pwnedpasswords.com/range/${hashPrefix}`, {
 				headers: {
-					'User-Agent': FLUXER_USER_AGENT,
+					'User-Agent': CONCLAVIS_USER_AGENT,
 					'Add-Padding': 'true',
 				},
 			});

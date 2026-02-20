@@ -6,7 +6,7 @@ on:
       - main
       - canary
     paths:
-      - fluxer_api/**
+      - conclavis_api/**
       - .github/workflows/deploy-api.yaml
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ on:
         description: Optional git ref (defaults to the triggering branch)
 
 concurrency:
-  group: deploy-fluxer-api-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
+  group: deploy-conclavis-api-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
   cancel-in-progress: true
 
 permissions:
@@ -48,12 +48,12 @@ jobs:
       IS_CANARY: ${{ needs.channel-vars.outputs.is_canary }}
       STACK_SUFFIX: ${{ needs.channel-vars.outputs.stack_suffix }}
 
-      STACK: ${{ format('fluxer-api{0}', needs.channel-vars.outputs.stack_suffix) }}
-      WORKER_STACK: fluxer-api-worker
+      STACK: ${{ format('conclavis-api{0}', needs.channel-vars.outputs.stack_suffix) }}
+      WORKER_STACK: conclavis-api-worker
       CANARY_WORKER_REPLICAS: 3
-      CACHE_SCOPE: ${{ format('deploy-fluxer-api{0}', needs.channel-vars.outputs.stack_suffix) }}
+      CACHE_SCOPE: ${{ format('deploy-conclavis-api{0}', needs.channel-vars.outputs.stack_suffix) }}
 
-      CADDY_DOMAIN: ${{ needs.channel-vars.outputs.is_canary == 'true' && 'api.canary.fluxer.app' || 'api.fluxer.app' }}
+      CADDY_DOMAIN: ${{ needs.channel-vars.outputs.is_canary == 'true' && 'api.canary.conclavis.app' || 'api.conclavis.app' }}
       RELEASE_CHANNEL: ${{ needs.channel-vars.outputs.channel }}
     steps:
       - uses: actions/checkout@v6
@@ -77,7 +77,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: fluxer_api/Dockerfile
+          file: conclavis_api/Dockerfile
           tags: |
             ${{ env.STACK }}:${{ env.DEPLOY_SHA }}
             ${{ env.WORKER_STACK }}:${{ env.DEPLOY_SHA }}
@@ -115,5 +115,5 @@ jobs:
           SENTRY_BUILD_NUMBER: ${{ env.SENTRY_BUILD_NUMBER }}
           SENTRY_BUILD_TIMESTAMP: ${{ env.SENTRY_BUILD_TIMESTAMP }}
           RELEASE_CHANNEL: ${{ env.CHANNEL }}
-          SENTRY_RELEASE: ${{ format('fluxer-api@{0}', env.SENTRY_BUILD_SHA) }}
+          SENTRY_RELEASE: ${{ format('conclavis-api@{0}', env.SENTRY_BUILD_SHA) }}
         run: python3 scripts/ci/workflows/deploy_api.py --step push_and_deploy

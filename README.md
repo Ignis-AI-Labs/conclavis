@@ -1,35 +1,35 @@
 > [!NOTE]
-> Learn about the developer behind Fluxer, the goals of the project, the tech stack, and what's coming next.
+> Learn about the developer behind Conclavis, the goals of the project, the tech stack, and what's coming next.
 >
-> [Read the launch blog post](https://blog.fluxer.app/how-i-built-fluxer-a-discord-like-chat-app/) · [View full roadmap](https://blog.fluxer.app/roadmap-2026/)
+> [Read the launch blog post](https://blog.conclavis.app/how-i-built-conclavis-a-discord-like-chat-app/) · [View full roadmap](https://blog.conclavis.app/roadmap-2026/)
 
 <p align="center">
-  <img src="./media/logo-graphic.png" alt="Fluxer graphic logo" width="400">
+  <img src="./media/logo-graphic.png" alt="Conclavis graphic logo" width="400">
 </p>
 
 <p align="center">
-  <a href="https://fluxer.app/donate">
-    <img src="https://img.shields.io/badge/Donate-fluxer.app%2Fdonate-brightgreen" alt="Donate" /></a>
-  <a href="https://docs.fluxer.app">
-    <img src="https://img.shields.io/badge/Docs-docs.fluxer.app-blue" alt="Documentation" /></a>
+  <a href="https://conclavis.app/donate">
+    <img src="https://img.shields.io/badge/Donate-conclavis.app%2Fdonate-brightgreen" alt="Donate" /></a>
+  <a href="https://docs.conclavis.app">
+    <img src="https://img.shields.io/badge/Docs-docs.conclavis.app-blue" alt="Documentation" /></a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-AGPLv3-purple" alt="AGPLv3 License" /></a>
 </p>
 
-# Fluxer
+# Conclavis
 
-Fluxer is a **free and open source instant messaging and VoIP platform** for friends, groups, and communities. Self-host it and every feature is unlocked.
+Conclavis is a **free and open source instant messaging and VoIP platform** for friends, groups, and communities. Self-host it and every feature is unlocked.
 
 ## Quick links
 
-- [Self-hosting guide](https://docs.fluxer.app/self-hosting)
-- [Documentation](https://docs.fluxer.app)
-- [Donate to support development](https://fluxer.app/donate)
-- [Security](https://fluxer.app/security)
+- [Self-hosting guide](https://docs.conclavis.app/self-hosting)
+- [Documentation](https://docs.conclavis.app)
+- [Donate to support development](https://conclavis.app/donate)
+- [Security](https://conclavis.app/security)
 
 ## Features
 
-<img src="./media/app-showcase.png" alt="Fluxer showcase" align="right" width="45%" />
+<img src="./media/app-showcase.png" alt="Conclavis showcase" align="right" width="45%" />
 
 **Real-time messaging** – typing indicators, reactions, and threaded replies.
 
@@ -44,18 +44,18 @@ Fluxer is a **free and open source instant messaging and VoIP platform** for fri
 **Self-hostable** – run your own instance with full control of your data and no vendor lock-in.
 
 > [!NOTE]
-> Native mobile apps and federation are top priorities. If you'd like to support this work, [donations](https://fluxer.app/donate) are greatly appreciated. You can also share feedback by emailing developers@fluxer.app.
+> Native mobile apps and federation are top priorities. If you'd like to support this work, [donations](https://conclavis.app/donate) are greatly appreciated. You can also share feedback by emailing developers@conclavis.app.
 
 ## Self-hosting
 
 > [!NOTE]
-> New to Fluxer? Follow the [self-hosting guide](https://docs.fluxer.app/self-hosting) for step-by-step setup instructions.
+> New to Conclavis? Follow the [self-hosting guide](https://docs.conclavis.app/self-hosting) for step-by-step setup instructions.
 
 TBD
 
 ### Deployment helpers
 
-- [`livekitctl`](./fluxer_devops/livekitctl/README.md) – bootstrap a LiveKit SFU for voice and video
+- [`livekitctl`](./conclavis_devops/livekitctl/README.md) – bootstrap a LiveKit SFU for voice and video
 
 ## Development
 
@@ -73,7 +73,7 @@ TBD
 
 ### Devenv development environment
 
-Fluxer supports development through **devenv** only. It provides a reproducible Nix environment and a single, declarative process manager for the dev stack. If you need a different setup, it is currently unsupported.
+Conclavis supports development through **devenv** only. It provides a reproducible Nix environment and a single, declarative process manager for the dev stack. If you need a different setup, it is currently unsupported.
 
 1. Install Nix and devenv using the [devenv getting started guide](https://devenv.sh/getting-started/).
 2. Enter the environment:
@@ -118,24 +118,24 @@ pnpm dev:docs
 
 ## Contributing
 
-Fluxer is **free and open source software** licensed under **AGPLv3**. Contributions are welcome.
+Conclavis is **free and open source software** licensed under **AGPLv3**. Contributions are welcome.
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for development processes and how to propose changes, and [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) for community guidelines.
 
 ## Security
 
-Report vulnerabilities at [fluxer.app/security](https://fluxer.app/security). Do not use public issues for security reports.
+Report vulnerabilities at [conclavis.app/security](https://conclavis.app/security). Do not use public issues for security reports.
 
 <details>
 <summary><strong>License</strong></summary>
 <br>
 
-Copyright (c) 2026 Fluxer Contributors
+Copyright (c) 2026 Conclavis Contributors
 
 Licensed under the [GNU Affero General Public License v3](./LICENSE):
 
 ```text
-Copyright (c) 2026 Fluxer Contributors
+Copyright (c) 2026 Conclavis Contributors
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU Affero General Public License as published by the Free

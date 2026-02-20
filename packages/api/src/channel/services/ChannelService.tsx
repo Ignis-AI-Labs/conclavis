@@ -1,60 +1,60 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {MessageRequest} from '@fluxer/api/src/channel/MessageTypes';
-import {AttachmentUploadService} from '@fluxer/api/src/channel/services/AttachmentUploadService';
-import {CallService} from '@fluxer/api/src/channel/services/CallService';
-import {ChannelDataService} from '@fluxer/api/src/channel/services/ChannelDataService';
-import {GroupDmService} from '@fluxer/api/src/channel/services/GroupDmService';
-import {MessageInteractionService} from '@fluxer/api/src/channel/services/MessageInteractionService';
-import {MessageService} from '@fluxer/api/src/channel/services/MessageService';
-import {MessagePersistenceService} from '@fluxer/api/src/channel/services/message/MessagePersistenceService';
-import type {IFavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/IFavoriteMemeRepository';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {EmbedService} from '@fluxer/api/src/infrastructure/EmbedService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {IVoiceRoomStore} from '@fluxer/api/src/infrastructure/IVoiceRoomStore';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {IInviteRepository} from '@fluxer/api/src/invite/IInviteRepository';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {User} from '@fluxer/api/src/models/User';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {TEXT_BASED_CHANNEL_TYPES} from '@fluxer/constants/src/ChannelConstants';
-import {CannotSendMessageToNonTextChannelError} from '@fluxer/errors/src/domains/channel/CannotSendMessageToNonTextChannelError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {IVirusScanService} from '@fluxer/virus_scan/src/IVirusScanService';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {ChannelID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {MessageRequest} from '@conclavis/api/src/channel/MessageTypes';
+import {AttachmentUploadService} from '@conclavis/api/src/channel/services/AttachmentUploadService';
+import {CallService} from '@conclavis/api/src/channel/services/CallService';
+import {ChannelDataService} from '@conclavis/api/src/channel/services/ChannelDataService';
+import {GroupDmService} from '@conclavis/api/src/channel/services/GroupDmService';
+import {MessageInteractionService} from '@conclavis/api/src/channel/services/MessageInteractionService';
+import {MessageService} from '@conclavis/api/src/channel/services/MessageService';
+import {MessagePersistenceService} from '@conclavis/api/src/channel/services/message/MessagePersistenceService';
+import type {IFavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/IFavoriteMemeRepository';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {EmbedService} from '@conclavis/api/src/infrastructure/EmbedService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {IVoiceRoomStore} from '@conclavis/api/src/infrastructure/IVoiceRoomStore';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {IInviteRepository} from '@conclavis/api/src/invite/IInviteRepository';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {User} from '@conclavis/api/src/models/User';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {TEXT_BASED_CHANNEL_TYPES} from '@conclavis/constants/src/ChannelConstants';
+import {CannotSendMessageToNonTextChannelError} from '@conclavis/errors/src/domains/channel/CannotSendMessageToNonTextChannelError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {IVirusScanService} from '@conclavis/virus_scan/src/IVirusScanService';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 export class ChannelService {
 	public readonly channelData: ChannelDataService;
@@ -374,7 +374,7 @@ export class ChannelService {
 		const [{channelId}] = args;
 		const result = await this.calls.checkCallEligibility(...args);
 		getMetricsService().counter({
-			name: 'fluxer.voice.started',
+			name: 'conclavis.voice.started',
 			dimensions: {
 				channel_id: channelId.toString(),
 			},
@@ -394,7 +394,7 @@ export class ChannelService {
 		const [{channelId}] = args;
 		const response = await this.calls.ringCallRecipients(...args);
 		getMetricsService().counter({
-			name: 'fluxer.voice.joined',
+			name: 'conclavis.voice.joined',
 			dimensions: {
 				channel_id: channelId.toString(),
 			},
@@ -406,7 +406,7 @@ export class ChannelService {
 		const [{channelId}] = args;
 		const response = await this.calls.stopRingingCallRecipients(...args);
 		getMetricsService().counter({
-			name: 'fluxer.voice.left',
+			name: 'conclavis.voice.left',
 			dimensions: {
 				channel_id: channelId.toString(),
 			},
@@ -416,7 +416,7 @@ export class ChannelService {
 
 	recordCallEnded({channelId}: {channelId: ChannelID}): void {
 		getMetricsService().counter({
-			name: 'fluxer.voice.ended',
+			name: 'conclavis.voice.ended',
 			dimensions: {
 				channel_id: channelId.toString(),
 			},

@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {getAccessibleSections} from '@fluxer/admin/src/Navigation';
-import type {Session} from '@fluxer/admin/src/types/App';
-import type {AdminConfig as Config} from '@fluxer/admin/src/types/Config';
-import type {Flash} from '@fluxer/hono/src/Flash';
-import type {UserAdminResponse} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import {CsrfInput} from '@fluxer/ui/src/components/CsrfInput';
-import {FlashMessage} from '@fluxer/ui/src/components/Flash';
-import {formatDiscriminator, getUserAvatarUrl} from '@fluxer/ui/src/utils/FormatUser';
+import {getAccessibleSections} from '@conclavis/admin/src/Navigation';
+import type {Session} from '@conclavis/admin/src/types/App';
+import type {AdminConfig as Config} from '@conclavis/admin/src/types/Config';
+import type {Flash} from '@conclavis/hono/src/Flash';
+import type {UserAdminResponse} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import {CsrfInput} from '@conclavis/ui/src/components/CsrfInput';
+import {FlashMessage} from '@conclavis/ui/src/components/Flash';
+import {formatDiscriminator, getUserAvatarUrl} from '@conclavis/ui/src/utils/FormatUser';
 import type {FC, PropsWithChildren} from 'hono/jsx';
 
 interface LayoutProps {
@@ -59,7 +59,7 @@ const Head: FC<{
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		{autoRefresh && <meta http-equiv="refresh" content="3" />}
-		<title>{title} ~ Fluxer Admin</title>
+		<title>{title} ~ Conclavis Admin</title>
 		<link rel="stylesheet" href={`${staticCdnEndpoint}/fonts/ibm-plex.css`} />
 		<link rel="stylesheet" href={`${staticCdnEndpoint}/fonts/bricolage.css`} />
 		<link rel="stylesheet" href={cacheBustedAsset(basePath, assetVersion, '/static/app.css')} />
@@ -110,7 +110,7 @@ const Sidebar: FC<{
 		>
 			<div class="flex items-center justify-between gap-3 border-neutral-800 border-b p-6">
 				<a href={`${basePath}/users`}>
-					<h1 class="font-semibold text-base">Fluxer Admin</h1>
+					<h1 class="font-semibold text-base">Conclavis Admin</h1>
 				</a>
 				<button
 					type="button"

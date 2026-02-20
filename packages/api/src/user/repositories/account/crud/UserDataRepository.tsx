@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
+import {createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	buildPatchFromData,
 	Db,
@@ -26,13 +26,13 @@ import {
 	fetchMany,
 	fetchOne,
 	upsertOne,
-} from '@fluxer/api/src/database/Cassandra';
-import type {UserRow} from '@fluxer/api/src/database/types/UserTypes';
-import {EMPTY_USER_ROW, USER_COLUMNS} from '@fluxer/api/src/database/types/UserTypes';
-import {User} from '@fluxer/api/src/models/User';
-import {Users} from '@fluxer/api/src/Tables';
+} from '@conclavis/api/src/database/Cassandra';
+import type {UserRow} from '@conclavis/api/src/database/types/UserTypes';
+import {EMPTY_USER_ROW, USER_COLUMNS} from '@conclavis/api/src/database/types/UserTypes';
+import {User} from '@conclavis/api/src/models/User';
+import {Users} from '@conclavis/api/src/Tables';
 
-const FLUXER_BOT_USER_ID = 0n;
+const CONCLAVIS_BOT_USER_ID = 0n;
 const DELETED_USER_ID = 1n;
 
 const FETCH_USERS_BY_IDS_CQL = Users.selectCql({
@@ -68,11 +68,11 @@ type UserPatch = Partial<{
 
 export class UserDataRepository {
 	async findUnique(userId: UserID): Promise<User | null> {
-		if (userId === FLUXER_BOT_USER_ID) {
+		if (userId === CONCLAVIS_BOT_USER_ID) {
 			return new User({
 				...EMPTY_USER_ROW,
-				user_id: createUserID(FLUXER_BOT_USER_ID),
-				username: 'Fluxer',
+				user_id: createUserID(CONCLAVIS_BOT_USER_ID),
+				username: 'Conclavis',
 				discriminator: 0,
 				bot: true,
 				system: true,

@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import {MeilisearchSearchProvider} from '@fluxer/api/src/infrastructure/MeilisearchSearchProvider';
-import {NullSearchProvider} from '@fluxer/api/src/infrastructure/NullSearchProvider';
-import {Logger} from '@fluxer/api/src/Logger';
-import {getInjectedSearchProvider} from '@fluxer/api/src/middleware/ServiceRegistry';
-import type {IAuditLogSearchService} from '@fluxer/api/src/search/IAuditLogSearchService';
-import type {IGuildMemberSearchService} from '@fluxer/api/src/search/IGuildMemberSearchService';
-import type {IGuildSearchService} from '@fluxer/api/src/search/IGuildSearchService';
-import type {IMessageSearchService} from '@fluxer/api/src/search/IMessageSearchService';
-import type {IReportSearchService} from '@fluxer/api/src/search/IReportSearchService';
-import type {ISearchProvider} from '@fluxer/api/src/search/ISearchProvider';
-import type {IUserSearchService} from '@fluxer/api/src/search/IUserSearchService';
-import {DEFAULT_SEARCH_CLIENT_TIMEOUT_MS} from '@fluxer/constants/src/Timeouts';
+import {Config} from '@conclavis/api/src/Config';
+import {MeilisearchSearchProvider} from '@conclavis/api/src/infrastructure/MeilisearchSearchProvider';
+import {NullSearchProvider} from '@conclavis/api/src/infrastructure/NullSearchProvider';
+import {Logger} from '@conclavis/api/src/Logger';
+import {getInjectedSearchProvider} from '@conclavis/api/src/middleware/ServiceRegistry';
+import type {IAuditLogSearchService} from '@conclavis/api/src/search/IAuditLogSearchService';
+import type {IGuildMemberSearchService} from '@conclavis/api/src/search/IGuildMemberSearchService';
+import type {IGuildSearchService} from '@conclavis/api/src/search/IGuildSearchService';
+import type {IMessageSearchService} from '@conclavis/api/src/search/IMessageSearchService';
+import type {IReportSearchService} from '@conclavis/api/src/search/IReportSearchService';
+import type {ISearchProvider} from '@conclavis/api/src/search/ISearchProvider';
+import type {IUserSearchService} from '@conclavis/api/src/search/IUserSearchService';
+import {DEFAULT_SEARCH_CLIENT_TIMEOUT_MS} from '@conclavis/constants/src/Timeouts';
 
 let searchProvider: ISearchProvider | null = null;
 

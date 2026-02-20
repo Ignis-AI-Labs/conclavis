@@ -5,7 +5,7 @@ on:
     branches:
       - canary
     paths:
-      - fluxer_devops/cassandra/migrations/**/*.cql
+      - conclavis_devops/cassandra/migrations/**/*.cql
   workflow_dispatch:
 
 concurrency:

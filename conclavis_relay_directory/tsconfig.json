@@ -1,0 +1,11 @@
+{
+	"extends": "../tsconfigs/service.json",
+	"compilerOptions": {
+		"paths": {
+			"@app/*": ["./src/*"],
+			"@conclavis/relay_directory/*": ["./src/*"],
+			"@conclavis/*": ["./../packages/*", "./../packages/*/src/index.tsx"]
+		}
+	},
+	"include": ["src/**/*", "scripts/**/*"]
+}

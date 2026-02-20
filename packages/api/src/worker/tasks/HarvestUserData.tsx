@@ -1,56 +1,56 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import type {AdminArchive} from '@fluxer/api/src/admin/models/AdminArchiveModel';
-import {type ChannelID, createUserID, type GuildID, type MessageID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {makeAttachmentCdnUrl} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {Application} from '@fluxer/api/src/models/Application';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {FavoriteMeme} from '@fluxer/api/src/models/FavoriteMeme';
-import type {GiftCode} from '@fluxer/api/src/models/GiftCode';
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {MfaBackupCode} from '@fluxer/api/src/models/MfaBackupCode';
-import type {Payment} from '@fluxer/api/src/models/Payment';
-import type {PushSubscription} from '@fluxer/api/src/models/PushSubscription';
-import type {Relationship} from '@fluxer/api/src/models/Relationship';
-import type {SavedMessage} from '@fluxer/api/src/models/SavedMessage';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {WebAuthnCredential} from '@fluxer/api/src/models/WebAuthnCredential';
-import {resolveSessionClientInfo} from '@fluxer/api/src/utils/UserAgentUtils';
+import type {AdminArchive} from '@conclavis/api/src/admin/models/AdminArchiveModel';
+import {type ChannelID, createUserID, type GuildID, type MessageID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {makeAttachmentCdnUrl} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {Application} from '@conclavis/api/src/models/Application';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {FavoriteMeme} from '@conclavis/api/src/models/FavoriteMeme';
+import type {GiftCode} from '@conclavis/api/src/models/GiftCode';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {MfaBackupCode} from '@conclavis/api/src/models/MfaBackupCode';
+import type {Payment} from '@conclavis/api/src/models/Payment';
+import type {PushSubscription} from '@conclavis/api/src/models/PushSubscription';
+import type {Relationship} from '@conclavis/api/src/models/Relationship';
+import type {SavedMessage} from '@conclavis/api/src/models/SavedMessage';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {WebAuthnCredential} from '@conclavis/api/src/models/WebAuthnCredential';
+import {resolveSessionClientInfo} from '@conclavis/api/src/utils/UserAgentUtils';
 import {
 	appendAssetToArchive,
 	buildHashedAssetKey,
 	getAnimatedAssetExtension,
-} from '@fluxer/api/src/worker/utils/AssetArchiveHelpers';
-import {getWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import type {WorkerTaskHandler} from '@fluxer/worker/src/contracts/WorkerTask';
+} from '@conclavis/api/src/worker/utils/AssetArchiveHelpers';
+import {getWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
+import type {WorkerTaskHandler} from '@conclavis/worker/src/contracts/WorkerTask';
 import archiver from 'archiver';
 import {ms} from 'itty-time';
 import {z} from 'zod';
@@ -498,7 +498,7 @@ async function createAndUploadArchive(params: ArchiveParams): Promise<ArchiveRes
 	} = params;
 
 	const userIdString = userId.toString();
-	const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'fluxer-harvest-'));
+	const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'conclavis-harvest-'));
 	const zipPath = path.join(tempDir, `user-data-${userId}.zip`);
 
 	let output: fs.WriteStream | null = null;

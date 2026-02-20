@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ChannelID, createChannelID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {StreamPreviewService} from '@fluxer/api/src/channel/services/StreamPreviewService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {EmptyStreamThumbnailPayloadError} from '@fluxer/errors/src/domains/channel/EmptyStreamThumbnailPayloadError';
-import {InvalidStreamKeyFormatError} from '@fluxer/errors/src/domains/channel/InvalidStreamKeyFormatError';
-import {InvalidStreamThumbnailPayloadError} from '@fluxer/errors/src/domains/channel/InvalidStreamThumbnailPayloadError';
-import {StreamKeyChannelMismatchError} from '@fluxer/errors/src/domains/channel/StreamKeyChannelMismatchError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {StreamKeyScopeMismatchError} from '@fluxer/errors/src/domains/oauth/StreamKeyScopeMismatchError';
+import {type ChannelID, createChannelID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {StreamPreviewService} from '@conclavis/api/src/channel/services/StreamPreviewService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {EmptyStreamThumbnailPayloadError} from '@conclavis/errors/src/domains/channel/EmptyStreamThumbnailPayloadError';
+import {InvalidStreamKeyFormatError} from '@conclavis/errors/src/domains/channel/InvalidStreamKeyFormatError';
+import {InvalidStreamThumbnailPayloadError} from '@conclavis/errors/src/domains/channel/InvalidStreamThumbnailPayloadError';
+import {StreamKeyChannelMismatchError} from '@conclavis/errors/src/domains/channel/StreamKeyChannelMismatchError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {StreamKeyScopeMismatchError} from '@conclavis/errors/src/domains/oauth/StreamKeyScopeMismatchError';
 import {seconds} from 'itty-time';
 
 type ParsedStreamKey = {scope: 'guild' | 'dm'; guildId?: string; channelId: string; connectionId: string};
@@ -126,7 +126,7 @@ export class StreamService {
 
 		const preview = await this.streamPreviewService.getPreview(params.streamKey);
 		if (preview) {
-			getMetricsService().counter({name: 'fluxer.stream.preview.fetched', value: 1});
+			getMetricsService().counter({name: 'conclavis.stream.preview.fetched', value: 1});
 		}
 		return preview;
 	}
@@ -163,6 +163,6 @@ export class StreamService {
 			contentType: params.contentType,
 		});
 
-		getMetricsService().counter({name: 'fluxer.stream.preview.uploaded', value: 1});
+		getMetricsService().counter({name: 'conclavis.stream.preview.uploaded', value: 1});
 	}
 }

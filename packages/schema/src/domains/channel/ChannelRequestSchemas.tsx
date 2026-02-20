@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
 import {
 	AVATAR_MAX_SIZE,
 	CHANNEL_RATE_LIMIT_PER_USER_MAX,
@@ -30,19 +30,19 @@ import {
 	VOICE_CHANNEL_BITRATE_MIN,
 	VOICE_CHANNEL_USER_LIMIT_MAX,
 	VOICE_CHANNEL_USER_LIMIT_MIN,
-} from '@fluxer/constants/src/LimitConstants';
-import {ChannelNicknameOverrides} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
-import {ChannelOverwriteTypeSchema, GeneralChannelNameType} from '@fluxer/schema/src/primitives/ChannelValidators';
-import {createBase64StringType} from '@fluxer/schema/src/primitives/FileValidators';
-import {QueryBooleanType} from '@fluxer/schema/src/primitives/QueryValidators';
+} from '@conclavis/constants/src/LimitConstants';
+import {ChannelNicknameOverrides} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
+import {ChannelOverwriteTypeSchema, GeneralChannelNameType} from '@conclavis/schema/src/primitives/ChannelValidators';
+import {createBase64StringType} from '@conclavis/schema/src/primitives/FileValidators';
+import {QueryBooleanType} from '@conclavis/schema/src/primitives/QueryValidators';
 import {
 	createNamedLiteral,
 	createNamedLiteralUnion,
 	createStringType,
 	SnowflakeType,
 	UnsignedInt64Type,
-} from '@fluxer/schema/src/primitives/SchemaPrimitives';
-import {URLType} from '@fluxer/schema/src/primitives/UrlValidators';
+} from '@conclavis/schema/src/primitives/SchemaPrimitives';
+import {URLType} from '@conclavis/schema/src/primitives/UrlValidators';
 import {z} from 'zod';
 
 export const ChannelOverwriteRequest = z.object({
@@ -54,8 +54,8 @@ export const ChannelOverwriteRequest = z.object({
 		],
 		'The type of overwrite (0 = role, 1 = member)',
 	),
-	allow: UnsignedInt64Type.optional().describe('fluxer:UnsignedInt64Type Bitwise value of allowed permissions'),
-	deny: UnsignedInt64Type.optional().describe('fluxer:UnsignedInt64Type Bitwise value of denied permissions'),
+	allow: UnsignedInt64Type.optional().describe('conclavis:UnsignedInt64Type Bitwise value of allowed permissions'),
+	deny: UnsignedInt64Type.optional().describe('conclavis:UnsignedInt64Type Bitwise value of denied permissions'),
 });
 
 export type ChannelOverwriteRequest = z.infer<typeof ChannelOverwriteRequest>;
@@ -202,8 +202,8 @@ export type ChannelUpdateRequest = z.infer<typeof ChannelUpdateRequest>;
 
 export const PermissionOverwriteCreateRequest = z.object({
 	type: ChannelOverwriteTypeSchema.describe('The type of overwrite (0 = role, 1 = member)'),
-	allow: UnsignedInt64Type.nullish().describe('fluxer:UnsignedInt64Type Bitwise value of allowed permissions'),
-	deny: UnsignedInt64Type.nullish().describe('fluxer:UnsignedInt64Type Bitwise value of denied permissions'),
+	allow: UnsignedInt64Type.nullish().describe('conclavis:UnsignedInt64Type Bitwise value of allowed permissions'),
+	deny: UnsignedInt64Type.nullish().describe('conclavis:UnsignedInt64Type Bitwise value of denied permissions'),
 });
 
 export type PermissionOverwriteCreateRequest = z.infer<typeof PermissionOverwriteCreateRequest>;

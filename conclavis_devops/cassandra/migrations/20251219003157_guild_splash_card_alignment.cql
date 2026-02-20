@@ -1,0 +1,1 @@
+ALTER TABLE conclavis.guilds ADD splash_card_alignment int;

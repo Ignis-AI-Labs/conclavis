@@ -17,9 +17,9 @@ ssh "${SERVER}" \
 set -euo pipefail
 
 if [[ "${IS_CANARY}" == "true" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 sudo mkdir -p "/opt/${STACK}"
 sudo chown -R "${USER}:${USER}" "/opt/${STACK}"
@@ -50,9 +50,9 @@ services:
   app:
     image: ${IMAGE_TAG}
     environment:
-      FLUXER_CONFIG: /etc/fluxer/config.json
+      CONCLAVIS_CONFIG: /etc/conclavis/config.json
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
     deploy:
       <<: *deploy_base
       replicas: ${REPLICAS}
@@ -65,11 +65,11 @@ services:
         - 'caddy.header.X-Content-Type-Options=nosniff'
         - 'caddy.header.Referrer-Policy=strict-origin-when-cross-origin'
         - 'caddy.header.X-Frame-Options=DENY'
-    networks: [fluxer-shared]
+    networks: [conclavis-shared]
     healthcheck: *healthcheck
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

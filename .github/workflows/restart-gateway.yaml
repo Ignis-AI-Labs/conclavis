@@ -16,10 +16,10 @@ permissions:
   contents: read
 
 env:
-  SERVICE_NAME: fluxer-gateway
-  IMAGE_NAME: fluxer-gateway
-  CONTEXT_DIR: fluxer_gateway
-  COMPOSE_STACK: fluxer-gateway
+  SERVICE_NAME: conclavis-gateway
+  IMAGE_NAME: conclavis-gateway
+  CONTEXT_DIR: conclavis_gateway
+  COMPOSE_STACK: conclavis-gateway
   RELEASE_CHANNEL: ${{ github.ref_name == 'canary' && 'staging' || 'production' }}
 
 jobs:

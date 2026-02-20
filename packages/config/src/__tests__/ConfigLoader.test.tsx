@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {getConfig, loadConfig, resetConfig} from '@fluxer/config/src/ConfigLoader';
-import {type ConfigObject, deepMerge} from '@fluxer/config/src/config_loader/ConfigObjectMerge';
+import {getConfig, loadConfig, resetConfig} from '@conclavis/config/src/ConfigLoader';
+import {type ConfigObject, deepMerge} from '@conclavis/config/src/config_loader/ConfigObjectMerge';
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
 
 function createTempConfig(config: Record<string, unknown>): string {
-	const dir = mkdtempSync(path.join(tmpdir(), 'fluxer-config-test-'));
+	const dir = mkdtempSync(path.join(tmpdir(), 'conclavis-config-test-'));
 	const configPath = path.join(dir, 'config.json');
 	writeFileSync(configPath, JSON.stringify(config));
 	return configPath;
@@ -132,7 +132,7 @@ describe('ConfigLoader', () => {
 	});
 
 	test('throws when config paths array is empty', async () => {
-		await expect(loadConfig([])).rejects.toThrow('FLUXER_CONFIG must be set');
+		await expect(loadConfig([])).rejects.toThrow('CONCLAVIS_CONFIG must be set');
 	});
 
 	test('derives endpoints from domain config', async () => {

@@ -1,36 +1,36 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createTestAccount, type TestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {StripeWebhookService} from '@fluxer/api/src/stripe/services/StripeWebhookService';
-import type {ApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
+import {createTestAccount, type TestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {StripeWebhookService} from '@conclavis/api/src/stripe/services/StripeWebhookService';
+import type {ApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
 import {
 	createMockWebhookPayload,
 	createStripeApiHandlers,
 	type StripeApiMockConfig,
 	type StripeApiMockSpies,
 	type StripeWebhookEventData,
-} from '@fluxer/api/src/test/msw/handlers/StripeApiHandlers';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
+} from '@conclavis/api/src/test/msw/handlers/StripeApiHandlers';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
 import {setupServer} from 'msw/node';
 import {afterAll, afterEach, beforeAll} from 'vitest';
 
@@ -249,4 +249,4 @@ export {
 	createInvoicePaymentFailedEvent,
 	createSubscriptionDeletedEvent,
 	createSubscriptionUpdatedEvent,
-} from '@fluxer/api/src/test/msw/handlers/StripeApiHandlers';
+} from '@conclavis/api/src/test/msw/handlers/StripeApiHandlers';

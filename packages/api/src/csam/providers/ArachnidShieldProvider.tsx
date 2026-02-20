@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {S3ServiceException} from '@aws-sdk/client-s3';
-import type {CsamResourceType} from '@fluxer/api/src/csam/CsamTypes';
+import type {CsamResourceType} from '@conclavis/api/src/csam/CsamTypes';
 import type {
 	CsamMatchResult,
 	CsamScanContext,
@@ -27,17 +27,17 @@ import type {
 	ICsamScanProvider,
 	ScanBase64Params,
 	ScanMediaParams,
-} from '@fluxer/api/src/csam/providers/ICsamScanProvider';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
+} from '@conclavis/api/src/csam/providers/ICsamScanProvider';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
 import {
 	recordArachnidApiCall,
 	recordArachnidApiDuration,
 	recordCsamMatch,
 	recordCsamScan,
 	recordCsamScanDuration,
-} from '@fluxer/api/src/telemetry/CsamTelemetry';
+} from '@conclavis/api/src/telemetry/CsamTelemetry';
 
 export interface ArachnidShieldConfig {
 	endpoint: string;
@@ -154,7 +154,7 @@ export class ArachnidShieldProvider implements ICsamScanProvider {
 			return {isMatch: false};
 		}
 
-		return this.withSpan('fluxer.csam.scan_media', 'fluxer.csam.scans.media', context, async () => {
+		return this.withSpan('conclavis.csam.scan_media', 'conclavis.csam.scans.media', context, async () => {
 			const start = Date.now();
 
 			try {
@@ -209,7 +209,7 @@ export class ArachnidShieldProvider implements ICsamScanProvider {
 			return {isMatch: false};
 		}
 
-		return this.withSpan('fluxer.csam.scan_base64', 'fluxer.csam.scans.base64', context, async () => {
+		return this.withSpan('conclavis.csam.scan_base64', 'conclavis.csam.scans.base64', context, async () => {
 			const start = Date.now();
 
 			try {

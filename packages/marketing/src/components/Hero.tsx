@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {Locales} from '@fluxer/constants/src/Locales';
-import {FlagSvg} from '@fluxer/marketing/src/components/Flags';
-import {HackernewsBanner} from '@fluxer/marketing/src/components/HackernewsBanner';
-import {ArrowRightIcon} from '@fluxer/marketing/src/components/icons/ArrowRightIcon';
-import {renderSecondaryButton, renderWithOverlay} from '@fluxer/marketing/src/components/PlatformDownloadButton';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
+import {Locales} from '@conclavis/constants/src/Locales';
+import {FlagSvg} from '@conclavis/marketing/src/components/Flags';
+import {HackernewsBanner} from '@conclavis/marketing/src/components/HackernewsBanner';
+import {ArrowRightIcon} from '@conclavis/marketing/src/components/icons/ArrowRightIcon';
+import {renderSecondaryButton, renderWithOverlay} from '@conclavis/marketing/src/components/PlatformDownloadButton';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
 
 interface HeroProps {
 	ctx: MarketingContext;
@@ -39,12 +39,12 @@ export function Hero(props: HeroProps): JSX.Element {
 			<div class="max-w-4xl space-y-8 text-center">
 				{ctx.locale === 'ja' ? (
 					<div class="flex justify-center">
-						<span class="font-bold text-3xl text-white">Fluxer（フラクサー）</span>
+						<span class="font-bold text-3xl text-white">Conclavis（フラクサー）</span>
 					</div>
 				) : null}
 				<div class="flex flex-wrap items-center justify-center gap-3 pb-2">
 					<a
-						href="https://blog.fluxer.app/how-i-built-fluxer-a-discord-like-chat-app/"
+						href="https://blog.conclavis.app/how-i-built-conclavis-a-discord-like-chat-app/"
 						target="_blank"
 						rel="noopener noreferrer"
 						class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 font-medium text-sm text-white transition-colors hover:bg-white/20"
@@ -53,7 +53,7 @@ export function Hero(props: HeroProps): JSX.Element {
 						<ArrowRightIcon class="h-3.5 w-3.5" />
 					</a>
 					<a
-						href="https://blog.fluxer.app/roadmap-2026"
+						href="https://blog.conclavis.app/roadmap-2026"
 						target="_blank"
 						rel="noopener noreferrer"
 						class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 font-medium text-sm text-white transition-colors hover:bg-white/20"

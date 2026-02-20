@@ -211,19 +211,19 @@ jobs:
           --step install_linux_deps
 
       - name: Install dependencies
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         run: >-
           python3 ${{ github.workspace }}/scripts/ci/workflows/build_desktop.py
           --step install_dependencies
 
       - name: Update version
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         run: >-
           python3 ${{ github.workspace }}/scripts/ci/workflows/build_desktop.py
           --step update_version
 
       - name: Set build channel
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_CHANNEL: ${{ env.BUILD_CHANNEL }}
         run: >-
@@ -231,19 +231,19 @@ jobs:
           --step set_build_channel
 
       - name: Build Electron main process
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_CHANNEL: ${{ env.BUILD_CHANNEL }}
-          TURBO_API: https://turborepo.fluxer.dev
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
         run: >-
           python3 ${{ github.workspace }}/scripts/ci/workflows/build_desktop.py
           --step build_electron_main
 
       - name: Build Electron app (macOS)
         if: matrix.platform == 'macos'
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_CHANNEL: ${{ env.BUILD_CHANNEL }}
           CSC_LINK: ${{ secrets.APPLE_CERTIFICATE }}
@@ -257,7 +257,7 @@ jobs:
 
       - name: Verify macOS bundle ID (fail fast if wrong channel)
         if: matrix.platform == 'macos'
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_CHANNEL: ${{ env.BUILD_CHANNEL }}
         run: >-
@@ -266,7 +266,7 @@ jobs:
 
       - name: Build Electron app (Windows)
         if: matrix.platform == 'windows'
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_CHANNEL: ${{ env.BUILD_CHANNEL }}
           TEMP: C:\t
@@ -279,7 +279,7 @@ jobs:
 
       - name: Analyze Squirrel nupkg for long paths
         if: matrix.platform == 'windows'
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_VERSION: ${{ env.VERSION }}
           MAX_WINDOWS_PATH_LEN: 260
@@ -290,7 +290,7 @@ jobs:
 
       - name: Build Electron app (Linux)
         if: matrix.platform == 'linux'
-        working-directory: ${{ env.WORKDIR }}/fluxer_desktop
+        working-directory: ${{ env.WORKDIR }}/conclavis_desktop
         env:
           BUILD_CHANNEL: ${{ env.BUILD_CHANNEL }}
           USE_SYSTEM_FPM: true
@@ -331,7 +331,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: fluxer-desktop-${{ env.BUILD_CHANNEL }}-${{ matrix.platform }}-${{ matrix.arch }}
+          name: conclavis-desktop-${{ env.BUILD_CHANNEL }}-${{ matrix.platform }}-${{ matrix.arch }}
           path: |
             upload_staging/*.exe
             upload_staging/*.exe.blockmap
@@ -369,8 +369,8 @@ jobs:
       VERSION: ${{ needs.meta.outputs.version }}
       PUB_DATE: ${{ needs.meta.outputs.pub_date }}
       S3_ENDPOINT: https://s3.us-east-va.io.cloud.ovh.us
-      S3_BUCKET: fluxer-downloads
-      PUBLIC_DL_BASE: https://api.fluxer.app/dl
+      S3_BUCKET: conclavis-downloads
+      PUBLIC_DL_BASE: https://api.conclavis.app/dl
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
@@ -384,7 +384,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
-          pattern: fluxer-desktop-${{ needs.meta.outputs.build_channel }}-*
+          pattern: conclavis-desktop-${{ needs.meta.outputs.build_channel }}-*
 
       - name: Install rclone
         run: >-

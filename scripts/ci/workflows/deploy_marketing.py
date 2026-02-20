@@ -18,9 +18,9 @@ ssh "${SERVER}" \
 set -euo pipefail
 
 if [[ "${IS_CANARY}" == "true" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 
 sudo mkdir -p "/opt/${STACK}"
@@ -32,9 +32,9 @@ services:
   app:
     image: ${IMAGE_TAG}
     environment:
-      - FLUXER_CONFIG=/etc/fluxer/config.json
+      - CONCLAVIS_CONFIG=/etc/conclavis/config.json
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
       - /opt/geoip/GeoLite2-City.mmdb:/data/GeoLite2-City.mmdb:ro
     deploy:
       replicas: ${APP_REPLICAS}
@@ -63,42 +63,42 @@ if [[ "${IS_CANARY}" == "true" ]]; then
   cat >> compose.yaml << 'COMPOSEEOF'
         caddy.header.X-Robots-Tag: "noindex, nofollow, nosnippet, noimageindex"
         caddy.@channels.path: "/channels /channels/*"
-        caddy.redir: "@channels https://web.canary.fluxer.app{uri}"
-        caddy.redir_0: "/.well-known/fluxer https://api.canary.fluxer.app/.well-known/fluxer 301"
+        caddy.redir: "@channels https://web.canary.conclavis.app{uri}"
+        caddy.redir_0: "/.well-known/conclavis https://api.canary.conclavis.app/.well-known/conclavis 301"
 COMPOSEEOF
 else
   cat >> compose.yaml << 'COMPOSEEOF'
-        caddy.redir_0: "/channels/* https://web.fluxer.app{uri}"
-        caddy.redir_1: "/channels https://web.fluxer.app{uri}"
+        caddy.redir_0: "/channels/* https://web.conclavis.app{uri}"
+        caddy.redir_1: "/channels https://web.conclavis.app{uri}"
         caddy.redir_2: "/delete-my-account /help/delete-account 302"
         caddy.redir_3: "/delete-my-data /help/data-deletion 302"
         caddy.redir_4: "/export-my-data /help/data-export 302"
         caddy.redir_5: "/bugs /help/report-bug 302"
-        caddy_1: "www.fluxer.app"
-        caddy_1.redir: "https://fluxer.app{uri}"
-        caddy_3: "fluxer.gg"
-        caddy_3.@fluxer_gg_root.path: "/"
-        caddy_3.redir_0: "@fluxer_gg_root https://fluxer.app"
-        caddy_3.redir_1: "https://web.fluxer.app/invite{uri}"
-        caddy_4: "fluxer.gift"
-        caddy_4.@fluxer_gift_root.path: "/"
-        caddy_4.redir_0: "@fluxer_gift_root https://fluxer.app"
-        caddy_4.redir_1: "https://web.fluxer.app/gift{uri}"
-        caddy_5: "fluxerapp.com"
-        caddy_5.redir: "https://fluxer.app{uri}"
-        caddy_6: "www.fluxerapp.com"
-        caddy_6.redir: "https://fluxer.app{uri}"
-        caddy_7: "fluxer.dev"
-        caddy_7.redir: "https://docs.fluxer.app{uri}"
-        caddy_8: "www.fluxer.dev"
-        caddy_8.redir: "https://docs.fluxer.app{uri}"
-        caddy.redir_9: "/.well-known/fluxer https://api.fluxer.app/.well-known/fluxer 301"
+        caddy_1: "www.conclavis.app"
+        caddy_1.redir: "https://conclavis.app{uri}"
+        caddy_3: "conclavis.gg"
+        caddy_3.@conclavis_gg_root.path: "/"
+        caddy_3.redir_0: "@conclavis_gg_root https://conclavis.app"
+        caddy_3.redir_1: "https://web.conclavis.app/invite{uri}"
+        caddy_4: "conclavis.gift"
+        caddy_4.@conclavis_gift_root.path: "/"
+        caddy_4.redir_0: "@conclavis_gift_root https://conclavis.app"
+        caddy_4.redir_1: "https://web.conclavis.app/gift{uri}"
+        caddy_5: "conclavisapp.com"
+        caddy_5.redir: "https://conclavis.app{uri}"
+        caddy_6: "www.conclavisapp.com"
+        caddy_6.redir: "https://conclavis.app{uri}"
+        caddy_7: "conclavis.dev"
+        caddy_7.redir: "https://docs.conclavis.app{uri}"
+        caddy_8: "www.conclavis.dev"
+        caddy_8.redir: "https://docs.conclavis.app{uri}"
+        caddy.redir_9: "/.well-known/conclavis https://api.conclavis.app/.well-known/conclavis 301"
 COMPOSEEOF
 fi
 
 cat >> compose.yaml << 'COMPOSEEOF'
     networks:
-      - fluxer-shared
+      - conclavis-shared
     healthcheck:
       test: ['CMD', 'curl', '-f', 'http://localhost:8080/']
       interval: 30s
@@ -107,7 +107,7 @@ cat >> compose.yaml << 'COMPOSEEOF'
       start_period: 40s
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

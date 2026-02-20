@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {defineTable} from '@fluxer/api/src/database/Cassandra';
+import {defineTable} from '@conclavis/api/src/database/Cassandra';
 import {
 	DONOR_BY_STRIPE_CUSTOMER_ID_COLUMNS,
 	DONOR_BY_STRIPE_SUBSCRIPTION_ID_COLUMNS,
@@ -29,7 +29,7 @@ import {
 	type DonorMagicLinkTokenByEmailRow,
 	type DonorMagicLinkTokenRow,
 	type DonorRow,
-} from '@fluxer/api/src/database/types/DonationTypes';
+} from '@conclavis/api/src/database/types/DonationTypes';
 
 export const Donors = defineTable<DonorRow, 'email'>({
 	name: 'donors',

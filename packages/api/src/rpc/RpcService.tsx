@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {createHash} from 'node:crypto';
-import type {AlertService} from '@fluxer/api/src/alert/AlertService';
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {ChannelID, GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {AlertService} from '@conclavis/api/src/alert/AlertService';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {ChannelID, GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	createChannelID,
 	createGuildID,
@@ -28,89 +28,89 @@ import {
 	createUserID,
 	userIdToChannelId,
 	vanityCodeToInviteCode,
-} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {mapChannelToResponse} from '@fluxer/api/src/channel/ChannelMappers';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import {mapFavoriteMemeToResponse} from '@fluxer/api/src/favorite_meme/FavoriteMemeModel';
-import type {IFavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/IFavoriteMemeRepository';
+} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {mapChannelToResponse} from '@conclavis/api/src/channel/ChannelMappers';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import {mapFavoriteMemeToResponse} from '@conclavis/api/src/favorite_meme/FavoriteMemeModel';
+import type {IFavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/IFavoriteMemeRepository';
 import {
 	mapGuildEmojiToResponse,
 	mapGuildMemberToResponse,
 	mapGuildRoleToResponse,
 	mapGuildStickerToResponse,
 	mapGuildToGuildResponse,
-} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {IInviteRepository} from '@fluxer/api/src/invite/IInviteRepository';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {FavoriteMeme} from '@fluxer/api/src/models/FavoriteMeme';
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {GuildSticker} from '@fluxer/api/src/models/GuildSticker';
-import type {ReadState} from '@fluxer/api/src/models/ReadState';
-import type {Relationship} from '@fluxer/api/src/models/Relationship';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {BotAuthService} from '@fluxer/api/src/oauth/BotAuthService';
-import type {IApplicationRepository} from '@fluxer/api/src/oauth/repositories/IApplicationRepository';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {CustomStatusValidator} from '@fluxer/api/src/user/services/CustomStatusValidator';
-import {getCachedUserPartialResponse} from '@fluxer/api/src/user/UserCacheHelpers';
-import {createPremiumClearPatch, shouldStripExpiredPremium} from '@fluxer/api/src/user/UserHelpers';
+} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {IInviteRepository} from '@conclavis/api/src/invite/IInviteRepository';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {FavoriteMeme} from '@conclavis/api/src/models/FavoriteMeme';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {GuildSticker} from '@conclavis/api/src/models/GuildSticker';
+import type {ReadState} from '@conclavis/api/src/models/ReadState';
+import type {Relationship} from '@conclavis/api/src/models/Relationship';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {BotAuthService} from '@conclavis/api/src/oauth/BotAuthService';
+import type {IApplicationRepository} from '@conclavis/api/src/oauth/repositories/IApplicationRepository';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {CustomStatusValidator} from '@conclavis/api/src/user/services/CustomStatusValidator';
+import {getCachedUserPartialResponse} from '@conclavis/api/src/user/UserCacheHelpers';
+import {createPremiumClearPatch, shouldStripExpiredPremium} from '@conclavis/api/src/user/UserHelpers';
 import {
 	mapRelationshipToResponse,
 	mapUserGuildSettingsToResponse,
 	mapUserSettingsToResponse,
 	mapUserToPrivateResponse,
-} from '@fluxer/api/src/user/UserMappers';
-import {isUserAdult} from '@fluxer/api/src/utils/AgeUtils';
-import {deriveDominantAvatarColor} from '@fluxer/api/src/utils/AvatarColorUtils';
-import {calculateDistance, parseCoordinate} from '@fluxer/api/src/utils/GeoUtils';
-import {lookupGeoip} from '@fluxer/api/src/utils/IpUtils';
-import type {VoiceAccessContext, VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import type {VoiceService} from '@fluxer/api/src/voice/VoiceService';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import {ChannelTypes, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_PRIVATE_CHANNELS_PER_USER} from '@fluxer/constants/src/LimitConstants';
+} from '@conclavis/api/src/user/UserMappers';
+import {isUserAdult} from '@conclavis/api/src/utils/AgeUtils';
+import {deriveDominantAvatarColor} from '@conclavis/api/src/utils/AvatarColorUtils';
+import {calculateDistance, parseCoordinate} from '@conclavis/api/src/utils/GeoUtils';
+import {lookupGeoip} from '@conclavis/api/src/utils/IpUtils';
+import type {VoiceAccessContext, VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import type {VoiceService} from '@conclavis/api/src/voice/VoiceService';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import {ChannelTypes, MessageTypes} from '@conclavis/constants/src/ChannelConstants';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_PRIVATE_CHANNELS_PER_USER} from '@conclavis/constants/src/LimitConstants';
 import {
 	GroupDmAddPermissionFlags,
 	IncomingCallFlags,
 	UserFlags,
 	UserPremiumTypes,
-} from '@fluxer/constants/src/UserConstants';
-import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
-import {UnauthorizedError} from '@fluxer/errors/src/domains/core/UnauthorizedError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {ChannelResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
+} from '@conclavis/constants/src/UserConstants';
+import {RateLimitError} from '@conclavis/errors/src/domains/core/RateLimitError';
+import {UnauthorizedError} from '@conclavis/errors/src/domains/core/UnauthorizedError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {ChannelResponse} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
 import type {
 	RpcGuildCollectionType,
 	RpcRequest,
 	RpcResponse,
 	RpcResponseGuildCollectionData,
 	RpcResponseSessionData,
-} from '@fluxer/schema/src/domains/rpc/RpcSchemas';
-import type {RelationshipResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+} from '@conclavis/schema/src/domains/rpc/RpcSchemas';
+import type {RelationshipResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
 import {ms} from 'itty-time';
 import sharp from 'sharp';
 import {uint8ArrayToBase64} from 'uint8array-extras';
@@ -622,7 +622,7 @@ export class RpcService {
 	}
 
 	private parseTokenType(token: string): 'user' | 'bot' | 'unknown' {
-		if (token.startsWith('flx_')) {
+		if (token.startsWith('ccl_')) {
 			return 'user';
 		}
 

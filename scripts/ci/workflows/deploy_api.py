@@ -22,9 +22,9 @@ ssh "${SERVER}" \
 set -euo pipefail
 
 if [[ "${IS_CANARY}" == "true" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 CANARY_WORKER_REPLICAS="${CANARY_WORKER_REPLICAS:-3}"
 if [[ "${IS_CANARY}" == "true" ]]; then
@@ -32,7 +32,7 @@ if [[ "${IS_CANARY}" == "true" ]]; then
 else
   API_REPLICAS=20
 fi
-BLUESKY_KEYS_DIR="/etc/fluxer/keys"
+BLUESKY_KEYS_DIR="/etc/conclavis/keys"
 sudo mkdir -p "${BLUESKY_KEYS_DIR}"
 sudo chown root:65534 "${BLUESKY_KEYS_DIR}"
 sudo chmod 0750 "${BLUESKY_KEYS_DIR}"
@@ -75,9 +75,9 @@ services:
     image: ${IMAGE_TAG_APP}
     command: ['npm', 'run', 'start']
     environment:
-      - FLUXER_CONFIG=/etc/fluxer/config.json
+      - CONCLAVIS_CONFIG=/etc/conclavis/config.json
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
       - ${BLUESKY_KEYS_DIR}:${BLUESKY_KEYS_DIR}:ro
       - /opt/geoip/GeoLite2-City.mmdb:/data/GeoLite2-City.mmdb:ro
     deploy:
@@ -93,11 +93,11 @@ services:
         - 'caddy.header.X-Frame-Options=DENY'
         - 'caddy.header.Expect-Ct="max-age=86400, report-uri=\\"https://o4510149383094272.ingest.us.sentry.io/api/4510205804019712/security/?sentry_key=bb16e8b823b82d788db49a666b3b4b90\\""'
     networks:
-      - fluxer-shared
+      - conclavis-shared
     healthcheck: *healthcheck
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 
@@ -128,21 +128,21 @@ services:
     image: ${IMAGE_TAG_WORKER}
     command: ['npm', 'run', 'start:worker']
     environment:
-      - FLUXER_CONFIG=/etc/fluxer/config.json
+      - CONCLAVIS_CONFIG=/etc/conclavis/config.json
       - SENTRY_RELEASE=${SENTRY_RELEASE}
       - SENTRY_BUILD_SHA=${SENTRY_BUILD_SHA}
       - SENTRY_BUILD_NUMBER=${SENTRY_BUILD_NUMBER}
       - SENTRY_BUILD_TIMESTAMP=${SENTRY_BUILD_TIMESTAMP}
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
     deploy:
       <<: *deploy_base
       replicas: ${CANARY_WORKER_REPLICAS}
     networks:
-      - fluxer-shared
+      - conclavis-shared
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

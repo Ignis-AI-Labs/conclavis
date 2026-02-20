@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {HttpStatus} from '@fluxer/constants/src/HttpConstants';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
+import {HttpStatus} from '@conclavis/constants/src/HttpConstants';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
 import {
 	BadGatewayError,
 	BadRequestError,
@@ -32,7 +32,7 @@ import {
 	NotImplementedError,
 	ServiceUnavailableError,
 	UnauthorizedError,
-} from '@fluxer/errors/src/HttpErrors';
+} from '@conclavis/errors/src/HttpErrors';
 import {describe, expect, it} from 'vitest';
 
 describe('HttpErrors', () => {
@@ -93,9 +93,9 @@ describe('HttpErrors', () => {
 			expect(error.cause).toBe(cause);
 		});
 
-		it('should be instance of FluxerError', () => {
+		it('should be instance of ConclavisError', () => {
 			const error = new BadRequestError();
-			expect(error).toBeInstanceOf(FluxerError);
+			expect(error).toBeInstanceOf(ConclavisError);
 		});
 	});
 
@@ -288,7 +288,7 @@ describe('HttpErrors', () => {
 	});
 
 	describe('error inheritance', () => {
-		it('all HTTP errors should extend FluxerError', () => {
+		it('all HTTP errors should extend ConclavisError', () => {
 			const errors = [
 				new BadRequestError(),
 				new UnauthorizedError(),
@@ -305,7 +305,7 @@ describe('HttpErrors', () => {
 			];
 
 			for (const error of errors) {
-				expect(error).toBeInstanceOf(FluxerError);
+				expect(error).toBeInstanceOf(ConclavisError);
 				expect(error).toBeInstanceOf(Error);
 			}
 		});

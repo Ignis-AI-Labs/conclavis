@@ -1,69 +1,69 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs/promises';
-import {createErrorHandler} from '@fluxer/errors/src/ErrorHandler';
-import {applyMiddlewareStack} from '@fluxer/hono/src/middleware/MiddlewareStack';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import {createAttachmentsHandler} from '@fluxer/media_proxy/src/controllers/AttachmentsController';
-import {createExternalMediaHandler} from '@fluxer/media_proxy/src/controllers/ExternalMediaController';
-import {createFrameExtractionHandler} from '@fluxer/media_proxy/src/controllers/FrameExtractionController';
+import {createErrorHandler} from '@conclavis/errors/src/ErrorHandler';
+import {applyMiddlewareStack} from '@conclavis/hono/src/middleware/MiddlewareStack';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import {createAttachmentsHandler} from '@conclavis/media_proxy/src/controllers/AttachmentsController';
+import {createExternalMediaHandler} from '@conclavis/media_proxy/src/controllers/ExternalMediaController';
+import {createFrameExtractionHandler} from '@conclavis/media_proxy/src/controllers/FrameExtractionController';
 import {
 	createGuildMemberImageRouteHandler,
 	createImageRouteHandler,
 	createSimpleImageRouteHandler,
-} from '@fluxer/media_proxy/src/controllers/ImageController';
-import {createMetadataHandler} from '@fluxer/media_proxy/src/controllers/MetadataController';
-import {createStaticProxyHandler} from '@fluxer/media_proxy/src/controllers/StaticProxyController';
-import {createStickerRouteHandler} from '@fluxer/media_proxy/src/controllers/StickerController';
-import {createThemeHandler} from '@fluxer/media_proxy/src/controllers/ThemeController';
-import {createThumbnailHandler} from '@fluxer/media_proxy/src/controllers/ThumbnailController';
-import {CloudflareEdgeIPService} from '@fluxer/media_proxy/src/lib/CloudflareEdgeIPService';
-import {createCodecValidator} from '@fluxer/media_proxy/src/lib/CodecValidation';
-import {createFFmpegUtils, createFrameExtractor} from '@fluxer/media_proxy/src/lib/FFmpegUtils';
-import {createImageProcessor} from '@fluxer/media_proxy/src/lib/ImageProcessing';
-import {InMemoryCoalescer} from '@fluxer/media_proxy/src/lib/InMemoryCoalescer';
-import {createMediaTransformService} from '@fluxer/media_proxy/src/lib/MediaTransformService';
-import {createMediaValidator} from '@fluxer/media_proxy/src/lib/MediaValidation';
-import {createMimeTypeUtils} from '@fluxer/media_proxy/src/lib/MimeTypeUtils';
-import {NSFWDetectionService} from '@fluxer/media_proxy/src/lib/NSFWDetectionService';
-import {createS3Client, createS3Utils} from '@fluxer/media_proxy/src/lib/S3Utils';
-import {createInternalNetworkRequired} from '@fluxer/media_proxy/src/middleware/AuthMiddleware';
-import {createCloudflareFirewall} from '@fluxer/media_proxy/src/middleware/CloudflareFirewall';
-import {createMetricsMiddleware} from '@fluxer/media_proxy/src/middleware/MetricsMiddleware';
-import {createFrameService} from '@fluxer/media_proxy/src/services/FrameService';
-import {createMetadataService} from '@fluxer/media_proxy/src/services/MetadataService';
-import type {HonoEnv} from '@fluxer/media_proxy/src/types/HonoEnv';
-import type {MediaProxyConfig} from '@fluxer/media_proxy/src/types/MediaProxyConfig';
-import type {MediaProxyServices} from '@fluxer/media_proxy/src/types/MediaProxyServices';
-import type {MetricsInterface} from '@fluxer/media_proxy/src/types/Metrics';
-import type {TracingInterface} from '@fluxer/media_proxy/src/types/Tracing';
-import {createHttpClient} from '@fluxer/media_proxy/src/utils/FetchUtils';
-import type {RateLimitService} from '@fluxer/rate_limit/src/RateLimitService';
-import {captureException} from '@fluxer/sentry/src/Sentry';
+} from '@conclavis/media_proxy/src/controllers/ImageController';
+import {createMetadataHandler} from '@conclavis/media_proxy/src/controllers/MetadataController';
+import {createStaticProxyHandler} from '@conclavis/media_proxy/src/controllers/StaticProxyController';
+import {createStickerRouteHandler} from '@conclavis/media_proxy/src/controllers/StickerController';
+import {createThemeHandler} from '@conclavis/media_proxy/src/controllers/ThemeController';
+import {createThumbnailHandler} from '@conclavis/media_proxy/src/controllers/ThumbnailController';
+import {CloudflareEdgeIPService} from '@conclavis/media_proxy/src/lib/CloudflareEdgeIPService';
+import {createCodecValidator} from '@conclavis/media_proxy/src/lib/CodecValidation';
+import {createFFmpegUtils, createFrameExtractor} from '@conclavis/media_proxy/src/lib/FFmpegUtils';
+import {createImageProcessor} from '@conclavis/media_proxy/src/lib/ImageProcessing';
+import {InMemoryCoalescer} from '@conclavis/media_proxy/src/lib/InMemoryCoalescer';
+import {createMediaTransformService} from '@conclavis/media_proxy/src/lib/MediaTransformService';
+import {createMediaValidator} from '@conclavis/media_proxy/src/lib/MediaValidation';
+import {createMimeTypeUtils} from '@conclavis/media_proxy/src/lib/MimeTypeUtils';
+import {NSFWDetectionService} from '@conclavis/media_proxy/src/lib/NSFWDetectionService';
+import {createS3Client, createS3Utils} from '@conclavis/media_proxy/src/lib/S3Utils';
+import {createInternalNetworkRequired} from '@conclavis/media_proxy/src/middleware/AuthMiddleware';
+import {createCloudflareFirewall} from '@conclavis/media_proxy/src/middleware/CloudflareFirewall';
+import {createMetricsMiddleware} from '@conclavis/media_proxy/src/middleware/MetricsMiddleware';
+import {createFrameService} from '@conclavis/media_proxy/src/services/FrameService';
+import {createMetadataService} from '@conclavis/media_proxy/src/services/MetadataService';
+import type {HonoEnv} from '@conclavis/media_proxy/src/types/HonoEnv';
+import type {MediaProxyConfig} from '@conclavis/media_proxy/src/types/MediaProxyConfig';
+import type {MediaProxyServices} from '@conclavis/media_proxy/src/types/MediaProxyServices';
+import type {MetricsInterface} from '@conclavis/media_proxy/src/types/Metrics';
+import type {TracingInterface} from '@conclavis/media_proxy/src/types/Tracing';
+import {createHttpClient} from '@conclavis/media_proxy/src/utils/FetchUtils';
+import type {RateLimitService} from '@conclavis/rate_limit/src/RateLimitService';
+import {captureException} from '@conclavis/sentry/src/Sentry';
 import {Hono} from 'hono';
 import {HTTPException} from 'hono/http-exception';
 import * as v from 'valibot';
 
-const FLUXER_USER_AGENT = 'Mozilla/5.0 (compatible; Fluxerbot/1.0; +https://fluxer.app)';
+const CONCLAVIS_USER_AGENT = 'Mozilla/5.0 (compatible; Conclavisbot/1.0; +https://conclavis.app)';
 
 export interface CreateMediaProxyAppOptions {
 	config: MediaProxyConfig;
@@ -171,7 +171,7 @@ export async function createMediaProxyApp(options: CreateMediaProxyAppOptions): 
 	const imageProcessor = createImageProcessor({metrics, tracing});
 	const mediaValidator = createMediaValidator(mimeTypeUtils, codecValidator, ffmpegUtils);
 	const mediaTransformService = createMediaTransformService({imageProcessor, ffmpegUtils, mimeTypeUtils});
-	const httpClient = createHttpClient(FLUXER_USER_AGENT, {metrics, tracing});
+	const httpClient = createHttpClient(CONCLAVIS_USER_AGENT, {metrics, tracing});
 	const coalescer = new InMemoryCoalescer({metrics, tracing});
 
 	logger.info('Initialized in-memory request coalescer');
@@ -204,7 +204,7 @@ export async function createMediaProxyApp(options: CreateMediaProxyAppOptions): 
 		}
 		return ctx.json({
 			telemetry_enabled: Boolean(metrics),
-			service: 'fluxer_media_proxy',
+			service: 'conclavis_media_proxy',
 			timestamp: new Date().toISOString(),
 		});
 	});

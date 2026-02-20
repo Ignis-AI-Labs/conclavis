@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import type {ApiError} from '@fluxer/admin/src/api/Errors';
-import {Grid} from '@fluxer/admin/src/components/ui/Grid';
-import {Stack} from '@fluxer/admin/src/components/ui/Stack';
-import {Heading, Text} from '@fluxer/admin/src/components/ui/Typography';
-import type {AdminConfig as Config} from '@fluxer/admin/src/types/Config';
-import type {GuildAdminResponse, ListUserGuildsResponse} from '@fluxer/schema/src/domains/admin/AdminGuildSchemas';
-import type {UserAdminResponse} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import {Button} from '@fluxer/ui/src/components/Button';
-import {Card} from '@fluxer/ui/src/components/Card';
-import {getGuildIconUrl, getInitials as getInitialsFromName} from '@fluxer/ui/src/utils/FormatUser';
+import type {ApiError} from '@conclavis/admin/src/api/Errors';
+import {Grid} from '@conclavis/admin/src/components/ui/Grid';
+import {Stack} from '@conclavis/admin/src/components/ui/Stack';
+import {Heading, Text} from '@conclavis/admin/src/components/ui/Typography';
+import type {AdminConfig as Config} from '@conclavis/admin/src/types/Config';
+import type {GuildAdminResponse, ListUserGuildsResponse} from '@conclavis/schema/src/domains/admin/AdminGuildSchemas';
+import type {UserAdminResponse} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import {Button} from '@conclavis/ui/src/components/Button';
+import {Card} from '@conclavis/ui/src/components/Card';
+import {getGuildIconUrl, getInitials as getInitialsFromName} from '@conclavis/ui/src/utils/FormatUser';
 import type {FC} from 'hono/jsx';
 
 interface GuildsTabProps {

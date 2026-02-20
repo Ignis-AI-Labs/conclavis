@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AttachmentDecayService} from '@fluxer/api/src/attachment/AttachmentDecayService';
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import type {MessageRequest, MessageUpdateRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
+import {AttachmentDecayService} from '@conclavis/api/src/attachment/AttachmentDecayService';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import type {MessageRequest, MessageUpdateRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
 import {
 	collectMessageAttachments,
 	isPersonalNotesChannel,
-} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {User} from '@fluxer/api/src/models/User';
-import type {AttachmentDecayRow} from '@fluxer/api/src/types/AttachmentDecayTypes';
-import {UnclaimedAccountCannotSendMessagesError} from '@fluxer/errors/src/domains/channel/UnclaimedAccountCannotSendMessagesError';
-import type {MessageResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
+} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {User} from '@conclavis/api/src/models/User';
+import type {AttachmentDecayRow} from '@conclavis/api/src/types/AttachmentDecayTypes';
+import {UnclaimedAccountCannotSendMessagesError} from '@conclavis/errors/src/domains/channel/UnclaimedAccountCannotSendMessagesError';
+import type {MessageResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
 
 export class MessageRequestService {
 	private readonly decayService = new AttachmentDecayService();

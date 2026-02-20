@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/initialization",
+	"name": "@conclavis/initialization",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -14,9 +14,9 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/config": "workspace:*",
-		"@fluxer/sentry": "workspace:*",
-		"@fluxer/telemetry": "workspace:*"
+		"@conclavis/config": "workspace:*",
+		"@conclavis/sentry": "workspace:*",
+		"@conclavis/telemetry": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",

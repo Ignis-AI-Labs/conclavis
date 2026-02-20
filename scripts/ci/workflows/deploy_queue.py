@@ -17,9 +17,9 @@ ssh "${SERVER}" "IMAGE_TAG=${IMAGE_TAG} STACK=${STACK} RELEASE_CHANNEL=${RELEASE
 set -euo pipefail
 
 if [[ "${IS_CANARY}" == "true" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 
 sudo mkdir -p "/opt/${STACK}"
@@ -55,10 +55,10 @@ services:
       replicas: 1
     volumes:
       - queue_data:/data
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
     environment:
-      - FLUXER_CONFIG=/etc/fluxer/config.json
-    networks: [fluxer-shared]
+      - CONCLAVIS_CONFIG=/etc/conclavis/config.json
+    networks: [conclavis-shared]
     healthcheck: *healthcheck
 
 volumes:
@@ -66,7 +66,7 @@ volumes:
     driver: local
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

@@ -1,58 +1,58 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ChannelID, createEmojiID, type MessageID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
+import {type ChannelID, createEmojiID, type MessageID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
 import {
 	MessageInteractionBase,
 	type ParsedEmoji,
-} from '@fluxer/api/src/channel/services/interaction/MessageInteractionBase';
-import {isGuildMemberTimedOut} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {MessageReaction} from '@fluxer/api/src/models/MessageReaction';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserToPartialResponse} from '@fluxer/api/src/user/UserMappers';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_REACTIONS_PER_MESSAGE, MAX_USERS_PER_MESSAGE_REACTION} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {MaxReactionsPerMessageError} from '@fluxer/errors/src/domains/channel/MaxReactionsPerMessageError';
-import {MaxUsersPerMessageReactionError} from '@fluxer/errors/src/domains/channel/MaxUsersPerMessageReactionError';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {CommunicationDisabledError} from '@fluxer/errors/src/domains/moderation/CommunicationDisabledError';
-import {resolveLimit} from '@fluxer/limits/src/LimitResolver';
-import type {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
-import {isValidSingleUnicodeEmoji} from '@fluxer/schema/src/primitives/EmojiValidators';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/api/src/channel/services/interaction/MessageInteractionBase';
+import {isGuildMemberTimedOut} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {MessageReaction} from '@conclavis/api/src/models/MessageReaction';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserToPartialResponse} from '@conclavis/api/src/user/UserMappers';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_REACTIONS_PER_MESSAGE, MAX_USERS_PER_MESSAGE_REACTION} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {MaxReactionsPerMessageError} from '@conclavis/errors/src/domains/channel/MaxReactionsPerMessageError';
+import {MaxUsersPerMessageReactionError} from '@conclavis/errors/src/domains/channel/MaxUsersPerMessageReactionError';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {CommunicationDisabledError} from '@conclavis/errors/src/domains/moderation/CommunicationDisabledError';
+import {resolveLimit} from '@conclavis/limits/src/LimitResolver';
+import type {UserPartialResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
+import {isValidSingleUnicodeEmoji} from '@conclavis/schema/src/primitives/EmojiValidators';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 const REACTION_CUSTOM_EMOJI_REGEX = /^(.+):(\d+)$/;
 
@@ -155,7 +155,7 @@ export class MessageReactionService extends MessageInteractionBase {
 		const userIds = reactions.map((reaction: MessageReaction) => reaction.userId);
 		const users = await this.userRepository.listUsers(userIds);
 
-		getMetricsService().counter({name: 'fluxer.reactions.users_fetched'});
+		getMetricsService().counter({name: 'conclavis.reactions.users_fetched'});
 
 		return users.map((user) => mapUserToPartialResponse(user));
 	}
@@ -377,7 +377,7 @@ export class MessageReactionService extends MessageInteractionBase {
 			emoji: parsedEmoji,
 		});
 
-		getMetricsService().counter({name: 'fluxer.reactions.emoji_cleared'});
+		getMetricsService().counter({name: 'conclavis.reactions.emoji_cleared'});
 	}
 
 	async removeAllReactions({
@@ -406,7 +406,7 @@ export class MessageReactionService extends MessageInteractionBase {
 
 		await this.dispatchMessageReactionRemoveAll({channel, messageId});
 
-		getMetricsService().counter({name: 'fluxer.reactions.all_cleared'});
+		getMetricsService().counter({name: 'conclavis.reactions.all_cleared'});
 	}
 
 	async getMessageReactions({

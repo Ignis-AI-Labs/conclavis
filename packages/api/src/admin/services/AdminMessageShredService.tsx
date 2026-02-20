@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {MessageShredRequest} from '@fluxer/schema/src/domains/admin/AdminMessageSchemas';
-import {recordCounter} from '@fluxer/telemetry/src/Metrics';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
-import type {WorkerJobPayload} from '@fluxer/worker/src/contracts/WorkerTypes';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {MessageShredRequest} from '@conclavis/schema/src/domains/admin/AdminMessageSchemas';
+import {recordCounter} from '@conclavis/telemetry/src/Metrics';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
+import type {WorkerJobPayload} from '@conclavis/worker/src/contracts/WorkerTypes';
 
 export type MessageShredStatusCacheEntry = {
 	status: 'in_progress' | 'completed' | 'failed';
@@ -71,8 +71,8 @@ export class AdminMessageShredService {
 		auditLogReason: string | null,
 	): Promise<{success: true; job_id: string; requested: number}> {
 		return await withBusinessSpan(
-			'fluxer.admin.message_shred_queue',
-			'fluxer.admin.messages.shred_queued',
+			'conclavis.admin.message_shred_queue',
+			'conclavis.admin.messages.shred_queued',
 			{
 				user_id: data.user_id.toString(),
 				entry_count: data.entries.length.toString(),
@@ -116,7 +116,7 @@ export class AdminMessageShredService {
 				});
 
 				recordCounter({
-					name: 'fluxer.admin.messages.shred_queued_count',
+					name: 'conclavis.admin.messages.shred_queued_count',
 					value: data.entries.length,
 					dimensions: {
 						user_id: data.user_id.toString(),

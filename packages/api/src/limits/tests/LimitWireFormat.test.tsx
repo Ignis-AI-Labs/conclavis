@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilderWithoutAuth} from '@fluxer/api/src/test/TestRequestBuilder';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {DEFAULT_FREE_LIMITS, DEFAULT_PREMIUM_LIMITS} from '@fluxer/limits/src/LimitDefaults';
-import {expandWireFormat} from '@fluxer/limits/src/LimitDiffer';
-import {computeDefaultsHash} from '@fluxer/limits/src/LimitHashing';
-import {resolveLimits} from '@fluxer/limits/src/LimitResolver';
-import type {LimitConfigWireFormat, LimitMatchContext} from '@fluxer/limits/src/LimitTypes';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilderWithoutAuth} from '@conclavis/api/src/test/TestRequestBuilder';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {DEFAULT_FREE_LIMITS, DEFAULT_PREMIUM_LIMITS} from '@conclavis/limits/src/LimitDefaults';
+import {expandWireFormat} from '@conclavis/limits/src/LimitDiffer';
+import {computeDefaultsHash} from '@conclavis/limits/src/LimitHashing';
+import {resolveLimits} from '@conclavis/limits/src/LimitResolver';
+import type {LimitConfigWireFormat, LimitMatchContext} from '@conclavis/limits/src/LimitTypes';
 import {afterEach, beforeEach, describe, expect, test} from 'vitest';
 
 interface WellKnownResponse {
@@ -45,7 +45,7 @@ describe('Limit Wire Format', () => {
 
 	test('well-known endpoint returns version 2 format', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -61,7 +61,7 @@ describe('Limit Wire Format', () => {
 
 	test('rules have overrides field not limits field in well-known response', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -78,7 +78,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format already has overrides field', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -96,7 +96,7 @@ describe('Limit Wire Format', () => {
 
 	test('defaultsHash matches computed hash', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -107,7 +107,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format can be expanded back to full format', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -134,7 +134,7 @@ describe('Limit Wire Format', () => {
 
 	test('premium rules have correct overrides compared to free defaults', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -159,7 +159,7 @@ describe('Limit Wire Format', () => {
 
 	test('default rule has minimal or no overrides', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -177,7 +177,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format roundtrip preserves limit resolution behavior', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -207,7 +207,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format correctly identifies premium feature overrides', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -230,7 +230,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format preserves trait definitions', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -240,7 +240,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format preserves rule filters', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 
@@ -262,7 +262,7 @@ describe('Limit Wire Format', () => {
 
 	test('wire format type definition matches runtime structure', async () => {
 		const response = (await createBuilderWithoutAuth(harness)
-			.get('/.well-known/fluxer')
+			.get('/.well-known/conclavis')
 			.expect(HTTP_STATUS.OK)
 			.execute()) as WellKnownResponse;
 

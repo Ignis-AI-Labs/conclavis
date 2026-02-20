@@ -1,52 +1,52 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomBytes} from 'node:crypto';
-import type {ApplicationID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
+import type {ApplicationID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
 import type {
 	OAuth2AccessTokenRow,
 	OAuth2AuthorizationCodeRow,
 	OAuth2RefreshTokenRow,
-} from '@fluxer/api/src/database/types/OAuth2Types';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {Application} from '@fluxer/api/src/models/Application';
-import {ApplicationRepository} from '@fluxer/api/src/oauth/repositories/ApplicationRepository';
-import type {IApplicationRepository} from '@fluxer/api/src/oauth/repositories/IApplicationRepository';
-import type {IOAuth2TokenRepository} from '@fluxer/api/src/oauth/repositories/IOAuth2TokenRepository';
-import {OAuth2TokenRepository} from '@fluxer/api/src/oauth/repositories/OAuth2TokenRepository';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserToOAuthResponse} from '@fluxer/api/src/user/UserMappers';
-import {verifyPassword} from '@fluxer/api/src/utils/PasswordUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {ADMIN_OAUTH2_APPLICATION_ID} from '@fluxer/constants/src/Core';
-import {AccessDeniedError} from '@fluxer/errors/src/domains/core/AccessDeniedError';
-import {InvalidRequestError} from '@fluxer/errors/src/domains/core/InvalidRequestError';
-import {InvalidTokenError} from '@fluxer/errors/src/domains/core/InvalidTokenError';
-import {InvalidClientError} from '@fluxer/errors/src/domains/oauth/InvalidClientError';
-import {InvalidClientSecretError} from '@fluxer/errors/src/domains/oauth/InvalidClientSecretError';
-import {InvalidGrantError} from '@fluxer/errors/src/domains/oauth/InvalidGrantError';
-import {InvalidRedirectUriError} from '@fluxer/errors/src/domains/oauth/InvalidRedirectUriError';
-import {InvalidScopeError} from '@fluxer/errors/src/domains/oauth/InvalidScopeError';
-import {MissingClientSecretError} from '@fluxer/errors/src/domains/oauth/MissingClientSecretError';
-import {MissingRedirectUriError} from '@fluxer/errors/src/domains/oauth/MissingRedirectUriError';
-import type {OAuthScope} from '@fluxer/schema/src/domains/oauth/OAuthSchemas';
+} from '@conclavis/api/src/database/types/OAuth2Types';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {Application} from '@conclavis/api/src/models/Application';
+import {ApplicationRepository} from '@conclavis/api/src/oauth/repositories/ApplicationRepository';
+import type {IApplicationRepository} from '@conclavis/api/src/oauth/repositories/IApplicationRepository';
+import type {IOAuth2TokenRepository} from '@conclavis/api/src/oauth/repositories/IOAuth2TokenRepository';
+import {OAuth2TokenRepository} from '@conclavis/api/src/oauth/repositories/OAuth2TokenRepository';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserToOAuthResponse} from '@conclavis/api/src/user/UserMappers';
+import {verifyPassword} from '@conclavis/api/src/utils/PasswordUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {ADMIN_OAUTH2_APPLICATION_ID} from '@conclavis/constants/src/Core';
+import {AccessDeniedError} from '@conclavis/errors/src/domains/core/AccessDeniedError';
+import {InvalidRequestError} from '@conclavis/errors/src/domains/core/InvalidRequestError';
+import {InvalidTokenError} from '@conclavis/errors/src/domains/core/InvalidTokenError';
+import {InvalidClientError} from '@conclavis/errors/src/domains/oauth/InvalidClientError';
+import {InvalidClientSecretError} from '@conclavis/errors/src/domains/oauth/InvalidClientSecretError';
+import {InvalidGrantError} from '@conclavis/errors/src/domains/oauth/InvalidGrantError';
+import {InvalidRedirectUriError} from '@conclavis/errors/src/domains/oauth/InvalidRedirectUriError';
+import {InvalidScopeError} from '@conclavis/errors/src/domains/oauth/InvalidScopeError';
+import {MissingClientSecretError} from '@conclavis/errors/src/domains/oauth/MissingClientSecretError';
+import {MissingRedirectUriError} from '@conclavis/errors/src/domains/oauth/MissingRedirectUriError';
+import type {OAuthScope} from '@conclavis/schema/src/domains/oauth/OAuthSchemas';
 import {seconds} from 'itty-time';
 
 interface OAuth2ServiceDeps {

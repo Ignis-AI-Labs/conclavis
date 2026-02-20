@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {signInitiationToken, verifyInitiationToken} from '@fluxer/api/src/connection/ConnectionInitiationToken';
-import {mapConnectionToResponse} from '@fluxer/api/src/connection/ConnectionMappers';
-import {ConnectionInitiationTokenInvalidError} from '@fluxer/api/src/connection/errors/ConnectionInitiationTokenInvalidError';
-import type {IConnectionService} from '@fluxer/api/src/connection/IConnectionService';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {signInitiationToken, verifyInitiationToken} from '@conclavis/api/src/connection/ConnectionInitiationToken';
+import {mapConnectionToResponse} from '@conclavis/api/src/connection/ConnectionMappers';
+import {ConnectionInitiationTokenInvalidError} from '@conclavis/api/src/connection/errors/ConnectionInitiationTokenInvalidError';
+import type {IConnectionService} from '@conclavis/api/src/connection/IConnectionService';
 import {
 	CONNECTION_INITIATION_TOKEN_EXPIRY_MS,
 	type ConnectionType,
 	ConnectionTypes,
-} from '@fluxer/constants/src/ConnectionConstants';
+} from '@conclavis/constants/src/ConnectionConstants';
 import type {
 	ConnectionResponse,
 	ConnectionVerificationResponse,
 	CreateConnectionRequest,
 	UpdateConnectionRequest,
 	VerifyAndCreateConnectionRequest,
-} from '@fluxer/schema/src/domains/connection/ConnectionSchemas';
+} from '@conclavis/schema/src/domains/connection/ConnectionSchemas';
 
 export class ConnectionRequestService {
 	constructor(
@@ -114,7 +114,7 @@ export class ConnectionRequestService {
 	private generateVerificationInstructions(connectionType: ConnectionType, identifier: string): string {
 		switch (connectionType) {
 			case ConnectionTypes.DOMAIN:
-				return `Add a DNS TXT record at _fluxer.${identifier} with the value fluxer-verification=<token>, or serve the token at https://${identifier}/.well-known/fluxer-verification`;
+				return `Add a DNS TXT record at _conclavis.${identifier} with the value conclavis-verification=<token>, or serve the token at https://${identifier}/.well-known/conclavis-verification`;
 			default:
 				return 'Follow the platform-specific verification instructions';
 		}

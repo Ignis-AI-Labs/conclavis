@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {SystemChannelFlags, SystemChannelFlagsDescriptions} from '@fluxer/constants/src/GuildConstants';
-import {LIMIT_KEYS} from '@fluxer/constants/src/LimitConfigMetadata';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {GuildAdminResponse} from '@fluxer/schema/src/domains/admin/AdminGuildSchemas';
-import {UserAdminResponseSchema} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import {ChannelTypeSchema} from '@fluxer/schema/src/primitives/ChannelValidators';
+import {SystemChannelFlags, SystemChannelFlagsDescriptions} from '@conclavis/constants/src/GuildConstants';
+import {LIMIT_KEYS} from '@conclavis/constants/src/LimitConfigMetadata';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {GuildAdminResponse} from '@conclavis/schema/src/domains/admin/AdminGuildSchemas';
+import {UserAdminResponseSchema} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import {ChannelTypeSchema} from '@conclavis/schema/src/primitives/ChannelValidators';
 import {
 	DefaultMessageNotificationsSchema,
 	GuildExplicitContentFilterSchema,
 	GuildMFALevelSchema,
 	GuildVerificationLevelSchema,
 	NSFWLevelSchema,
-} from '@fluxer/schema/src/primitives/GuildValidators';
-import {PermissionStringType} from '@fluxer/schema/src/primitives/PermissionValidators';
-import {createQueryIntegerType} from '@fluxer/schema/src/primitives/QueryValidators';
+} from '@conclavis/schema/src/primitives/GuildValidators';
+import {PermissionStringType} from '@conclavis/schema/src/primitives/PermissionValidators';
+import {createQueryIntegerType} from '@conclavis/schema/src/primitives/QueryValidators';
 import {
 	createBitflagInt32Type,
 	createInt32EnumType,
@@ -43,8 +43,8 @@ import {
 	SnowflakeStringType,
 	SnowflakeType,
 	withOpenApiType,
-} from '@fluxer/schema/src/primitives/SchemaPrimitives';
-import {EmailType, PhoneNumberType} from '@fluxer/schema/src/primitives/UserValidators';
+} from '@conclavis/schema/src/primitives/SchemaPrimitives';
+import {EmailType, PhoneNumberType} from '@conclavis/schema/src/primitives/UserValidators';
 import {z} from 'zod';
 
 const ReportStatusSchema = withOpenApiType(
@@ -759,7 +759,7 @@ const AdminGuildRoleSummarySchema = z.object({
 	name: createStringType(1, 100),
 	color: Int32Type,
 	position: Int32Type,
-	permissions: PermissionStringType.describe('fluxer:PermissionStringType The role permissions bitfield'),
+	permissions: PermissionStringType.describe('conclavis:PermissionStringType The role permissions bitfield'),
 	hoist: z.boolean(),
 	mentionable: z.boolean(),
 });

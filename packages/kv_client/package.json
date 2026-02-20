@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/kv_client",
+	"name": "@conclavis/kv_client",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -10,8 +10,8 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
-		"@fluxer/errors": "workspace:*",
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/errors": "workspace:*",
 		"ioredis": "catalog:"
 	},
 	"devDependencies": {

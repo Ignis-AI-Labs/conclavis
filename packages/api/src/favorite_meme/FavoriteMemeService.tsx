@@ -1,50 +1,50 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MemeID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createAttachmentID, createMemeID, userIdToChannelId} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import {makeAttachmentCdnKey, makeAttachmentCdnUrl} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import {mapFavoriteMemeToResponse} from '@fluxer/api/src/favorite_meme/FavoriteMemeModel';
-import type {IFavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/IFavoriteMemeRepository';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {IUnfurlerService} from '@fluxer/api/src/infrastructure/IUnfurlerService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {FavoriteMeme} from '@fluxer/api/src/models/FavoriteMeme';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {User} from '@fluxer/api/src/models/User';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_FAVORITE_MEME_TAGS, MAX_FAVORITE_MEMES_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MaxFavoriteMemesError} from '@fluxer/errors/src/domains/core/MaxFavoriteMemesError';
-import {MediaMetadataError} from '@fluxer/errors/src/domains/core/MediaMetadataError';
-import {UnknownFavoriteMemeError} from '@fluxer/errors/src/domains/core/UnknownFavoriteMemeError';
-import {normalizeFilename} from '@fluxer/schema/src/primitives/FileValidators';
+import type {ChannelID, MemeID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createAttachmentID, createMemeID, userIdToChannelId} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import {makeAttachmentCdnKey, makeAttachmentCdnUrl} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import {mapFavoriteMemeToResponse} from '@conclavis/api/src/favorite_meme/FavoriteMemeModel';
+import type {IFavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/IFavoriteMemeRepository';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {IUnfurlerService} from '@conclavis/api/src/infrastructure/IUnfurlerService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {FavoriteMeme} from '@conclavis/api/src/models/FavoriteMeme';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {User} from '@conclavis/api/src/models/User';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_FAVORITE_MEME_TAGS, MAX_FAVORITE_MEMES_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MaxFavoriteMemesError} from '@conclavis/errors/src/domains/core/MaxFavoriteMemesError';
+import {MediaMetadataError} from '@conclavis/errors/src/domains/core/MediaMetadataError';
+import {UnknownFavoriteMemeError} from '@conclavis/errors/src/domains/core/UnknownFavoriteMemeError';
+import {normalizeFilename} from '@conclavis/schema/src/primitives/FileValidators';
 import mime from 'mime';
 
 export class FavoriteMemeService {

@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
+import type {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
 
 export const ValidationErrorCodesDescriptions: Record<keyof typeof ValidationErrorCodes, string> = {
 	ACCENT_COLOR_CHANGED_TOO_MANY_TIMES: 'Accent colour has been changed too many times recently',
@@ -242,7 +242,7 @@ export const ValidationErrorCodesDescriptions: Record<keyof typeof ValidationErr
 	VALUE_MUST_BE_INTEGER_IN_RANGE: 'Value must be an integer in the valid range',
 	VALUE_TOO_SMALL: 'Value is too small',
 	VANITY_URL_CODE_ALREADY_TAKEN: 'Vanity URL code is already taken',
-	VANITY_URL_CODE_CANNOT_CONTAIN_FLUXER: 'Vanity URL code cannot contain fluxer',
+	VANITY_URL_CODE_CANNOT_CONTAIN_CONCLAVIS: 'Vanity URL code cannot contain conclavis',
 	VANITY_URL_CODE_LENGTH_INVALID: 'Vanity URL code length is invalid',
 	VANITY_URL_INVALID_CHARACTERS: 'Vanity URL contains invalid characters',
 	VANITY_URL_REQUIRES_FEATURE: 'Vanity URL requires the feature to be enabled',

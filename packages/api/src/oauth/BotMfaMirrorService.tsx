@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {Application} from '@fluxer/api/src/models/Application';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IApplicationRepository} from '@fluxer/api/src/oauth/repositories/IApplicationRepository';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserToPrivateResponse} from '@fluxer/api/src/user/UserMappers';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {Application} from '@conclavis/api/src/models/Application';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IApplicationRepository} from '@conclavis/api/src/oauth/repositories/IApplicationRepository';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserToPrivateResponse} from '@conclavis/api/src/user/UserMappers';
 
 export class BotMfaMirrorService {
 	constructor(

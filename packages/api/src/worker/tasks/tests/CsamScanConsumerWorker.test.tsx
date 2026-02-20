@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomUUID} from 'node:crypto';
-import {Config} from '@fluxer/api/src/Config';
-import type {CsamScanQueueEntry, CsamScanResultMessage} from '@fluxer/api/src/csam/CsamTypes';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
+import {Config} from '@conclavis/api/src/Config';
+import type {CsamScanQueueEntry, CsamScanResultMessage} from '@conclavis/api/src/csam/CsamTypes';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
 import {
 	createPhotoDnaErrorHandler,
 	createPhotoDnaMatchHandler,
-} from '@fluxer/api/src/test/msw/handlers/PhotoDnaHandlers';
-import {server} from '@fluxer/api/src/test/msw/server';
-import {clearWorkerDependencies, setWorkerDependenciesForTest} from '@fluxer/api/src/worker/WorkerContext';
-import {KVCacheProvider} from '@fluxer/cache/src/providers/KVCacheProvider';
-import type {WorkerTaskHandler, WorkerTaskHelpers} from '@fluxer/worker/src/contracts/WorkerTask';
+} from '@conclavis/api/src/test/msw/handlers/PhotoDnaHandlers';
+import {server} from '@conclavis/api/src/test/msw/server';
+import {clearWorkerDependencies, setWorkerDependenciesForTest} from '@conclavis/api/src/worker/WorkerContext';
+import {KVCacheProvider} from '@conclavis/cache/src/providers/KVCacheProvider';
+import type {WorkerTaskHandler, WorkerTaskHelpers} from '@conclavis/worker/src/contracts/WorkerTask';
 import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, type MockInstance, vi} from 'vitest';
 
 const LOCK_KEY = 'csam:scan:consumer:lock';
@@ -83,7 +83,7 @@ describe('CsamScanConsumerWorker', () => {
 			addJob: vi.fn(async () => {}),
 		};
 
-		const module = await import('@fluxer/api/src/worker/tasks/CsamScanConsumerWorker');
+		const module = await import('@conclavis/api/src/worker/tasks/CsamScanConsumerWorker');
 		csamScanConsumer = module.default;
 	});
 

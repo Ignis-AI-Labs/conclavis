@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs/promises';
@@ -24,10 +24,10 @@ import {
 	getDecryptedBody,
 	getDecryptedBodyAsJson,
 	isEncryptedRequest,
-} from '@fluxer/api/src/federation/EncryptionMiddleware';
-import {initializeKeyManager, KeyManager, resetKeyManager} from '@fluxer/api/src/federation/KeyManager';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
+} from '@conclavis/api/src/federation/EncryptionMiddleware';
+import {initializeKeyManager, KeyManager, resetKeyManager} from '@conclavis/api/src/federation/KeyManager';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
 import {Hono} from 'hono';
 import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it} from 'vitest';
 
@@ -59,17 +59,17 @@ interface RawBodyResponse {
 }
 
 function createTestErrorHandler(err: Error, ctx: {json: (body: unknown, status: number) => Response}): Response {
-	if (err instanceof FluxerError) {
+	if (err instanceof ConclavisError) {
 		return ctx.json({code: err.code, message: err.message}, err.status);
 	}
 	return ctx.json({code: 'INTERNAL_ERROR', message: err.message}, 500);
 }
 
-const TEST_KEY_DIR = '/tmp/fluxer-encryption-middleware-test-keys';
-const ENCRYPTED_CONTENT_TYPE = 'application/x-fluxer-encrypted';
-const EPHEMERAL_KEY_HEADER = 'x-fluxer-ephemeral-key';
-const IV_HEADER = 'x-fluxer-iv';
-const ENCRYPTED_RESPONSE_HEADER = 'x-fluxer-encrypted-response';
+const TEST_KEY_DIR = '/tmp/conclavis-encryption-middleware-test-keys';
+const ENCRYPTED_CONTENT_TYPE = 'application/x-conclavis-encrypted';
+const EPHEMERAL_KEY_HEADER = 'x-conclavis-ephemeral-key';
+const IV_HEADER = 'x-conclavis-iv';
+const ENCRYPTED_RESPONSE_HEADER = 'x-conclavis-encrypted-response';
 
 interface TestContext {
 	app: Hono;

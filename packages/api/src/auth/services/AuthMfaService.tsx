@@ -1,50 +1,50 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import {getUserSearchService} from '@fluxer/api/src/SearchFactory';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserToPrivateResponse} from '@fluxer/api/src/user/UserMappers';
-import {TotpGenerator} from '@fluxer/api/src/utils/TotpGenerator';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {UserAuthenticatorTypes} from '@fluxer/constants/src/UserConstants';
-import {InvalidWebAuthnAuthenticationCounterError} from '@fluxer/errors/src/domains/auth/InvalidWebAuthnAuthenticationCounterError';
-import {InvalidWebAuthnCredentialCounterError} from '@fluxer/errors/src/domains/auth/InvalidWebAuthnCredentialCounterError';
-import {InvalidWebAuthnCredentialError} from '@fluxer/errors/src/domains/auth/InvalidWebAuthnCredentialError';
-import {InvalidWebAuthnPublicKeyFormatError} from '@fluxer/errors/src/domains/auth/InvalidWebAuthnPublicKeyFormatError';
-import {NoPasskeysRegisteredError} from '@fluxer/errors/src/domains/auth/NoPasskeysRegisteredError';
-import {PasskeyAuthenticationFailedError} from '@fluxer/errors/src/domains/auth/PasskeyAuthenticationFailedError';
-import {PhoneRequiredForSmsMfaError} from '@fluxer/errors/src/domains/auth/PhoneRequiredForSmsMfaError';
-import {SmsMfaNotEnabledError} from '@fluxer/errors/src/domains/auth/SmsMfaNotEnabledError';
-import {SmsMfaRequiresTotpError} from '@fluxer/errors/src/domains/auth/SmsMfaRequiresTotpError';
-import {SmsVerificationUnavailableError} from '@fluxer/errors/src/domains/auth/SmsVerificationUnavailableError';
-import {UnknownWebAuthnCredentialError} from '@fluxer/errors/src/domains/auth/UnknownWebAuthnCredentialError';
-import {WebAuthnCredentialLimitReachedError} from '@fluxer/errors/src/domains/auth/WebAuthnCredentialLimitReachedError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {ISmsService} from '@fluxer/sms/src/ISmsService';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import {getUserSearchService} from '@conclavis/api/src/SearchFactory';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserToPrivateResponse} from '@conclavis/api/src/user/UserMappers';
+import {TotpGenerator} from '@conclavis/api/src/utils/TotpGenerator';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {UserAuthenticatorTypes} from '@conclavis/constants/src/UserConstants';
+import {InvalidWebAuthnAuthenticationCounterError} from '@conclavis/errors/src/domains/auth/InvalidWebAuthnAuthenticationCounterError';
+import {InvalidWebAuthnCredentialCounterError} from '@conclavis/errors/src/domains/auth/InvalidWebAuthnCredentialCounterError';
+import {InvalidWebAuthnCredentialError} from '@conclavis/errors/src/domains/auth/InvalidWebAuthnCredentialError';
+import {InvalidWebAuthnPublicKeyFormatError} from '@conclavis/errors/src/domains/auth/InvalidWebAuthnPublicKeyFormatError';
+import {NoPasskeysRegisteredError} from '@conclavis/errors/src/domains/auth/NoPasskeysRegisteredError';
+import {PasskeyAuthenticationFailedError} from '@conclavis/errors/src/domains/auth/PasskeyAuthenticationFailedError';
+import {PhoneRequiredForSmsMfaError} from '@conclavis/errors/src/domains/auth/PhoneRequiredForSmsMfaError';
+import {SmsMfaNotEnabledError} from '@conclavis/errors/src/domains/auth/SmsMfaNotEnabledError';
+import {SmsMfaRequiresTotpError} from '@conclavis/errors/src/domains/auth/SmsMfaRequiresTotpError';
+import {SmsVerificationUnavailableError} from '@conclavis/errors/src/domains/auth/SmsVerificationUnavailableError';
+import {UnknownWebAuthnCredentialError} from '@conclavis/errors/src/domains/auth/UnknownWebAuthnCredentialError';
+import {WebAuthnCredentialLimitReachedError} from '@conclavis/errors/src/domains/auth/WebAuthnCredentialLimitReachedError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {ISmsService} from '@conclavis/sms/src/ISmsService';
 import type {AuthenticationResponseJSON, RegistrationResponseJSON} from '@simplewebauthn/server';
 import {
 	generateAuthenticationOptions,

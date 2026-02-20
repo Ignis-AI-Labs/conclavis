@@ -61,7 +61,7 @@
 			"release_node": {
 				"type": "string",
 				"description": "Erlang node name for the release.",
-				"default": "fluxer_gateway@gateway"
+				"default": "conclavis_gateway@gateway"
 			},
 			"gateway_metrics_enabled": {
 				"type": "boolean",

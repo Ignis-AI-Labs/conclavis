@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {createReportID} from '@fluxer/api/src/BrandedTypes';
+import {createReportID} from '@conclavis/api/src/BrandedTypes';
 import {
 	type CreateSnapshotParams,
 	CsamReportSnapshotService,
 	type CsamReportSnapshotServiceDeps,
-} from '@fluxer/api/src/csam/CsamReportSnapshotService';
-import type {CsamResourceType} from '@fluxer/api/src/csam/CsamTypes';
-import {createMockMatchResult, createNoopLogger, TEST_FIXTURES} from '@fluxer/api/src/csam/tests/CsamTestUtils';
-import {clearSqliteStore} from '@fluxer/api/src/database/SqliteKV';
-import {ReportStatus, ReportType} from '@fluxer/api/src/report/IReportRepository';
-import {ReportRepository} from '@fluxer/api/src/report/ReportRepository';
-import {MockCsamEvidenceService} from '@fluxer/api/src/test/mocks/MockCsamEvidenceService';
-import {MockSnowflakeService} from '@fluxer/api/src/test/mocks/MockSnowflakeService';
-import {MockStorageService} from '@fluxer/api/src/test/mocks/MockStorageService';
-import {CATEGORY_CHILD_SAFETY} from '@fluxer/constants/src/ReportCategories';
+} from '@conclavis/api/src/csam/CsamReportSnapshotService';
+import type {CsamResourceType} from '@conclavis/api/src/csam/CsamTypes';
+import {createMockMatchResult, createNoopLogger, TEST_FIXTURES} from '@conclavis/api/src/csam/tests/CsamTestUtils';
+import {clearSqliteStore} from '@conclavis/api/src/database/SqliteKV';
+import {ReportStatus, ReportType} from '@conclavis/api/src/report/IReportRepository';
+import {ReportRepository} from '@conclavis/api/src/report/ReportRepository';
+import {MockCsamEvidenceService} from '@conclavis/api/src/test/mocks/MockCsamEvidenceService';
+import {MockSnowflakeService} from '@conclavis/api/src/test/mocks/MockSnowflakeService';
+import {MockStorageService} from '@conclavis/api/src/test/mocks/MockStorageService';
+import {CATEGORY_CHILD_SAFETY} from '@conclavis/constants/src/ReportCategories';
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 
 function createSnapshotParams(overrides?: Partial<CreateSnapshotParams>): CreateSnapshotParams {

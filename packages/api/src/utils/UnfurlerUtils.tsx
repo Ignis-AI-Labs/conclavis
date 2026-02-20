@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import {Logger} from '@fluxer/api/src/Logger';
-import * as InviteUtils from '@fluxer/api/src/utils/InviteUtils';
-import {URL_REGEX} from '@fluxer/constants/src/Core';
+import {Config} from '@conclavis/api/src/Config';
+import {Logger} from '@conclavis/api/src/Logger';
+import * as InviteUtils from '@conclavis/api/src/utils/InviteUtils';
+import {URL_REGEX} from '@conclavis/constants/src/Core';
 import * as idna from 'idna-uts46-hx';
 
 const MARKETING_PATH_PREFIXES = ['/channels/', '/theme/'];
@@ -89,7 +89,7 @@ export function isValidURL(url: string) {
 	}
 }
 
-export function isFluxerAppExcludedURL(url: string) {
+export function isConclavisAppExcludedURL(url: string) {
 	try {
 		const parsedUrl = new URL(url);
 		const hostname = normalizeHostname(parsedUrl.hostname);
@@ -116,7 +116,7 @@ export function extractURLs(inputText: string) {
 	for (const url of urls) {
 		if (!isValidURL(url)) continue;
 		if (InviteUtils.findInvite(url) != null) continue;
-		if (isFluxerAppExcludedURL(url)) continue;
+		if (isConclavisAppExcludedURL(url)) continue;
 
 		const encoded = idnaEncodeURL(url);
 		if (!encoded) continue;

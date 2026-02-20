@@ -1,51 +1,51 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs/promises';
-import {createAttachmentID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {AttachmentToProcess} from '@fluxer/api/src/channel/AttachmentDTOs';
+import {createAttachmentID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {AttachmentToProcess} from '@conclavis/api/src/channel/AttachmentDTOs';
 import {
 	getContentType,
 	isMediaFile,
 	makeAttachmentCdnKey,
 	validateAttachmentIds,
-} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {ICsamReportSnapshotService} from '@fluxer/api/src/csam/ICsamReportSnapshotService';
-import type {ISynchronousCsamScanner} from '@fluxer/api/src/csam/ISynchronousCsamScanner';
-import type {SynchronousCsamScanResult} from '@fluxer/api/src/csam/SynchronousCsamScanner';
-import type {MessageAttachment} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {ISnowflakeService} from '@fluxer/api/src/infrastructure/ISnowflakeService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {recordAttachmentOperation} from '@fluxer/api/src/telemetry/MessageTelemetry';
-import {MessageAttachmentFlags} from '@fluxer/constants/src/ChannelConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {ContentBlockedError} from '@fluxer/errors/src/domains/content/ContentBlockedError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import {recordCounter} from '@fluxer/telemetry/src/Metrics';
-import type {IVirusScanService} from '@fluxer/virus_scan/src/IVirusScanService';
+} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {ICsamReportSnapshotService} from '@conclavis/api/src/csam/ICsamReportSnapshotService';
+import type {ISynchronousCsamScanner} from '@conclavis/api/src/csam/ISynchronousCsamScanner';
+import type {SynchronousCsamScanResult} from '@conclavis/api/src/csam/SynchronousCsamScanner';
+import type {MessageAttachment} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {ISnowflakeService} from '@conclavis/api/src/infrastructure/ISnowflakeService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {recordAttachmentOperation} from '@conclavis/api/src/telemetry/MessageTelemetry';
+import {MessageAttachmentFlags} from '@conclavis/constants/src/ChannelConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {ContentBlockedError} from '@conclavis/errors/src/domains/content/ContentBlockedError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import {recordCounter} from '@conclavis/telemetry/src/Metrics';
+import type {IVirusScanService} from '@conclavis/virus_scan/src/IVirusScanService';
 import {temporaryFile} from 'tempy';
 
 interface ProcessAttachmentParams {

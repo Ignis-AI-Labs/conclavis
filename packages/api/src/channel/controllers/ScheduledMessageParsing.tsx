@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID} from '@fluxer/api/src/BrandedTypes';
-import type {MessageRequest} from '@fluxer/api/src/channel/MessageTypes';
-import {parseMultipartMessageData} from '@fluxer/api/src/channel/services/message/MessageRequestParser';
-import type {User} from '@fluxer/api/src/models/User';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {parseJsonPreservingLargeIntegers} from '@fluxer/api/src/utils/LosslessJsonParser';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MessageRequestSchema} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import {createStringType} from '@fluxer/schema/src/primitives/SchemaPrimitives';
+import type {ChannelID} from '@conclavis/api/src/BrandedTypes';
+import type {MessageRequest} from '@conclavis/api/src/channel/MessageTypes';
+import {parseMultipartMessageData} from '@conclavis/api/src/channel/services/message/MessageRequestParser';
+import type {User} from '@conclavis/api/src/models/User';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {parseJsonPreservingLargeIntegers} from '@conclavis/api/src/utils/LosslessJsonParser';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MessageRequestSchema} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import {createStringType} from '@conclavis/schema/src/primitives/SchemaPrimitives';
 import type {Context} from 'hono';
 import {ms} from 'itty-time';
 import type {z} from 'zod';

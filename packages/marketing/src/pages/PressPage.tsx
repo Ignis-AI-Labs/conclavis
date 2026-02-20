@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {type PressAssetDefinition, PressAssetIds, PressAssets} from '@fluxer/constants/src/PressAssets';
-import {defaultHeroPadding, HeroBase} from '@fluxer/marketing/src/components/HeroBase';
-import {DownloadArrowIcon} from '@fluxer/marketing/src/components/icons/DownloadArrowIcon';
-import {NewspaperIcon} from '@fluxer/marketing/src/components/icons/NewspaperIcon';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {renderLayout} from '@fluxer/marketing/src/pages/Layout';
-import {pageMeta} from '@fluxer/marketing/src/pages/layout/Meta';
-import {href} from '@fluxer/marketing/src/UrlUtils';
-import {GRADIENTS} from '@fluxer/ui/src/styles/Gradients';
-import {SPACING} from '@fluxer/ui/src/styles/Spacing';
+import {type PressAssetDefinition, PressAssetIds, PressAssets} from '@conclavis/constants/src/PressAssets';
+import {defaultHeroPadding, HeroBase} from '@conclavis/marketing/src/components/HeroBase';
+import {DownloadArrowIcon} from '@conclavis/marketing/src/components/icons/DownloadArrowIcon';
+import {NewspaperIcon} from '@conclavis/marketing/src/components/icons/NewspaperIcon';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {renderLayout} from '@conclavis/marketing/src/pages/Layout';
+import {pageMeta} from '@conclavis/marketing/src/pages/layout/Meta';
+import {href} from '@conclavis/marketing/src/UrlUtils';
+import {GRADIENTS} from '@conclavis/ui/src/styles/Gradients';
+import {SPACING} from '@conclavis/ui/src/styles/Spacing';
 import type {Context} from 'hono';
 
 export async function renderPressPage(c: Context, ctx: MarketingContext): Promise<Response> {
@@ -43,7 +43,7 @@ export async function renderPressPage(c: Context, ctx: MarketingContext): Promis
 
 	const meta = pageMeta(
 		ctx.i18n.getMessage('navigation.press.press_and_brand_assets', ctx.locale),
-		ctx.i18n.getMessage('navigation.press.download_fluxer_assets', ctx.locale),
+		ctx.i18n.getMessage('navigation.press.download_conclavis_assets', ctx.locale),
 		'website',
 	);
 	const html = renderLayout(c, ctx, meta, content);
@@ -188,10 +188,10 @@ function renderContactSection(ctx: MarketingContext): JSX.Element {
 						{ctx.i18n.getMessage('press_branding.contact.story_prompt', ctx.locale)}
 					</p>
 					<a
-						href="mailto:press@fluxer.app"
+						href="mailto:press@conclavis.app"
 						class="label inline-block rounded-xl bg-white px-8 py-4 text-[#4641D9] shadow-lg transition hover:bg-gray-100"
 					>
-						press@fluxer.app
+						press@conclavis.app
 					</a>
 					<p class="body-sm mt-6 text-white/80">
 						{ctx.i18n.getMessage('press_branding.contact.response_time', ctx.locale)}

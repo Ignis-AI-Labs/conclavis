@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createMessageID} from '@fluxer/api/src/BrandedTypes';
-import type {MessageRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {ScheduledMessagePayload} from '@fluxer/api/src/models/ScheduledMessage';
-import {ScheduledMessage} from '@fluxer/api/src/models/ScheduledMessage';
-import type {User} from '@fluxer/api/src/models/User';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import type {ScheduledMessageRepository} from '@fluxer/api/src/user/repositories/ScheduledMessageRepository';
-import {ManagedTraits} from '@fluxer/constants/src/ManagedTraits';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {recordCounter} from '@fluxer/telemetry/src/Metrics';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
-import type {WorkerJobPayload} from '@fluxer/worker/src/contracts/WorkerTypes';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createMessageID} from '@conclavis/api/src/BrandedTypes';
+import type {MessageRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {ScheduledMessagePayload} from '@conclavis/api/src/models/ScheduledMessage';
+import {ScheduledMessage} from '@conclavis/api/src/models/ScheduledMessage';
+import type {User} from '@conclavis/api/src/models/User';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import type {ScheduledMessageRepository} from '@conclavis/api/src/user/repositories/ScheduledMessageRepository';
+import {ManagedTraits} from '@conclavis/constants/src/ManagedTraits';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {recordCounter} from '@conclavis/telemetry/src/Metrics';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
+import type {WorkerJobPayload} from '@conclavis/worker/src/contracts/WorkerTypes';
 import {ms, seconds} from 'itty-time';
 import {DateTime, IANAZone} from 'luxon';
 
@@ -79,8 +79,8 @@ export class ScheduledMessageService {
 
 	async createScheduledMessage(params: ScheduleParams): Promise<ScheduledMessage> {
 		return await withBusinessSpan(
-			'fluxer.message.schedule',
-			'fluxer.messages.scheduled',
+			'conclavis.message.schedule',
+			'conclavis.messages.scheduled',
 			{
 				channel_id: params.channelId.toString(),
 				scheduled_for: params.scheduledLocalAt,
@@ -96,8 +96,8 @@ export class ScheduledMessageService {
 
 	async updateScheduledMessage(params: UpdateScheduleParams): Promise<ScheduledMessage> {
 		return await withBusinessSpan(
-			'fluxer.message.schedule.update',
-			'fluxer.messages.scheduled_updated',
+			'conclavis.message.schedule.update',
+			'conclavis.messages.scheduled_updated',
 			{
 				channel_id: params.channelId.toString(),
 				scheduled_message_id: params.scheduledMessageId.toString(),
@@ -116,7 +116,7 @@ export class ScheduledMessageService {
 	async cancelScheduledMessage(userId: UserID, scheduledMessageId: MessageID): Promise<void> {
 		await this.scheduledMessageRepository.deleteScheduledMessage(userId, scheduledMessageId);
 		recordCounter({
-			name: 'fluxer.messages.scheduled_deleted',
+			name: 'conclavis.messages.scheduled_deleted',
 			dimensions: {scheduled_message_id: scheduledMessageId.toString()},
 			value: 1,
 		});

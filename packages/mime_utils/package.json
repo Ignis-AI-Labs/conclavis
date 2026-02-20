@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/mime_utils",
+	"name": "@conclavis/mime_utils",
 	"version": "0.0.0",
 	"type": "module",
 	"main": "./src/index.tsx",

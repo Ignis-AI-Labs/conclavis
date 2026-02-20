@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {execFile} from 'node:child_process';
 import fs from 'node:fs/promises';
 import {promisify} from 'node:util';
-import type {MetricsInterface} from '@fluxer/media_proxy/src/types/Metrics';
-import type {TracingInterface} from '@fluxer/media_proxy/src/types/Tracing';
+import type {MetricsInterface} from '@conclavis/media_proxy/src/types/Metrics';
+import type {TracingInterface} from '@conclavis/media_proxy/src/types/Tracing';
 import {temporaryFile} from 'tempy';
 
 const execFileAsync = promisify(execFile);
@@ -30,7 +30,7 @@ import {
 	DEFAULT_FFPROBE_TIMEOUT_MS,
 	DEFAULT_FRAME_EXTRACTION_TIMEOUT_MS,
 	DEFAULT_THUMBNAIL_TIMEOUT_MS,
-} from '@fluxer/constants/src/Timeouts';
+} from '@conclavis/constants/src/Timeouts';
 
 export class FFmpegTimeoutError extends Error {
 	readonly operation: string;

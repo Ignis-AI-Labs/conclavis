@@ -44,7 +44,7 @@ export class KVCacheProvider { ... }
 export interface CacheLogger { ... }
 
 // KVCacheProvider.tsx – imports the type
-import type {CacheLogger} from '@fluxer/cache/src/CacheProviderTypes';
+import type {CacheLogger} from '@conclavis/cache/src/CacheProviderTypes';
 ```
 
 ---
@@ -117,10 +117,10 @@ symbol. Never re-export. Never create barrel files.
 
 ```tsx
 // Good
-import type {CacheLogger} from '@fluxer/cache/src/CacheProviderTypes';
+import type {CacheLogger} from '@conclavis/cache/src/CacheProviderTypes';
 
 // Bad – importing a type from a file that re-exports it
-import type {CacheLogger} from '@fluxer/cache/src/providers/KVCacheProvider';
+import type {CacheLogger} from '@conclavis/cache/src/providers/KVCacheProvider';
 ```
 
 When moving a type to a new home, grep for every import and update it in the same
@@ -215,11 +215,11 @@ with no blank lines or code between imports. Let biome handle ordering.
 
 ```tsx
 // Good
-import {classifyKeyType} from '@fluxer/cache/src/CacheKeyClassification';
-import {formatLockKey, generateLockToken} from '@fluxer/cache/src/CacheLockValidation';
-import type {CacheLogger} from '@fluxer/cache/src/CacheProviderTypes';
-import {safeJsonParse, serializeValue} from '@fluxer/cache/src/CacheSerialization';
-import {ICacheService} from '@fluxer/cache/src/ICacheService';
+import {classifyKeyType} from '@conclavis/cache/src/CacheKeyClassification';
+import {formatLockKey, generateLockToken} from '@conclavis/cache/src/CacheLockValidation';
+import type {CacheLogger} from '@conclavis/cache/src/CacheProviderTypes';
+import {safeJsonParse, serializeValue} from '@conclavis/cache/src/CacheSerialization';
+import {ICacheService} from '@conclavis/cache/src/ICacheService';
 ```
 
 ---
@@ -279,7 +279,7 @@ authentication, or session management, use `crypto.randomBytes()` or the shared
 const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 
 // good
-import {generateLockToken} from '@fluxer/cache/src/CacheLockValidation';
+import {generateLockToken} from '@conclavis/cache/src/CacheLockValidation';
 const token = generateLockToken();
 ```
 
@@ -314,7 +314,7 @@ const lockKey = `lock:${key}`;
 const token = crypto.randomBytes(16).toString('hex');
 
 // good — shared utilities keep mocks consistent
-import {formatLockKey, generateLockToken} from '@fluxer/cache/src/CacheLockValidation';
+import {formatLockKey, generateLockToken} from '@conclavis/cache/src/CacheLockValidation';
 const lockKey = formatLockKey(key);
 const token = generateLockToken();
 ```

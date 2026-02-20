@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Headers} from '@fluxer/constants/src/Headers';
+import {Headers} from '@conclavis/constants/src/Headers';
 import {
 	applyMiddlewareStack,
 	createDefaultErrorLogger,
 	createDefaultLogger,
 	createStandardMiddlewareStack,
-} from '@fluxer/hono/src/middleware/MiddlewareStack';
-import type {RateLimitResult, RateLimitService} from '@fluxer/hono/src/middleware/RateLimit';
-import {REQUEST_ID_KEY} from '@fluxer/hono/src/middleware/RequestId';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
+} from '@conclavis/hono/src/middleware/MiddlewareStack';
+import type {RateLimitResult, RateLimitService} from '@conclavis/hono/src/middleware/RateLimit';
+import {REQUEST_ID_KEY} from '@conclavis/hono/src/middleware/RequestId';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
 import type {Context} from 'hono';
 import {Hono} from 'hono';
 import {describe, expect, test, vi} from 'vitest';

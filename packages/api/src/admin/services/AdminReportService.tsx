@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import type {ChannelID, GuildID, ReportID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createReportID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {makeAttachmentCdnKey} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {MessageAttachment} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {createRequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {IARMessageContext, IARSubmission} from '@fluxer/api/src/report/IReportRepository';
-import type {ReportService} from '@fluxer/api/src/report/ReportService';
-import {getReportSearchService} from '@fluxer/api/src/SearchFactory';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import type {SearchReportsRequest} from '@fluxer/schema/src/domains/admin/AdminSchemas';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import type {ChannelID, GuildID, ReportID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createReportID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {makeAttachmentCdnKey} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {MessageAttachment} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {createRequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {IARMessageContext, IARSubmission} from '@conclavis/api/src/report/IReportRepository';
+import type {ReportService} from '@conclavis/api/src/report/ReportService';
+import {getReportSearchService} from '@conclavis/api/src/SearchFactory';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import type {SearchReportsRequest} from '@conclavis/schema/src/domains/admin/AdminSchemas';
 import {seconds} from 'itty-time';
 
 interface AdminReportServiceDeps {

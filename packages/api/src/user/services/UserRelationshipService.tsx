@@ -1,51 +1,51 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Relationship} from '@fluxer/api/src/models/Relationship';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserRelationshipRepository} from '@fluxer/api/src/user/repositories/IUserRelationshipRepository';
-import {getCachedUserPartialResponse} from '@fluxer/api/src/user/UserCacheHelpers';
-import {mapRelationshipToResponse} from '@fluxer/api/src/user/UserMappers';
-import type {UserPermissionUtils} from '@fluxer/api/src/utils/UserPermissionUtils';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_RELATIONSHIPS} from '@fluxer/constants/src/LimitConstants';
-import {RelationshipTypes, UserFlags} from '@fluxer/constants/src/UserConstants';
-import {BotsCannotSendFriendRequestsError} from '@fluxer/errors/src/domains/oauth/BotsCannotSendFriendRequestsError';
-import {AlreadyFriendsError} from '@fluxer/errors/src/domains/user/AlreadyFriendsError';
-import {CannotSendFriendRequestToBlockedUserError} from '@fluxer/errors/src/domains/user/CannotSendFriendRequestToBlockedUserError';
-import {CannotSendFriendRequestToSelfError} from '@fluxer/errors/src/domains/user/CannotSendFriendRequestToSelfError';
-import {FriendRequestBlockedError} from '@fluxer/errors/src/domains/user/FriendRequestBlockedError';
-import {InvalidDiscriminatorError} from '@fluxer/errors/src/domains/user/InvalidDiscriminatorError';
-import {MaxRelationshipsError} from '@fluxer/errors/src/domains/user/MaxRelationshipsError';
-import {NoUsersWithFluxertagError} from '@fluxer/errors/src/domains/user/NoUsersWithFluxertagError';
-import {UnclaimedAccountCannotAcceptFriendRequestsError} from '@fluxer/errors/src/domains/user/UnclaimedAccountCannotAcceptFriendRequestsError';
-import {UnclaimedAccountCannotSendFriendRequestsError} from '@fluxer/errors/src/domains/user/UnclaimedAccountCannotSendFriendRequestsError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {FriendRequestByTagRequest} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Relationship} from '@conclavis/api/src/models/Relationship';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserRelationshipRepository} from '@conclavis/api/src/user/repositories/IUserRelationshipRepository';
+import {getCachedUserPartialResponse} from '@conclavis/api/src/user/UserCacheHelpers';
+import {mapRelationshipToResponse} from '@conclavis/api/src/user/UserMappers';
+import type {UserPermissionUtils} from '@conclavis/api/src/utils/UserPermissionUtils';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_RELATIONSHIPS} from '@conclavis/constants/src/LimitConstants';
+import {RelationshipTypes, UserFlags} from '@conclavis/constants/src/UserConstants';
+import {BotsCannotSendFriendRequestsError} from '@conclavis/errors/src/domains/oauth/BotsCannotSendFriendRequestsError';
+import {AlreadyFriendsError} from '@conclavis/errors/src/domains/user/AlreadyFriendsError';
+import {CannotSendFriendRequestToBlockedUserError} from '@conclavis/errors/src/domains/user/CannotSendFriendRequestToBlockedUserError';
+import {CannotSendFriendRequestToSelfError} from '@conclavis/errors/src/domains/user/CannotSendFriendRequestToSelfError';
+import {FriendRequestBlockedError} from '@conclavis/errors/src/domains/user/FriendRequestBlockedError';
+import {InvalidDiscriminatorError} from '@conclavis/errors/src/domains/user/InvalidDiscriminatorError';
+import {MaxRelationshipsError} from '@conclavis/errors/src/domains/user/MaxRelationshipsError';
+import {NoUsersWithConclavistagError} from '@conclavis/errors/src/domains/user/NoUsersWithConclavistagError';
+import {UnclaimedAccountCannotAcceptFriendRequestsError} from '@conclavis/errors/src/domains/user/UnclaimedAccountCannotAcceptFriendRequestsError';
+import {UnclaimedAccountCannotSendFriendRequestsError} from '@conclavis/errors/src/domains/user/UnclaimedAccountCannotSendFriendRequestsError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {FriendRequestByTagRequest} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
 
 export class UserRelationshipService {
 	constructor(
@@ -78,7 +78,7 @@ export class UserRelationshipService {
 		}
 		const targetUser = await this.userAccountRepository.findByUsernameDiscriminator(username, discrimValue);
 		if (!targetUser) {
-			throw new NoUsersWithFluxertagError();
+			throw new NoUsersWithConclavistagError();
 		}
 		if (this.isDeletedUser(targetUser)) {
 			throw new FriendRequestBlockedError();

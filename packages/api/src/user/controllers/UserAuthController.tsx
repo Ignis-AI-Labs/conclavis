@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {requireSudoMode} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {DefaultUserOnly, LoginRequired, LoginRequiredAllowSuspicious} from '@fluxer/api/src/middleware/AuthMiddleware';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {SudoModeMiddleware} from '@fluxer/api/src/middleware/SudoModeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoApp} from '@fluxer/api/src/types/HonoEnv';
-import {Validator} from '@fluxer/api/src/Validator';
+import {requireSudoMode} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {DefaultUserOnly, LoginRequired, LoginRequiredAllowSuspicious} from '@conclavis/api/src/middleware/AuthMiddleware';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {SudoModeMiddleware} from '@conclavis/api/src/middleware/SudoModeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoApp} from '@conclavis/api/src/types/HonoEnv';
+import {Validator} from '@conclavis/api/src/Validator';
 import {
 	DisableTotpRequest,
 	EnableMfaTotpRequest,
@@ -40,8 +40,8 @@ import {
 	WebAuthnCredentialListResponse,
 	WebAuthnCredentialUpdateRequest,
 	WebAuthnRegisterRequest,
-} from '@fluxer/schema/src/domains/auth/AuthSchemas';
-import {CredentialIdParam} from '@fluxer/schema/src/domains/common/CommonParamSchemas';
+} from '@conclavis/schema/src/domains/auth/AuthSchemas';
+import {CredentialIdParam} from '@conclavis/schema/src/domains/common/CommonParamSchemas';
 
 export function UserAuthController(app: HonoApp) {
 	app.post(

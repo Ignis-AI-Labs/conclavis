@@ -1,25 +1,25 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AttachmentDecayRepository} from '@fluxer/api/src/attachment/AttachmentDecayRepository';
-import {AttachmentDecayService} from '@fluxer/api/src/attachment/AttachmentDecayService';
-import type {IpAuthorizationTicketCache} from '@fluxer/api/src/auth/services/AuthLoginService';
+import {AttachmentDecayRepository} from '@conclavis/api/src/attachment/AttachmentDecayRepository';
+import {AttachmentDecayService} from '@conclavis/api/src/attachment/AttachmentDecayService';
+import type {IpAuthorizationTicketCache} from '@conclavis/api/src/auth/services/AuthLoginService';
 import {
 	createApplicationID,
 	createAttachmentID,
@@ -29,12 +29,12 @@ import {
 	createUserID,
 	type MessageID,
 	type UserID,
-} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {ChannelRepository} from '@fluxer/api/src/channel/ChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import {BatchBuilder, defineTable, deleteOneOrMany, fetchMany, fetchOne} from '@fluxer/api/src/database/Cassandra';
-import type {ChannelRow} from '@fluxer/api/src/database/types/ChannelTypes';
+} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {ChannelRepository} from '@conclavis/api/src/channel/ChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import {BatchBuilder, defineTable, deleteOneOrMany, fetchMany, fetchOne} from '@conclavis/api/src/database/Cassandra';
+import type {ChannelRow} from '@conclavis/api/src/database/types/ChannelTypes';
 import {
 	CHANNEL_EMPTY_BUCKET_COLUMNS,
 	CHANNEL_MESSAGE_BUCKET_COLUMNS,
@@ -46,65 +46,65 @@ import {
 	MESSAGE_COLUMNS,
 	type MessageByAuthorRow,
 	type MessageRow,
-} from '@fluxer/api/src/database/types/MessageTypes';
-import {GuildRepository} from '@fluxer/api/src/guild/repositories/GuildRepository';
-import {KVAccountDeletionQueueService} from '@fluxer/api/src/infrastructure/KVAccountDeletionQueueService';
-import {KVActivityTracker} from '@fluxer/api/src/infrastructure/KVActivityTracker';
-import {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {StorageService} from '@fluxer/api/src/infrastructure/StorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {requireOAuth2Scope} from '@fluxer/api/src/middleware/OAuth2ScopeMiddleware';
-import {getKVClient} from '@fluxer/api/src/middleware/ServiceRegistry';
-import {OAuth2TokenRepository} from '@fluxer/api/src/oauth/repositories/OAuth2TokenRepository';
-import {IpAuthorizationTokens, OAuth2AccessTokensByUser} from '@fluxer/api/src/Tables';
-import {resetTestHarnessState} from '@fluxer/api/src/test/TestHarnessReset';
-import type {GuildManagedTraitService} from '@fluxer/api/src/traits/GuildManagedTraitService';
-import type {HonoApp, HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {AuthSessionRepository} from '@fluxer/api/src/user/repositories/auth/AuthSessionRepository';
-import {ScheduledMessageRepository} from '@fluxer/api/src/user/repositories/ScheduledMessageRepository';
-import {UserChannelRepository} from '@fluxer/api/src/user/repositories/UserChannelRepository';
-import {UserRepository} from '@fluxer/api/src/user/repositories/UserRepository';
-import {processUserDeletion} from '@fluxer/api/src/user/services/UserDeletionService';
-import {UserHarvestRepository} from '@fluxer/api/src/user/UserHarvestRepository';
-import {getExpiryBucket} from '@fluxer/api/src/utils/AttachmentDecay';
-import {areFeatureSetsEqual} from '@fluxer/api/src/utils/featureUtils';
-import {ScheduledMessageExecutor} from '@fluxer/api/src/worker/executors/ScheduledMessageExecutor';
-import {processExpiredAttachments} from '@fluxer/api/src/worker/tasks/ExpireAttachments';
-import {processInactivityDeletionsCore} from '@fluxer/api/src/worker/tasks/ProcessInactivityDeletions';
-import {setWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {initializeWorkerDependencies} from '@fluxer/api/src/worker/WorkerDependencies';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import {MAX_GUILD_MEMBERS_VERY_LARGE_GUILD} from '@fluxer/constants/src/LimitConstants';
-import {isManagedTrait} from '@fluxer/constants/src/ManagedTraits';
-import {SuspiciousActivityFlags, UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import type {ITestEmailService, SentEmailRecord} from '@fluxer/email/src/ITestEmailService';
-import {EmailServiceNotTestableError} from '@fluxer/errors/src/domains/auth/EmailServiceNotTestableError';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {AclsMustBeNonEmptyError} from '@fluxer/errors/src/domains/core/AclsMustBeNonEmptyError';
-import {DeletionFailedError} from '@fluxer/errors/src/domains/core/DeletionFailedError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {InvalidAclsFormatError} from '@fluxer/errors/src/domains/core/InvalidAclsFormatError';
-import {InvalidFlagsFormatError} from '@fluxer/errors/src/domains/core/InvalidFlagsFormatError';
-import {InvalidSuspiciousFlagsFormatError} from '@fluxer/errors/src/domains/core/InvalidSuspiciousFlagsFormatError';
-import {InvalidSystemFlagError} from '@fluxer/errors/src/domains/core/InvalidSystemFlagError';
-import {InvalidTimestampError} from '@fluxer/errors/src/domains/core/InvalidTimestampError';
-import {NoPendingDeletionError} from '@fluxer/errors/src/domains/core/NoPendingDeletionError';
-import {ProcessingFailedError} from '@fluxer/errors/src/domains/core/ProcessingFailedError';
-import {TestHarnessDisabledError} from '@fluxer/errors/src/domains/core/TestHarnessDisabledError';
-import {TestHarnessForbiddenError} from '@fluxer/errors/src/domains/core/TestHarnessForbiddenError';
-import {UnknownSuspiciousFlagError} from '@fluxer/errors/src/domains/core/UnknownSuspiciousFlagError';
-import {UpdateFailedError} from '@fluxer/errors/src/domains/core/UpdateFailedError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {UnknownGuildMemberError} from '@fluxer/errors/src/domains/guild/UnknownGuildMemberError';
-import {UnknownHarvestError} from '@fluxer/errors/src/domains/moderation/UnknownHarvestError';
-import {InvalidBotFlagError} from '@fluxer/errors/src/domains/oauth/InvalidBotFlagError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import {UnknownUserFlagError} from '@fluxer/errors/src/domains/user/UnknownUserFlagError';
-import {RpcRequest} from '@fluxer/schema/src/domains/rpc/RpcSchemas';
-import {createSnowflakeFromTimestamp, snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import * as BucketUtils from '@fluxer/snowflake/src/SnowflakeBuckets';
+} from '@conclavis/api/src/database/types/MessageTypes';
+import {GuildRepository} from '@conclavis/api/src/guild/repositories/GuildRepository';
+import {KVAccountDeletionQueueService} from '@conclavis/api/src/infrastructure/KVAccountDeletionQueueService';
+import {KVActivityTracker} from '@conclavis/api/src/infrastructure/KVActivityTracker';
+import {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {StorageService} from '@conclavis/api/src/infrastructure/StorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {requireOAuth2Scope} from '@conclavis/api/src/middleware/OAuth2ScopeMiddleware';
+import {getKVClient} from '@conclavis/api/src/middleware/ServiceRegistry';
+import {OAuth2TokenRepository} from '@conclavis/api/src/oauth/repositories/OAuth2TokenRepository';
+import {IpAuthorizationTokens, OAuth2AccessTokensByUser} from '@conclavis/api/src/Tables';
+import {resetTestHarnessState} from '@conclavis/api/src/test/TestHarnessReset';
+import type {GuildManagedTraitService} from '@conclavis/api/src/traits/GuildManagedTraitService';
+import type {HonoApp, HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {AuthSessionRepository} from '@conclavis/api/src/user/repositories/auth/AuthSessionRepository';
+import {ScheduledMessageRepository} from '@conclavis/api/src/user/repositories/ScheduledMessageRepository';
+import {UserChannelRepository} from '@conclavis/api/src/user/repositories/UserChannelRepository';
+import {UserRepository} from '@conclavis/api/src/user/repositories/UserRepository';
+import {processUserDeletion} from '@conclavis/api/src/user/services/UserDeletionService';
+import {UserHarvestRepository} from '@conclavis/api/src/user/UserHarvestRepository';
+import {getExpiryBucket} from '@conclavis/api/src/utils/AttachmentDecay';
+import {areFeatureSetsEqual} from '@conclavis/api/src/utils/featureUtils';
+import {ScheduledMessageExecutor} from '@conclavis/api/src/worker/executors/ScheduledMessageExecutor';
+import {processExpiredAttachments} from '@conclavis/api/src/worker/tasks/ExpireAttachments';
+import {processInactivityDeletionsCore} from '@conclavis/api/src/worker/tasks/ProcessInactivityDeletions';
+import {setWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {initializeWorkerDependencies} from '@conclavis/api/src/worker/WorkerDependencies';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import {MAX_GUILD_MEMBERS_VERY_LARGE_GUILD} from '@conclavis/constants/src/LimitConstants';
+import {isManagedTrait} from '@conclavis/constants/src/ManagedTraits';
+import {SuspiciousActivityFlags, UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import type {ITestEmailService, SentEmailRecord} from '@conclavis/email/src/ITestEmailService';
+import {EmailServiceNotTestableError} from '@conclavis/errors/src/domains/auth/EmailServiceNotTestableError';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {AclsMustBeNonEmptyError} from '@conclavis/errors/src/domains/core/AclsMustBeNonEmptyError';
+import {DeletionFailedError} from '@conclavis/errors/src/domains/core/DeletionFailedError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {InvalidAclsFormatError} from '@conclavis/errors/src/domains/core/InvalidAclsFormatError';
+import {InvalidFlagsFormatError} from '@conclavis/errors/src/domains/core/InvalidFlagsFormatError';
+import {InvalidSuspiciousFlagsFormatError} from '@conclavis/errors/src/domains/core/InvalidSuspiciousFlagsFormatError';
+import {InvalidSystemFlagError} from '@conclavis/errors/src/domains/core/InvalidSystemFlagError';
+import {InvalidTimestampError} from '@conclavis/errors/src/domains/core/InvalidTimestampError';
+import {NoPendingDeletionError} from '@conclavis/errors/src/domains/core/NoPendingDeletionError';
+import {ProcessingFailedError} from '@conclavis/errors/src/domains/core/ProcessingFailedError';
+import {TestHarnessDisabledError} from '@conclavis/errors/src/domains/core/TestHarnessDisabledError';
+import {TestHarnessForbiddenError} from '@conclavis/errors/src/domains/core/TestHarnessForbiddenError';
+import {UnknownSuspiciousFlagError} from '@conclavis/errors/src/domains/core/UnknownSuspiciousFlagError';
+import {UpdateFailedError} from '@conclavis/errors/src/domains/core/UpdateFailedError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {UnknownGuildMemberError} from '@conclavis/errors/src/domains/guild/UnknownGuildMemberError';
+import {UnknownHarvestError} from '@conclavis/errors/src/domains/moderation/UnknownHarvestError';
+import {InvalidBotFlagError} from '@conclavis/errors/src/domains/oauth/InvalidBotFlagError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import {UnknownUserFlagError} from '@conclavis/errors/src/domains/user/UnknownUserFlagError';
+import {RpcRequest} from '@conclavis/schema/src/domains/rpc/RpcSchemas';
+import {createSnowflakeFromTimestamp, snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
+import * as BucketUtils from '@conclavis/snowflake/src/SnowflakeBuckets';
 import type {Context} from 'hono';
 import {seconds} from 'itty-time';
 
@@ -2775,7 +2775,7 @@ export function TestHarnessController(app: HonoApp) {
 			return ctx.json({error: 'Channel not found'}, 404);
 		}
 
-		const {getMessageSearchService} = await import('@fluxer/api/src/SearchFactory');
+		const {getMessageSearchService} = await import('@conclavis/api/src/SearchFactory');
 		const searchService = getMessageSearchService();
 		let messagesIndexed = 0;
 
@@ -2845,7 +2845,7 @@ export function TestHarnessController(app: HonoApp) {
 			return ctx.json({error: 'Guild not found'}, 404);
 		}
 
-		const {getGuildMemberSearchService} = await import('@fluxer/api/src/SearchFactory');
+		const {getGuildMemberSearchService} = await import('@conclavis/api/src/SearchFactory');
 		const searchService = getGuildMemberSearchService();
 		let membersIndexed = 0;
 

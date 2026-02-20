@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {EmojiID, GuildID, StickerID} from '@fluxer/api/src/BrandedTypes';
+import type {EmojiID, GuildID, StickerID} from '@conclavis/api/src/BrandedTypes';
 import {
 	BatchBuilder,
 	buildPatchFromData,
 	executeVersionedUpdate,
 	fetchMany,
 	fetchOne,
-} from '@fluxer/api/src/database/Cassandra';
+} from '@conclavis/api/src/database/Cassandra';
 import {
 	GUILD_EMOJI_COLUMNS,
 	GUILD_STICKER_COLUMNS,
 	type GuildEmojiRow,
 	type GuildStickerRow,
-} from '@fluxer/api/src/database/types/GuildTypes';
-import {IGuildContentRepository} from '@fluxer/api/src/guild/repositories/IGuildContentRepository';
-import {GuildEmoji} from '@fluxer/api/src/models/GuildEmoji';
-import {GuildSticker} from '@fluxer/api/src/models/GuildSticker';
-import {GuildEmojis, GuildEmojisByEmojiId, GuildStickers, GuildStickersByStickerId} from '@fluxer/api/src/Tables';
+} from '@conclavis/api/src/database/types/GuildTypes';
+import {IGuildContentRepository} from '@conclavis/api/src/guild/repositories/IGuildContentRepository';
+import {GuildEmoji} from '@conclavis/api/src/models/GuildEmoji';
+import {GuildSticker} from '@conclavis/api/src/models/GuildSticker';
+import {GuildEmojis, GuildEmojisByEmojiId, GuildStickers, GuildStickersByStickerId} from '@conclavis/api/src/Tables';
 
 const FETCH_GUILD_EMOJIS_BY_GUILD_ID_QUERY = GuildEmojis.selectCql({
 	where: GuildEmojis.where.eq('guild_id'),

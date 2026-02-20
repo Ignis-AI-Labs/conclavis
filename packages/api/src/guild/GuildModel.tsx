@@ -1,42 +1,42 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {mapGuildFeatures} from '@fluxer/api/src/guild/GuildFeatureUtils';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import type {GuildBan} from '@fluxer/api/src/models/GuildBan';
-import type {GuildEmoji} from '@fluxer/api/src/models/GuildEmoji';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {GuildRole} from '@fluxer/api/src/models/GuildRole';
-import type {GuildSticker} from '@fluxer/api/src/models/GuildSticker';
-import {getCachedUserPartialResponse, getCachedUserPartialResponses} from '@fluxer/api/src/user/UserCacheHelpers';
+import {mapGuildFeatures} from '@conclavis/api/src/guild/GuildFeatureUtils';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import type {GuildBan} from '@conclavis/api/src/models/GuildBan';
+import type {GuildEmoji} from '@conclavis/api/src/models/GuildEmoji';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {GuildRole} from '@conclavis/api/src/models/GuildRole';
+import type {GuildSticker} from '@conclavis/api/src/models/GuildSticker';
+import {getCachedUserPartialResponse, getCachedUserPartialResponses} from '@conclavis/api/src/user/UserCacheHelpers';
 import type {
 	GuildEmojiResponse,
 	GuildEmojiWithUserResponse,
 	GuildStickerResponse,
 	GuildStickerWithUserResponse,
-} from '@fluxer/schema/src/domains/guild/GuildEmojiSchemas';
-import type {GuildBanResponse, GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildPartialResponse, GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import type {GuildRoleResponse} from '@fluxer/schema/src/domains/guild/GuildRoleSchemas';
-import type {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildEmojiSchemas';
+import type {GuildBanResponse, GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildPartialResponse, GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import type {GuildRoleResponse} from '@conclavis/schema/src/domains/guild/GuildRoleSchemas';
+import type {UserPartialResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
 import type {z} from 'zod';
 
 export function mapGuildToPartialResponse(guild: Guild): z.infer<typeof GuildPartialResponse> {

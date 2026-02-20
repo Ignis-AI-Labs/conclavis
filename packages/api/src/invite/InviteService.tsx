@@ -1,60 +1,60 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, InviteCode, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createInviteCode, vanityCodeToInviteCode} from '@fluxer/api/src/BrandedTypes';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IInviteRepository} from '@fluxer/api/src/invite/IInviteRepository';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import {Invite} from '@fluxer/api/src/models/Invite';
-import type {PackRepository, PackType} from '@fluxer/api/src/pack/PackRepository';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import * as RandomUtils from '@fluxer/api/src/utils/RandomUtils';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {ChannelTypes, InviteTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildFeatures, GuildOperations, JoinSourceTypes} from '@fluxer/constants/src/GuildConstants';
-import {MAX_GUILD_INVITES} from '@fluxer/constants/src/LimitConstants';
-import {UnclaimedAccountCannotJoinGroupDmsError} from '@fluxer/errors/src/domains/channel/UnclaimedAccountCannotJoinGroupDmsError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {MaxGuildInvitesError} from '@fluxer/errors/src/domains/guild/MaxGuildInvitesError';
-import {InvitesDisabledError} from '@fluxer/errors/src/domains/invite/InvitesDisabledError';
-import {TemporaryInviteRequiresPresenceError} from '@fluxer/errors/src/domains/invite/TemporaryInviteRequiresPresenceError';
-import {UnknownInviteError} from '@fluxer/errors/src/domains/invite/UnknownInviteError';
-import {PackAccessDeniedError} from '@fluxer/errors/src/domains/pack/PackAccessDeniedError';
-import {UnknownPackError} from '@fluxer/errors/src/domains/pack/UnknownPackError';
+import type {ChannelID, GuildID, InviteCode, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createInviteCode, vanityCodeToInviteCode} from '@conclavis/api/src/BrandedTypes';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IInviteRepository} from '@conclavis/api/src/invite/IInviteRepository';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import {Invite} from '@conclavis/api/src/models/Invite';
+import type {PackRepository, PackType} from '@conclavis/api/src/pack/PackRepository';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import * as RandomUtils from '@conclavis/api/src/utils/RandomUtils';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {ChannelTypes, InviteTypes, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildFeatures, GuildOperations, JoinSourceTypes} from '@conclavis/constants/src/GuildConstants';
+import {MAX_GUILD_INVITES} from '@conclavis/constants/src/LimitConstants';
+import {UnclaimedAccountCannotJoinGroupDmsError} from '@conclavis/errors/src/domains/channel/UnclaimedAccountCannotJoinGroupDmsError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {MaxGuildInvitesError} from '@conclavis/errors/src/domains/guild/MaxGuildInvitesError';
+import {InvitesDisabledError} from '@conclavis/errors/src/domains/invite/InvitesDisabledError';
+import {TemporaryInviteRequiresPresenceError} from '@conclavis/errors/src/domains/invite/TemporaryInviteRequiresPresenceError';
+import {UnknownInviteError} from '@conclavis/errors/src/domains/invite/UnknownInviteError';
+import {PackAccessDeniedError} from '@conclavis/errors/src/domains/pack/PackAccessDeniedError';
+import {UnknownPackError} from '@conclavis/errors/src/domains/pack/UnknownPackError';
 import type {
 	GroupDmInviteMetadataResponse,
 	GuildInviteMetadataResponse,
 	PackInviteMetadataResponse,
-} from '@fluxer/schema/src/domains/invite/InviteSchemas';
+} from '@conclavis/schema/src/domains/invite/InviteSchemas';
 
 interface GetChannelInvitesParams {
 	userId: UserID;
@@ -346,7 +346,7 @@ export class InviteService {
 	}
 
 	async acceptInvite({userId, inviteCode, requestCache}: AcceptInviteParams): Promise<Invite> {
-		return await withBusinessSpan('fluxer.guild.join', 'fluxer.guilds.joined', {}, () =>
+		return await withBusinessSpan('conclavis.guild.join', 'conclavis.guilds.joined', {}, () =>
 			this.performAcceptInvite({userId, inviteCode, requestCache}),
 		);
 	}

@@ -1,80 +1,80 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {SudoVerificationResult} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import type {ChannelID, GuildID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {IConnectionRepository} from '@fluxer/api/src/connection/IConnectionRepository';
-import type {UserConnectionRow} from '@fluxer/api/src/database/types/ConnectionTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {KVAccountDeletionQueueService} from '@fluxer/api/src/infrastructure/KVAccountDeletionQueueService';
-import type {KVBulkMessageDeletionQueueService} from '@fluxer/api/src/infrastructure/KVBulkMessageDeletionQueueService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {MfaBackupCode} from '@fluxer/api/src/models/MfaBackupCode';
-import type {PushSubscription} from '@fluxer/api/src/models/PushSubscription';
-import type {Relationship} from '@fluxer/api/src/models/Relationship';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {BotMfaMirrorService} from '@fluxer/api/src/oauth/BotMfaMirrorService';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserAuthRepository} from '@fluxer/api/src/user/repositories/IUserAuthRepository';
-import type {IUserChannelRepository} from '@fluxer/api/src/user/repositories/IUserChannelRepository';
-import type {IUserContentRepository} from '@fluxer/api/src/user/repositories/IUserContentRepository';
-import type {IUserRelationshipRepository} from '@fluxer/api/src/user/repositories/IUserRelationshipRepository';
-import type {IUserSettingsRepository} from '@fluxer/api/src/user/repositories/IUserSettingsRepository';
-import {UserAccountService} from '@fluxer/api/src/user/services/UserAccountService';
-import {UserAuthService} from '@fluxer/api/src/user/services/UserAuthService';
-import {UserChannelService} from '@fluxer/api/src/user/services/UserChannelService';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import type {SavedMessageEntry} from '@fluxer/api/src/user/services/UserContentService';
-import {UserContentService} from '@fluxer/api/src/user/services/UserContentService';
-import {UserRelationshipService} from '@fluxer/api/src/user/services/UserRelationshipService';
-import type {UserHarvestResponse} from '@fluxer/api/src/user/UserHarvestModel';
-import type {UserPermissionUtils} from '@fluxer/api/src/utils/UserPermissionUtils';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {SudoVerificationResult} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import type {ChannelID, GuildID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {IConnectionRepository} from '@conclavis/api/src/connection/IConnectionRepository';
+import type {UserConnectionRow} from '@conclavis/api/src/database/types/ConnectionTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {KVAccountDeletionQueueService} from '@conclavis/api/src/infrastructure/KVAccountDeletionQueueService';
+import type {KVBulkMessageDeletionQueueService} from '@conclavis/api/src/infrastructure/KVBulkMessageDeletionQueueService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {MfaBackupCode} from '@conclavis/api/src/models/MfaBackupCode';
+import type {PushSubscription} from '@conclavis/api/src/models/PushSubscription';
+import type {Relationship} from '@conclavis/api/src/models/Relationship';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {BotMfaMirrorService} from '@conclavis/api/src/oauth/BotMfaMirrorService';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserAuthRepository} from '@conclavis/api/src/user/repositories/IUserAuthRepository';
+import type {IUserChannelRepository} from '@conclavis/api/src/user/repositories/IUserChannelRepository';
+import type {IUserContentRepository} from '@conclavis/api/src/user/repositories/IUserContentRepository';
+import type {IUserRelationshipRepository} from '@conclavis/api/src/user/repositories/IUserRelationshipRepository';
+import type {IUserSettingsRepository} from '@conclavis/api/src/user/repositories/IUserSettingsRepository';
+import {UserAccountService} from '@conclavis/api/src/user/services/UserAccountService';
+import {UserAuthService} from '@conclavis/api/src/user/services/UserAuthService';
+import {UserChannelService} from '@conclavis/api/src/user/services/UserChannelService';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import type {SavedMessageEntry} from '@conclavis/api/src/user/services/UserContentService';
+import {UserContentService} from '@conclavis/api/src/user/services/UserContentService';
+import {UserRelationshipService} from '@conclavis/api/src/user/services/UserRelationshipService';
+import type {UserHarvestResponse} from '@conclavis/api/src/user/UserHarvestModel';
+import type {UserPermissionUtils} from '@conclavis/api/src/utils/UserPermissionUtils';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
 import type {
 	CreatePrivateChannelRequest,
 	FriendRequestByTagRequest,
 	UserGuildSettingsUpdateRequest,
 	UserSettingsUpdateRequest,
 	UserUpdateRequest,
-} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 interface UpdateUserParams {
 	user: User;

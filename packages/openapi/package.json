@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/openapi",
+	"name": "@conclavis/openapi",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -12,7 +12,7 @@
 		"validate": "tsx src/scripts/GenerateSpec.tsx --validate-only"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
+		"@conclavis/constants": "workspace:*",
 		"ts-morph": "catalog:",
 		"zod": "catalog:"
 	},

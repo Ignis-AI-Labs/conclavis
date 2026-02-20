@@ -1,25 +1,25 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {FLUXER_EPOCH as FLUXER_EPOCH_NUMBER} from '@fluxer/constants/src/Core';
+import {CONCLAVIS_EPOCH as CONCLAVIS_EPOCH_NUMBER} from '@conclavis/constants/src/Core';
 
-export const FLUXER_EPOCH = BigInt(FLUXER_EPOCH_NUMBER);
+export const CONCLAVIS_EPOCH = BigInt(CONCLAVIS_EPOCH_NUMBER);
 
 export const WORKER_ID_BITS = 10n;
 export const SEQUENCE_BITS = 12n;
@@ -112,17 +112,17 @@ function assertValidSequence(sequence: number): bigint {
 
 function toRelativeTimestamp(timestamp: number | bigint): bigint {
 	const timestampBigInt = BigInt(timestamp);
-	const relativeTimestamp = timestampBigInt - FLUXER_EPOCH;
+	const relativeTimestamp = timestampBigInt - CONCLAVIS_EPOCH;
 
 	if (relativeTimestamp < 0n) {
-		throw new Error('Timestamp must be on or after the Fluxer epoch');
+		throw new Error('Timestamp must be on or after the Conclavis epoch');
 	}
 
 	return relativeTimestamp;
 }
 
 function toEpochTimestamp(relativeTimestamp: bigint): bigint {
-	return relativeTimestamp + FLUXER_EPOCH;
+	return relativeTimestamp + CONCLAVIS_EPOCH;
 }
 
 function toSnowflakeBitParts(snowflake: bigint): SnowflakeBitParts {
@@ -138,7 +138,7 @@ function createSnowflakeBigInt(relativeTimestamp: bigint, workerId: bigint, sequ
 }
 
 function getTimestampFromNow(now: () => number): bigint {
-	return BigInt(now()) - FLUXER_EPOCH;
+	return BigInt(now()) - CONCLAVIS_EPOCH;
 }
 
 export class SnowflakeGenerator {
@@ -251,7 +251,7 @@ export function isValidSnowflake(value: unknown): value is bigint {
 	const timestamp = toEpochTimestamp(bitParts.relativeTimestamp);
 	const timestampNumber = Number(timestamp);
 
-	if (timestampNumber < Number(FLUXER_EPOCH)) {
+	if (timestampNumber < Number(CONCLAVIS_EPOCH)) {
 		return false;
 	}
 

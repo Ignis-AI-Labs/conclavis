@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {requireSudoMode} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {createGuildID} from '@fluxer/api/src/BrandedTypes';
-import {DefaultUserOnly, LoginRequired} from '@fluxer/api/src/middleware/AuthMiddleware';
-import {requireOAuth2ScopeForBearer} from '@fluxer/api/src/middleware/OAuth2ScopeMiddleware';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {SudoModeMiddleware} from '@fluxer/api/src/middleware/SudoModeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoApp} from '@fluxer/api/src/types/HonoEnv';
-import {Validator} from '@fluxer/api/src/Validator';
-import {EnabledToggleRequest, GuildIdParam} from '@fluxer/schema/src/domains/common/CommonParamSchemas';
+import {requireSudoMode} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {createGuildID} from '@conclavis/api/src/BrandedTypes';
+import {DefaultUserOnly, LoginRequired} from '@conclavis/api/src/middleware/AuthMiddleware';
+import {requireOAuth2ScopeForBearer} from '@conclavis/api/src/middleware/OAuth2ScopeMiddleware';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {SudoModeMiddleware} from '@conclavis/api/src/middleware/SudoModeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoApp} from '@conclavis/api/src/types/HonoEnv';
+import {Validator} from '@conclavis/api/src/Validator';
+import {EnabledToggleRequest, GuildIdParam} from '@conclavis/schema/src/domains/common/CommonParamSchemas';
 import {
 	GuildCreateRequest,
 	GuildDeleteRequest,
@@ -35,8 +35,8 @@ import {
 	GuildUpdateRequest,
 	GuildVanityURLUpdateRequest,
 	GuildVanityURLUpdateResponse,
-} from '@fluxer/schema/src/domains/guild/GuildRequestSchemas';
-import {GuildResponse, GuildVanityURLResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildRequestSchemas';
+import {GuildResponse, GuildVanityURLResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 import {z} from 'zod';
 
 export function GuildBaseController(app: HonoApp) {

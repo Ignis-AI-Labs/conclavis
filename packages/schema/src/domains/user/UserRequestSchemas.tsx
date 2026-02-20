@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AVATAR_MAX_SIZE} from '@fluxer/constants/src/LimitConstants';
-import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
+import {AVATAR_MAX_SIZE} from '@conclavis/constants/src/LimitConstants';
+import {StatusTypes} from '@conclavis/constants/src/StatusConstants';
 import {
 	DEFAULT_GUILD_FOLDER_ICON,
 	FriendSourceFlags,
@@ -31,13 +31,13 @@ import {
 	IncomingCallFlags,
 	IncomingCallFlagsDescriptions,
 	ThemeTypes,
-} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {SudoVerificationSchema} from '@fluxer/schema/src/domains/auth/AuthSchemas';
-import {isValidSingleUnicodeEmoji} from '@fluxer/schema/src/primitives/EmojiValidators';
-import {createBase64StringType} from '@fluxer/schema/src/primitives/FileValidators';
-import {LocaleSchema} from '@fluxer/schema/src/primitives/LocaleSchema';
-import {createQueryIntegerType, DateTimeType, QueryBooleanType} from '@fluxer/schema/src/primitives/QueryValidators';
+} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {SudoVerificationSchema} from '@conclavis/schema/src/domains/auth/AuthSchemas';
+import {isValidSingleUnicodeEmoji} from '@conclavis/schema/src/primitives/EmojiValidators';
+import {createBase64StringType} from '@conclavis/schema/src/primitives/FileValidators';
+import {LocaleSchema} from '@conclavis/schema/src/primitives/LocaleSchema';
+import {createQueryIntegerType, DateTimeType, QueryBooleanType} from '@conclavis/schema/src/primitives/QueryValidators';
 import {
 	ColorType,
 	createBitflagInt32Type,
@@ -49,22 +49,22 @@ import {
 	SnowflakeType,
 	withFieldDescription,
 	withOpenApiType,
-} from '@fluxer/schema/src/primitives/SchemaPrimitives';
-import {URLType} from '@fluxer/schema/src/primitives/UrlValidators';
+} from '@conclavis/schema/src/primitives/SchemaPrimitives';
+import {URLType} from '@conclavis/schema/src/primitives/UrlValidators';
 import {
 	RelationshipTypesSchema,
 	RenderSpoilersSchema,
 	StickerAnimationOptionsSchema,
 	TimeFormatTypesSchema,
 	UserNotificationSettingsSchema,
-} from '@fluxer/schema/src/primitives/UserSettingsValidators';
+} from '@conclavis/schema/src/primitives/UserSettingsValidators';
 import {
 	DiscriminatorType,
 	EmailType,
 	GlobalNameType,
 	PasswordType,
 	UsernameType,
-} from '@fluxer/schema/src/primitives/UserValidators';
+} from '@conclavis/schema/src/primitives/UserValidators';
 import {z} from 'zod';
 
 export const UserUpdateRequest = z
