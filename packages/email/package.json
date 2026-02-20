@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/email",
+	"name": "@conclavis/email",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -12,8 +12,8 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/i18n": "workspace:*",
-		"@fluxer/logger": "workspace:*",
+		"@conclavis/i18n": "workspace:*",
+		"@conclavis/logger": "workspace:*",
 		"itty-time": "catalog:",
 		"nodemailer": "catalog:"
 	},

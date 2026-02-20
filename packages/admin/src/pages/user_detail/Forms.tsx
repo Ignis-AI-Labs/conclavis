@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
@@ -25,19 +25,19 @@ import {
 	PATCHABLE_FLAGS,
 	SELF_HOSTED_PATCHABLE_FLAGS,
 	SUSPICIOUS_ACTIVITY_FLAGS,
-} from '@fluxer/admin/src/AdminPackageConstants';
-import {FormFieldGroup} from '@fluxer/admin/src/components/ui/Form/FormFieldGroup';
-import {Grid} from '@fluxer/admin/src/components/ui/Grid';
-import {Stack} from '@fluxer/admin/src/components/ui/Stack';
-import {Textarea} from '@fluxer/admin/src/components/ui/Textarea';
-import {Text} from '@fluxer/admin/src/components/ui/Typography';
-import {hasBigIntFlag} from '@fluxer/admin/src/utils/Bigint';
-import {AdminACLs} from '@fluxer/constants/src/AdminACLs';
-import type {UserAdminResponse} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import {Button} from '@fluxer/ui/src/components/Button';
-import {CheckboxForm, CheckboxItem} from '@fluxer/ui/src/components/CheckboxForm';
-import {CsrfInput} from '@fluxer/ui/src/components/CsrfInput';
-import {Checkbox} from '@fluxer/ui/src/components/Form';
+} from '@conclavis/admin/src/AdminPackageConstants';
+import {FormFieldGroup} from '@conclavis/admin/src/components/ui/Form/FormFieldGroup';
+import {Grid} from '@conclavis/admin/src/components/ui/Grid';
+import {Stack} from '@conclavis/admin/src/components/ui/Stack';
+import {Textarea} from '@conclavis/admin/src/components/ui/Textarea';
+import {Text} from '@conclavis/admin/src/components/ui/Typography';
+import {hasBigIntFlag} from '@conclavis/admin/src/utils/Bigint';
+import {AdminACLs} from '@conclavis/constants/src/AdminACLs';
+import type {UserAdminResponse} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import {Button} from '@conclavis/ui/src/components/Button';
+import {CheckboxForm, CheckboxItem} from '@conclavis/ui/src/components/CheckboxForm';
+import {CsrfInput} from '@conclavis/ui/src/components/CsrfInput';
+import {Checkbox} from '@conclavis/ui/src/components/Form';
 import type {FC} from 'hono/jsx';
 
 export function FlagsForm({

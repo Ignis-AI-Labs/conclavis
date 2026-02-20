@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/date_utils",
+	"name": "@conclavis/date_utils",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -10,8 +10,8 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
-		"@fluxer/markdown_parser": "workspace:*"
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/markdown_parser": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",

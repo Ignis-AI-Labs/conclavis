@@ -1,0 +1,41 @@
+{
+	"name": "conclavis_server",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Combined umbrella service for self-hosters bringing together all TypeScript backend services",
+	"license": "AGPL-3.0-or-later",
+	"type": "module",
+	"scripts": {
+		"dev": "tsx watch --clear-screen=false src/startServer.tsx",
+		"start": "tsx src/startServer.tsx",
+		"typecheck": "tsgo --noEmit"
+	},
+	"dependencies": {
+		"@conclavis/admin": "workspace:*",
+		"@conclavis/api": "workspace:*",
+		"@conclavis/app_proxy": "workspace:*",
+		"@conclavis/config": "workspace:*",
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/errors": "workspace:*",
+		"@conclavis/hono": "workspace:*",
+		"@conclavis/hono_types": "workspace:*",
+		"@conclavis/initialization": "workspace:*",
+		"@conclavis/ip_utils": "workspace:*",
+		"@conclavis/kv_client": "workspace:*",
+		"@conclavis/logger": "workspace:*",
+		"@conclavis/media_proxy": "workspace:*",
+		"@conclavis/nats": "workspace:*",
+		"@conclavis/s3": "workspace:*",
+		"@conclavis/sentry": "workspace:*",
+		"hono": "catalog:",
+		"tsx": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@typescript/native-preview": "catalog:"
+	},
+	"packageManager": "pnpm@10.29.3",
+	"engines": {
+		"node": ">=24.0.0"
+	}
+}

@@ -1,9 +1,9 @@
 {
-	"name": "@fluxer/number_utils",
+	"name": "@conclavis/number_utils",
 	"version": "0.0.0",
 	"type": "module",
 	"dependencies": {
-		"@fluxer/constants": "workspace:*"
+		"@conclavis/constants": "workspace:*"
 	},
 	"exports": {
 		"./src/*": "./src/*",

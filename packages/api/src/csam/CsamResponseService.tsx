@@ -1,50 +1,50 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createChannelID, createGuildID, createMessageID, createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {ChannelRepository} from '@fluxer/api/src/channel/ChannelRepository';
-import {makeAttachmentCdnKey, makeAttachmentCdnUrl} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import {SYSTEM_USER_ID} from '@fluxer/api/src/constants/Core';
-import type {CsamEvidenceService} from '@fluxer/api/src/csam/CsamEvidenceService';
+import {createChannelID, createGuildID, createMessageID, createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {ChannelRepository} from '@conclavis/api/src/channel/ChannelRepository';
+import {makeAttachmentCdnKey, makeAttachmentCdnUrl} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import {SYSTEM_USER_ID} from '@conclavis/api/src/constants/Core';
+import type {CsamEvidenceService} from '@conclavis/api/src/csam/CsamEvidenceService';
 import type {
 	AttachmentEvidenceInfo,
 	CsamScanJobPayload,
 	EvidenceContext,
 	FrameSample,
 	PhotoDnaMatchResult,
-} from '@fluxer/api/src/csam/CsamTypes';
-import type {NcmecReporter} from '@fluxer/api/src/csam/NcmecReporter';
-import type {UserContactChangeLogRow} from '@fluxer/api/src/database/types/UserTypes';
-import type {GuildRepository} from '@fluxer/api/src/guild/repositories/GuildRepository';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IARMessageContextRow} from '@fluxer/api/src/report/IReportRepository';
-import {ReportStatus, ReportType} from '@fluxer/api/src/report/IReportRepository';
-import type {ReportRepository} from '@fluxer/api/src/report/ReportRepository';
-import type {IReportSearchService} from '@fluxer/api/src/search/IReportSearchService';
-import type {UserRepository} from '@fluxer/api/src/user/repositories/UserRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import {CATEGORY_CHILD_SAFETY} from '@fluxer/constants/src/ReportCategories';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/api/src/csam/CsamTypes';
+import type {NcmecReporter} from '@conclavis/api/src/csam/NcmecReporter';
+import type {UserContactChangeLogRow} from '@conclavis/api/src/database/types/UserTypes';
+import type {GuildRepository} from '@conclavis/api/src/guild/repositories/GuildRepository';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IARMessageContextRow} from '@conclavis/api/src/report/IReportRepository';
+import {ReportStatus, ReportType} from '@conclavis/api/src/report/IReportRepository';
+import type {ReportRepository} from '@conclavis/api/src/report/ReportRepository';
+import type {IReportSearchService} from '@conclavis/api/src/search/IReportSearchService';
+import type {UserRepository} from '@conclavis/api/src/user/repositories/UserRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import {CATEGORY_CHILD_SAFETY} from '@conclavis/constants/src/ReportCategories';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 interface CsamResponseServiceDeps {
 	channelRepository: ChannelRepository;

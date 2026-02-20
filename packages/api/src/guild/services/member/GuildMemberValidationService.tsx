@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, RoleID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {guildIdToRoleId} from '@fluxer/api/src/BrandedTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {BannedFromGuildError} from '@fluxer/errors/src/domains/guild/BannedFromGuildError';
-import {IpBannedFromGuildError} from '@fluxer/errors/src/domains/guild/IpBannedFromGuildError';
-import {UnknownGuildRoleError} from '@fluxer/errors/src/domains/guild/UnknownGuildRoleError';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import type {GuildID, RoleID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {guildIdToRoleId} from '@conclavis/api/src/BrandedTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {BannedFromGuildError} from '@conclavis/errors/src/domains/guild/BannedFromGuildError';
+import {IpBannedFromGuildError} from '@conclavis/errors/src/domains/guild/IpBannedFromGuildError';
+import {UnknownGuildRoleError} from '@conclavis/errors/src/domains/guild/UnknownGuildRoleError';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 
 function ensureNotEveryoneRole(roleId: RoleID, guildId: GuildID, path: string): void {
 	if (roleId === guildIdToRoleId(guildId)) {

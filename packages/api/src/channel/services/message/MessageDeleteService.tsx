@@ -1,48 +1,48 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createMessageID, createUserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {MessageChannelAuthService} from '@fluxer/api/src/channel/services/message/MessageChannelAuthService';
-import type {MessageDispatchService} from '@fluxer/api/src/channel/services/message/MessageDispatchService';
-import {isOperationDisabled, purgeMessageAttachments} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {MessageSearchService} from '@fluxer/api/src/channel/services/message/MessageSearchService';
-import type {MessageValidationService} from '@fluxer/api/src/channel/services/message/MessageValidationService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {CannotExecuteOnDmError} from '@fluxer/errors/src/domains/core/CannotExecuteOnDmError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {createSnowflakeFromTimestamp} from '@fluxer/snowflake/src/Snowflake';
+import type {ChannelID, GuildID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createMessageID, createUserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {MessageChannelAuthService} from '@conclavis/api/src/channel/services/message/MessageChannelAuthService';
+import type {MessageDispatchService} from '@conclavis/api/src/channel/services/message/MessageDispatchService';
+import {isOperationDisabled, purgeMessageAttachments} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {MessageSearchService} from '@conclavis/api/src/channel/services/message/MessageSearchService';
+import type {MessageValidationService} from '@conclavis/api/src/channel/services/message/MessageValidationService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {CannotExecuteOnDmError} from '@conclavis/errors/src/domains/core/CannotExecuteOnDmError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {createSnowflakeFromTimestamp} from '@conclavis/snowflake/src/Snowflake';
 import {ms} from 'itty-time';
 
 interface MessageDeleteServiceDeps {
@@ -144,8 +144,8 @@ export class MessageDeleteService {
 		messageIds: Array<MessageID>;
 	}): Promise<void> {
 		return await withBusinessSpan(
-			'fluxer.message.bulk_delete',
-			'fluxer.messages.bulk_deleted',
+			'conclavis.message.bulk_delete',
+			'conclavis.messages.bulk_deleted',
 			{
 				channel_id: channelId.toString(),
 				message_count: messageIds.length.toString(),

@@ -27,9 +27,9 @@ ssh "${SERVER}" "IMAGE_TAG=${IMAGE_TAG} SERVICE_NAME=${SERVICE_NAME} COMPOSE_STA
 set -euo pipefail
 
 if [[ "${RELEASE_CHANNEL}" == "canary" ]]; then
-  CONFIG_PATH="/etc/fluxer/config.canary.json"
+  CONFIG_PATH="/etc/conclavis/config.canary.json"
 else
-  CONFIG_PATH="/etc/fluxer/config.stable.json"
+  CONFIG_PATH="/etc/conclavis/config.stable.json"
 fi
 sudo mkdir -p "/opt/${SERVICE_NAME}"
 sudo chown -R "${USER}:${USER}" "/opt/${SERVICE_NAME}"
@@ -41,11 +41,11 @@ services:
     image: ${IMAGE_TAG}
     hostname: "{{.Node.Hostname}}-{{.Task.Slot}}"
     environment:
-      - FLUXER_CONFIG=/etc/fluxer/config.json
-      - FLUXER_GATEWAY_NODE_FLAG=-sname
-      - FLUXER_GATEWAY_NODE_NAME=fluxer_gateway_{{.Node.ID}}_{{.Task.Slot}}
+      - CONCLAVIS_CONFIG=/etc/conclavis/config.json
+      - CONCLAVIS_GATEWAY_NODE_FLAG=-sname
+      - CONCLAVIS_GATEWAY_NODE_NAME=conclavis_gateway_{{.Node.ID}}_{{.Task.Slot}}
     volumes:
-      - ${CONFIG_PATH}:/etc/fluxer/config.json:ro
+      - ${CONFIG_PATH}:/etc/conclavis/config.json:ro
     deploy:
       replicas: 1
       endpoint_mode: dnsrr
@@ -61,10 +61,10 @@ services:
         parallelism: 1
         delay: 10s
       labels:
-        - 'caddy_gw=gateway.fluxer.app'
+        - 'caddy_gw=gateway.conclavis.app'
         - 'caddy_gw.reverse_proxy={{upstreams 8080}}'
     networks:
-      - fluxer-shared
+      - conclavis-shared
     healthcheck:
       test: ['CMD', 'curl', '-f', 'http://localhost:8080/_health']
       interval: 30s
@@ -73,7 +73,7 @@ services:
       start_period: 60s
 
 networks:
-  fluxer-shared:
+  conclavis-shared:
     external: true
 COMPOSEEOF
 

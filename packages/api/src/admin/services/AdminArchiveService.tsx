@@ -1,41 +1,41 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
 	AdminArchive,
 	type AdminArchiveResponse,
 	type ArchiveSubjectType,
-} from '@fluxer/api/src/admin/models/AdminArchiveModel';
-import type {AdminArchiveRepository} from '@fluxer/api/src/admin/repositories/AdminArchiveRepository';
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {HarvestExpiredError} from '@fluxer/errors/src/domains/moderation/HarvestExpiredError';
-import {HarvestFailedError} from '@fluxer/errors/src/domains/moderation/HarvestFailedError';
-import {HarvestNotReadyError} from '@fluxer/errors/src/domains/moderation/HarvestNotReadyError';
-import {UnknownHarvestError} from '@fluxer/errors/src/domains/moderation/UnknownHarvestError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/api/src/admin/models/AdminArchiveModel';
+import type {AdminArchiveRepository} from '@conclavis/api/src/admin/repositories/AdminArchiveRepository';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {HarvestExpiredError} from '@conclavis/errors/src/domains/moderation/HarvestExpiredError';
+import {HarvestFailedError} from '@conclavis/errors/src/domains/moderation/HarvestFailedError';
+import {HarvestNotReadyError} from '@conclavis/errors/src/domains/moderation/HarvestNotReadyError';
+import {UnknownHarvestError} from '@conclavis/errors/src/domains/moderation/UnknownHarvestError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 import {ms, seconds} from 'itty-time';
 
 const ARCHIVE_RETENTION_DAYS = 365;

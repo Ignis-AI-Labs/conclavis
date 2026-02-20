@@ -1,43 +1,43 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createRoleID, createUserID, type GuildID, type RoleID, type UserID} from '@fluxer/api/src/BrandedTypes';
+import {createRoleID, createUserID, type GuildID, type RoleID, type UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	cleanTextForMentions,
 	isOperationDisabled,
 	isPersonalNotesChannel,
-} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {ChannelTypes, MessageTypes, SENDABLE_MESSAGE_FLAGS} from '@fluxer/constants/src/ChannelConstants';
-import {ROLE_MENTION_REGEX, USER_MENTION_REGEX} from '@fluxer/constants/src/Core';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {ChannelTypes, MessageTypes, SENDABLE_MESSAGE_FLAGS} from '@conclavis/constants/src/ChannelConstants';
+import {ROLE_MENTION_REGEX, USER_MENTION_REGEX} from '@conclavis/constants/src/Core';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 import {
 	ALLOWED_MENTIONS_PARSE,
 	type AllowedMentionsRequest,
-} from '@fluxer/schema/src/domains/message/SharedMessageSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/schema/src/domains/message/SharedMessageSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 interface MentionData {
 	userMentions: Set<UserID>;

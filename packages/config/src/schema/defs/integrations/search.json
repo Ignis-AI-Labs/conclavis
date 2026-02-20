@@ -1,7 +1,7 @@
 {
 	"search_integration": {
 		"type": "object",
-		"description": "Search engine integration (Meilisearch). Fluxer always uses Meilisearch for indexing and querying.",
+		"description": "Search engine integration (Meilisearch). Conclavis always uses Meilisearch for indexing and querying.",
 		"additionalProperties": false,
 		"properties": {
 			"url": {

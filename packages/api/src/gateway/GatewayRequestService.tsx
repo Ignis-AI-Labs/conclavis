@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import type {BotAuthService} from '@fluxer/api/src/oauth/BotAuthService';
-import {InvalidGatewayAuthTokenError} from '@fluxer/errors/src/domains/auth/InvalidGatewayAuthTokenError';
-import {MissingGatewayAuthorizationError} from '@fluxer/errors/src/domains/auth/MissingGatewayAuthorizationError';
-import type {GatewayBotResponse as GatewayBotResponseType} from '@fluxer/schema/src/domains/gateway/GatewaySchemas';
-import {recordCounter} from '@fluxer/telemetry/src/Metrics';
+import {Config} from '@conclavis/api/src/Config';
+import type {BotAuthService} from '@conclavis/api/src/oauth/BotAuthService';
+import {InvalidGatewayAuthTokenError} from '@conclavis/errors/src/domains/auth/InvalidGatewayAuthTokenError';
+import {MissingGatewayAuthorizationError} from '@conclavis/errors/src/domains/auth/MissingGatewayAuthorizationError';
+import type {GatewayBotResponse as GatewayBotResponseType} from '@conclavis/schema/src/domains/gateway/GatewaySchemas';
+import {recordCounter} from '@conclavis/telemetry/src/Metrics';
 
 type TokenType = 'user' | 'bot' | 'unknown';
 
 function parseTokenType(raw: string): TokenType {
-	if (raw.startsWith('flx_')) return 'user';
+	if (raw.startsWith('ccl_')) return 'user';
 	const dotIndex = raw.indexOf('.');
 	if (dotIndex > 0 && dotIndex < raw.length - 1) {
 		const beforeDot = raw.slice(0, dotIndex);

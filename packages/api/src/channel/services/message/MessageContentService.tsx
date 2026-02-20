@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID, WebhookID} from '@fluxer/api/src/BrandedTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import * as EmojiUtils from '@fluxer/api/src/utils/EmojiUtils';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import {GuildExplicitContentFilterTypes} from '@fluxer/constants/src/GuildConstants';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import type {GuildID, UserID, WebhookID} from '@conclavis/api/src/BrandedTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import * as EmojiUtils from '@conclavis/api/src/utils/EmojiUtils';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import {GuildExplicitContentFilterTypes} from '@conclavis/constants/src/GuildConstants';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 
 export class MessageContentService {
 	constructor(

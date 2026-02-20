@@ -1,18 +1,18 @@
 packages:
   - packages/*
-  - fluxer_admin
-  - fluxer_api
-  - fluxer_app
-  - fluxer_app_proxy
-  - fluxer_gateway
-  - fluxer_integration
-  - fluxer_marketing
-  - fluxer_media_proxy
+  - conclavis_admin
+  - conclavis_api
+  - conclavis_app
+  - conclavis_app_proxy
+  - conclavis_gateway
+  - conclavis_integration
+  - conclavis_marketing
+  - conclavis_media_proxy
 
-  - fluxer_relay_directory
-  - fluxer_server
-  - '!fluxer_docs'
-  - '!fluxer_desktop'
+  - conclavis_relay_directory
+  - conclavis_server
+  - '!conclavis_docs'
+  - '!conclavis_desktop'
 
 allowBuilds:
   '@parcel/watcher': true

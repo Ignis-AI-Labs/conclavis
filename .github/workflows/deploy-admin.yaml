@@ -6,7 +6,7 @@ on:
       - main
       - canary
     paths:
-      - fluxer_admin/**
+      - conclavis_admin/**
       - .github/workflows/deploy-admin.yaml
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ on:
         description: Optional git ref (defaults to the triggering branch)
 
 concurrency:
-  group: deploy-fluxer-admin-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
+  group: deploy-conclavis-admin-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
   cancel-in-progress: true
 
 permissions:
@@ -46,9 +46,9 @@ jobs:
       CHANNEL: ${{ needs.channel-vars.outputs.channel }}
       IS_CANARY: ${{ needs.channel-vars.outputs.is_canary }}
       STACK_SUFFIX: ${{ needs.channel-vars.outputs.stack_suffix }}
-      STACK: ${{ format('fluxer-admin{0}', needs.channel-vars.outputs.stack_suffix) }}
-      CACHE_SCOPE: ${{ format('deploy-fluxer-admin{0}', needs.channel-vars.outputs.stack_suffix) }}
-      CADDY_DOMAIN: ${{ needs.channel-vars.outputs.is_canary == 'true' && 'admin.canary.fluxer.app' || 'admin.fluxer.app' }}
+      STACK: ${{ format('conclavis-admin{0}', needs.channel-vars.outputs.stack_suffix) }}
+      CACHE_SCOPE: ${{ format('deploy-conclavis-admin{0}', needs.channel-vars.outputs.stack_suffix) }}
+      CADDY_DOMAIN: ${{ needs.channel-vars.outputs.is_canary == 'true' && 'admin.canary.conclavis.app' || 'admin.conclavis.app' }}
       REPLICAS: ${{ needs.channel-vars.outputs.is_canary == 'true' && 1 || 2 }}
       RELEASE_CHANNEL: ${{ needs.channel-vars.outputs.channel }}
     steps:
@@ -76,7 +76,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: fluxer_admin/Dockerfile
+          file: conclavis_admin/Dockerfile
           tags: ${{ env.STACK }}:${{ env.DEPLOY_SHA }}
           load: true
           platforms: linux/amd64

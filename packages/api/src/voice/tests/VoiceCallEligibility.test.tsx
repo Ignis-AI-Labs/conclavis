@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createTestAccount, unclaimAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
+import {createTestAccount, unclaimAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
 import {
 	acceptInvite,
 	createChannelInvite,
@@ -25,13 +25,13 @@ import {
 	createFriendship,
 	createGuild,
 	getChannel,
-} from '@fluxer/api/src/channel/tests/ChannelTestUtils';
-import {ensureSessionStarted} from '@fluxer/api/src/message/tests/MessageTestUtils';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {updateUserSettings} from '@fluxer/api/src/user/tests/UserTestUtils';
-import {IncomingCallFlags} from '@fluxer/constants/src/UserConstants';
+} from '@conclavis/api/src/channel/tests/ChannelTestUtils';
+import {ensureSessionStarted} from '@conclavis/api/src/message/tests/MessageTestUtils';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {updateUserSettings} from '@conclavis/api/src/user/tests/UserTestUtils';
+import {IncomingCallFlags} from '@conclavis/constants/src/UserConstants';
 import {afterAll, beforeAll, beforeEach, describe, expect, it} from 'vitest';
 
 describe('Voice Call Eligibility', () => {

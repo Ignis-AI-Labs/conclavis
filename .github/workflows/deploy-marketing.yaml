@@ -6,7 +6,7 @@ on:
       - main
       - canary
     paths:
-      - fluxer_marketing/**
+      - conclavis_marketing/**
       - .github/workflows/deploy-marketing.yaml
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ on:
         description: Optional git ref (defaults to the triggering branch)
 
 concurrency:
-  group: deploy-fluxer-marketing-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
+  group: deploy-conclavis-marketing-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
   cancel-in-progress: true
 
 permissions:
@@ -47,11 +47,11 @@ jobs:
       CHANNEL: ${{ needs.channel-vars.outputs.channel }}
       IS_CANARY: ${{ needs.channel-vars.outputs.is_canary }}
       STACK_SUFFIX: ${{ needs.channel-vars.outputs.stack_suffix }}
-      STACK: ${{ format('fluxer-marketing{0}', needs.channel-vars.outputs.stack_suffix) }}
-      IMAGE_NAME: ${{ format('fluxer-marketing{0}', needs.channel-vars.outputs.stack_suffix) }}
-      CACHE_SCOPE: ${{ format('deploy-fluxer-marketing{0}', needs.channel-vars.outputs.stack_suffix) }}
+      STACK: ${{ format('conclavis-marketing{0}', needs.channel-vars.outputs.stack_suffix) }}
+      IMAGE_NAME: ${{ format('conclavis-marketing{0}', needs.channel-vars.outputs.stack_suffix) }}
+      CACHE_SCOPE: ${{ format('deploy-conclavis-marketing{0}', needs.channel-vars.outputs.stack_suffix) }}
       APP_REPLICAS: ${{ needs.channel-vars.outputs.is_canary == 'true' && 1 || 2 }}
-      CADDY_DOMAIN: ${{ needs.channel-vars.outputs.is_canary == 'true' && 'canary.fluxer.app' || 'fluxer.app' }}
+      CADDY_DOMAIN: ${{ needs.channel-vars.outputs.is_canary == 'true' && 'canary.conclavis.app' || 'conclavis.app' }}
       RELEASE_CHANNEL: ${{ needs.channel-vars.outputs.channel }}
 
     steps:
@@ -79,7 +79,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: fluxer_marketing/Dockerfile
+          file: conclavis_marketing/Dockerfile
           tags: ${{ env.IMAGE_NAME }}:${{ env.DEPLOY_SHA }}
           load: true
           platforms: linux/amd64

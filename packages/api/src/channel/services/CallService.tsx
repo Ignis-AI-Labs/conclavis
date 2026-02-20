@@ -1,47 +1,47 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ChannelID, createMessageID, type MessageID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {mapChannelToResponse} from '@fluxer/api/src/channel/ChannelMappers';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import {DMPermissionValidator} from '@fluxer/api/src/channel/services/DMPermissionValidator';
-import {incrementDmMentionCounts} from '@fluxer/api/src/channel/services/message/ReadStateHelpers';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {CallData, IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {VoiceAccessContext, VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import {resolveVoiceRegionPreference, selectVoiceRegionId} from '@fluxer/api/src/voice/VoiceRegionSelection';
-import {ChannelTypes, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
-import {IncomingCallFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {CallAlreadyExistsError} from '@fluxer/errors/src/domains/channel/CallAlreadyExistsError';
-import {InvalidChannelTypeForCallError} from '@fluxer/errors/src/domains/channel/InvalidChannelTypeForCallError';
-import {NoActiveCallError} from '@fluxer/errors/src/domains/channel/NoActiveCallError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import * as BucketUtils from '@fluxer/snowflake/src/SnowflakeBuckets';
+import {type ChannelID, createMessageID, type MessageID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {mapChannelToResponse} from '@conclavis/api/src/channel/ChannelMappers';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import {DMPermissionValidator} from '@conclavis/api/src/channel/services/DMPermissionValidator';
+import {incrementDmMentionCounts} from '@conclavis/api/src/channel/services/message/ReadStateHelpers';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {CallData, IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {VoiceAccessContext, VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import {resolveVoiceRegionPreference, selectVoiceRegionId} from '@conclavis/api/src/voice/VoiceRegionSelection';
+import {ChannelTypes, MessageTypes} from '@conclavis/constants/src/ChannelConstants';
+import {IncomingCallFlags, RelationshipTypes} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {CallAlreadyExistsError} from '@conclavis/errors/src/domains/channel/CallAlreadyExistsError';
+import {InvalidChannelTypeForCallError} from '@conclavis/errors/src/domains/channel/InvalidChannelTypeForCallError';
+import {NoActiveCallError} from '@conclavis/errors/src/domains/channel/NoActiveCallError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import * as BucketUtils from '@conclavis/snowflake/src/SnowflakeBuckets';
 
 const FALLBACK_VOICE_REGION = 'us-east';
 

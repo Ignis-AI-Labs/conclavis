@@ -5,11 +5,11 @@ on:
     branches:
       - main
     paths:
-      - 'fluxer_static/**'
+      - 'conclavis_static/**'
   workflow_dispatch:
 
 concurrency:
-  group: sync-fluxer-static
+  group: sync-conclavis-static
   cancel-in-progress: true
 
 jobs:
@@ -20,11 +20,11 @@ jobs:
       contents: read
     env:
       RCLONE_REMOTE: ovh
-      RCLONE_BUCKET: fluxer-static
-      RCLONE_SOURCE: fluxer_static
+      RCLONE_BUCKET: conclavis-static
+      RCLONE_SOURCE: conclavis_static
       RCLONE_ENDPOINT: https://s3.us-east-va.io.cloud.ovh.us
       RCLONE_REGION: us-east-1
-      RCLONE_SOURCE_DIR: fluxer_static
+      RCLONE_SOURCE_DIR: conclavis_static
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6

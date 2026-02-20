@@ -1,55 +1,55 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, RoleID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createRoleID, guildIdToRoleId} from '@fluxer/api/src/BrandedTypes';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {GuildAuditLogChange} from '@fluxer/api/src/guild/GuildAuditLogTypes';
-import {mapGuildRoleToResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildMemberRepository} from '@fluxer/api/src/guild/repositories/IGuildMemberRepository';
-import type {IGuildRoleRepository} from '@fluxer/api/src/guild/repositories/IGuildRoleRepository';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import {GuildRole} from '@fluxer/api/src/models/GuildRole';
-import {computePermissionsDiff} from '@fluxer/api/src/utils/PermissionUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {ALL_PERMISSIONS, DEFAULT_PERMISSIONS, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_GUILD_ROLES} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {ResourceLockedError} from '@fluxer/errors/src/domains/core/ResourceLockedError';
-import {MaxGuildRolesError} from '@fluxer/errors/src/domains/guild/MaxGuildRolesError';
-import {UnknownGuildRoleError} from '@fluxer/errors/src/domains/guild/UnknownGuildRoleError';
+import type {GuildID, RoleID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createRoleID, guildIdToRoleId} from '@conclavis/api/src/BrandedTypes';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {GuildAuditLogChange} from '@conclavis/api/src/guild/GuildAuditLogTypes';
+import {mapGuildRoleToResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildMemberRepository} from '@conclavis/api/src/guild/repositories/IGuildMemberRepository';
+import type {IGuildRoleRepository} from '@conclavis/api/src/guild/repositories/IGuildRoleRepository';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import {GuildRole} from '@conclavis/api/src/models/GuildRole';
+import {computePermissionsDiff} from '@conclavis/api/src/utils/PermissionUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {ALL_PERMISSIONS, DEFAULT_PERMISSIONS, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_GUILD_ROLES} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {ResourceLockedError} from '@conclavis/errors/src/domains/core/ResourceLockedError';
+import {MaxGuildRolesError} from '@conclavis/errors/src/domains/guild/MaxGuildRolesError';
+import {UnknownGuildRoleError} from '@conclavis/errors/src/domains/guild/UnknownGuildRoleError';
 import type {
 	GuildRoleCreateRequest,
 	GuildRoleUpdateRequest,
-} from '@fluxer/schema/src/domains/guild/GuildRequestSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import type {GuildRoleResponse} from '@fluxer/schema/src/domains/guild/GuildRoleSchemas';
+} from '@conclavis/schema/src/domains/guild/GuildRequestSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import type {GuildRoleResponse} from '@conclavis/schema/src/domains/guild/GuildRoleSchemas';
 
 interface GuildAuth {
 	guildData: GuildResponse;
@@ -123,7 +123,7 @@ export class GuildRoleService {
 		});
 
 		getMetricsService().counter({
-			name: 'fluxer.roles.created',
+			name: 'conclavis.roles.created',
 			dimensions: {
 				guild_id: guildId.toString(),
 				position: role.position.toString(),
@@ -185,7 +185,7 @@ export class GuildRoleService {
 		});
 
 		getMetricsService().counter({
-			name: 'fluxer.roles.created',
+			name: 'conclavis.roles.created',
 			dimensions: {
 				guild_id: guildId.toString(),
 				position: role.position.toString(),
@@ -327,7 +327,7 @@ export class GuildRoleService {
 		});
 
 		getMetricsService().counter({
-			name: 'fluxer.roles.deleted',
+			name: 'conclavis.roles.deleted',
 			dimensions: {
 				guild_id: guildId.toString(),
 				position: role.position.toString(),

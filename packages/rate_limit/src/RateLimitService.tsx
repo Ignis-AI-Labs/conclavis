@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ICacheService} from '@fluxer/rate_limit/src/ICacheService';
-import {InMemoryCacheService} from '@fluxer/rate_limit/src/InMemoryCacheService';
+import type {ICacheService} from '@conclavis/rate_limit/src/ICacheService';
+import {InMemoryCacheService} from '@conclavis/rate_limit/src/InMemoryCacheService';
 import type {
 	BucketConfig,
 	IRateLimitService,
 	RateLimitConfig,
 	RateLimitResult,
-} from '@fluxer/rate_limit/src/IRateLimitService';
-import {GcraRateLimiter} from '@fluxer/rate_limit/src/internal/GcraRateLimiter';
-import {RateLimitKeyFactory} from '@fluxer/rate_limit/src/internal/RateLimitKeyFactory';
-import {assertPositiveFiniteNumber} from '@fluxer/rate_limit/src/internal/RateLimitValidation';
+} from '@conclavis/rate_limit/src/IRateLimitService';
+import {GcraRateLimiter} from '@conclavis/rate_limit/src/internal/GcraRateLimiter';
+import {RateLimitKeyFactory} from '@conclavis/rate_limit/src/internal/RateLimitKeyFactory';
+import {assertPositiveFiniteNumber} from '@conclavis/rate_limit/src/internal/RateLimitValidation';
 
 export interface RateLimitServiceOptions {
 	globalWindowMs?: number;

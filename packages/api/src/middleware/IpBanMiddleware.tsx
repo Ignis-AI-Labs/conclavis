@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AdminRepository} from '@fluxer/api/src/admin/AdminRepository';
-import {Config} from '@fluxer/api/src/Config';
-import {IP_BAN_REFRESH_CHANNEL} from '@fluxer/api/src/constants/IpBan';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {parseIpBanEntry, tryParseSingleIp} from '@fluxer/api/src/utils/IpRangeUtils';
-import {IpBannedError} from '@fluxer/errors/src/domains/moderation/IpBannedError';
-import {extractClientIp} from '@fluxer/ip_utils/src/ClientIp';
-import type {IpAddressFamily} from '@fluxer/ip_utils/src/IpAddress';
-import type {IKVProvider, IKVSubscription} from '@fluxer/kv_client/src/IKVProvider';
+import {AdminRepository} from '@conclavis/api/src/admin/AdminRepository';
+import {Config} from '@conclavis/api/src/Config';
+import {IP_BAN_REFRESH_CHANNEL} from '@conclavis/api/src/constants/IpBan';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {parseIpBanEntry, tryParseSingleIp} from '@conclavis/api/src/utils/IpRangeUtils';
+import {IpBannedError} from '@conclavis/errors/src/domains/moderation/IpBannedError';
+import {extractClientIp} from '@conclavis/ip_utils/src/ClientIp';
+import type {IpAddressFamily} from '@conclavis/ip_utils/src/IpAddress';
+import type {IKVProvider, IKVSubscription} from '@conclavis/kv_client/src/IKVProvider';
 import {createMiddleware} from 'hono/factory';
 
 type FamilyMap<T> = Record<IpAddressFamily, Map<string, T>>;

@@ -1,36 +1,36 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Invite} from '@fluxer/api/src/models/Invite';
-import {mapPackToSummary} from '@fluxer/api/src/pack/PackModel';
-import type {PackRepository} from '@fluxer/api/src/pack/PackRepository';
-import {getCachedUserPartialResponse, getCachedUserPartialResponses} from '@fluxer/api/src/user/UserCacheHelpers';
-import {InviteTypes} from '@fluxer/constants/src/ChannelConstants';
-import {UnknownInviteError} from '@fluxer/errors/src/domains/invite/UnknownInviteError';
-import {UnknownPackError} from '@fluxer/errors/src/domains/pack/UnknownPackError';
-import type {ChannelPartialResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
-import type {GuildPartialResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import type {ChannelID, GuildID} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Invite} from '@conclavis/api/src/models/Invite';
+import {mapPackToSummary} from '@conclavis/api/src/pack/PackModel';
+import type {PackRepository} from '@conclavis/api/src/pack/PackRepository';
+import {getCachedUserPartialResponse, getCachedUserPartialResponses} from '@conclavis/api/src/user/UserCacheHelpers';
+import {InviteTypes} from '@conclavis/constants/src/ChannelConstants';
+import {UnknownInviteError} from '@conclavis/errors/src/domains/invite/UnknownInviteError';
+import {UnknownPackError} from '@conclavis/errors/src/domains/pack/UnknownPackError';
+import type {ChannelPartialResponse} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
+import type {GuildPartialResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 import type {
 	GroupDmInviteMetadataResponse,
 	GroupDmInviteResponse,
@@ -38,7 +38,7 @@ import type {
 	GuildInviteResponse,
 	PackInviteMetadataResponse,
 	PackInviteResponse,
-} from '@fluxer/schema/src/domains/invite/InviteSchemas';
+} from '@conclavis/schema/src/domains/invite/InviteSchemas';
 import type {z} from 'zod';
 
 interface MapInviteToGuildInviteResponseParams {

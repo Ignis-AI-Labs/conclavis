@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import type {IAuditLogSearchService} from '@fluxer/api/src/search/IAuditLogSearchService';
-import type {IGuildMemberSearchService} from '@fluxer/api/src/search/IGuildMemberSearchService';
-import type {IGuildSearchService} from '@fluxer/api/src/search/IGuildSearchService';
-import type {IMessageSearchService} from '@fluxer/api/src/search/IMessageSearchService';
-import type {IReportSearchService} from '@fluxer/api/src/search/IReportSearchService';
-import type {ISearchProvider} from '@fluxer/api/src/search/ISearchProvider';
-import type {IUserSearchService} from '@fluxer/api/src/search/IUserSearchService';
-import {MeilisearchAuditLogSearchService} from '@fluxer/api/src/search/meilisearch/MeilisearchAuditLogSearchService';
-import {MeilisearchGuildMemberSearchService} from '@fluxer/api/src/search/meilisearch/MeilisearchGuildMemberSearchService';
-import {MeilisearchGuildSearchService} from '@fluxer/api/src/search/meilisearch/MeilisearchGuildSearchService';
-import {MeilisearchMessageSearchService} from '@fluxer/api/src/search/meilisearch/MeilisearchMessageSearchService';
-import {MeilisearchReportSearchService} from '@fluxer/api/src/search/meilisearch/MeilisearchReportSearchService';
-import {MeilisearchUserSearchService} from '@fluxer/api/src/search/meilisearch/MeilisearchUserSearchService';
-import {createMeilisearchClient} from '@fluxer/meilisearch_search/src/MeilisearchClient';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import type {IAuditLogSearchService} from '@conclavis/api/src/search/IAuditLogSearchService';
+import type {IGuildMemberSearchService} from '@conclavis/api/src/search/IGuildMemberSearchService';
+import type {IGuildSearchService} from '@conclavis/api/src/search/IGuildSearchService';
+import type {IMessageSearchService} from '@conclavis/api/src/search/IMessageSearchService';
+import type {IReportSearchService} from '@conclavis/api/src/search/IReportSearchService';
+import type {ISearchProvider} from '@conclavis/api/src/search/ISearchProvider';
+import type {IUserSearchService} from '@conclavis/api/src/search/IUserSearchService';
+import {MeilisearchAuditLogSearchService} from '@conclavis/api/src/search/meilisearch/MeilisearchAuditLogSearchService';
+import {MeilisearchGuildMemberSearchService} from '@conclavis/api/src/search/meilisearch/MeilisearchGuildMemberSearchService';
+import {MeilisearchGuildSearchService} from '@conclavis/api/src/search/meilisearch/MeilisearchGuildSearchService';
+import {MeilisearchMessageSearchService} from '@conclavis/api/src/search/meilisearch/MeilisearchMessageSearchService';
+import {MeilisearchReportSearchService} from '@conclavis/api/src/search/meilisearch/MeilisearchReportSearchService';
+import {MeilisearchUserSearchService} from '@conclavis/api/src/search/meilisearch/MeilisearchUserSearchService';
+import {createMeilisearchClient} from '@conclavis/meilisearch_search/src/MeilisearchClient';
 
 export interface MeilisearchSearchProviderConfig {
 	url: string;

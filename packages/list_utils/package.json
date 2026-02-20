@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/list_utils",
+	"name": "@conclavis/list_utils",
 	"version": "0.0.0",
 	"type": "module",
 	"exports": {
@@ -7,6 +7,6 @@
 		"./*": "./*"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*"
+		"@conclavis/constants": "workspace:*"
 	}
 }

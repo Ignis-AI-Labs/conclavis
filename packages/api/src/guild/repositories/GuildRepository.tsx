@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {EmojiID, GuildID, RoleID, StickerID, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {EmojiID, GuildID, RoleID, StickerID, UserID} from '@conclavis/api/src/BrandedTypes';
 import type {
 	GuildAuditLogRow,
 	GuildBanRow,
@@ -26,21 +26,21 @@ import type {
 	GuildRoleRow,
 	GuildRow,
 	GuildStickerRow,
-} from '@fluxer/api/src/database/types/GuildTypes';
-import {GuildContentRepository} from '@fluxer/api/src/guild/repositories/GuildContentRepository';
-import {GuildDataRepository} from '@fluxer/api/src/guild/repositories/GuildDataRepository';
-import {GuildMemberRepository} from '@fluxer/api/src/guild/repositories/GuildMemberRepository';
-import {GuildModerationRepository} from '@fluxer/api/src/guild/repositories/GuildModerationRepository';
-import {GuildRoleRepository} from '@fluxer/api/src/guild/repositories/GuildRoleRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import type {GuildAuditLog} from '@fluxer/api/src/models/GuildAuditLog';
-import type {GuildBan} from '@fluxer/api/src/models/GuildBan';
-import type {GuildEmoji} from '@fluxer/api/src/models/GuildEmoji';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {GuildRole} from '@fluxer/api/src/models/GuildRole';
-import type {GuildSticker} from '@fluxer/api/src/models/GuildSticker';
-import type {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
+} from '@conclavis/api/src/database/types/GuildTypes';
+import {GuildContentRepository} from '@conclavis/api/src/guild/repositories/GuildContentRepository';
+import {GuildDataRepository} from '@conclavis/api/src/guild/repositories/GuildDataRepository';
+import {GuildMemberRepository} from '@conclavis/api/src/guild/repositories/GuildMemberRepository';
+import {GuildModerationRepository} from '@conclavis/api/src/guild/repositories/GuildModerationRepository';
+import {GuildRoleRepository} from '@conclavis/api/src/guild/repositories/GuildRoleRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import type {GuildAuditLog} from '@conclavis/api/src/models/GuildAuditLog';
+import type {GuildBan} from '@conclavis/api/src/models/GuildBan';
+import type {GuildEmoji} from '@conclavis/api/src/models/GuildEmoji';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {GuildRole} from '@conclavis/api/src/models/GuildRole';
+import type {GuildSticker} from '@conclavis/api/src/models/GuildSticker';
+import type {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
 
 export class GuildRepository implements IGuildRepositoryAggregate {
 	private dataRepo: GuildDataRepository;

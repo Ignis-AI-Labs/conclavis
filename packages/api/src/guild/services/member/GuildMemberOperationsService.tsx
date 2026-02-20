@@ -1,72 +1,72 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, InviteCode, RoleID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createRoleID} from '@fluxer/api/src/BrandedTypes';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {GuildMemberRow} from '@fluxer/api/src/database/types/GuildTypes';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {GuildAuditLogChange} from '@fluxer/api/src/guild/GuildAuditLogTypes';
-import {resolveMaxGuildMembersLimit} from '@fluxer/api/src/guild/GuildMemberLimitUtils';
-import {mapGuildMemberToResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildMemberAuthService} from '@fluxer/api/src/guild/services/member/GuildMemberAuthService';
-import type {GuildMemberEventService} from '@fluxer/api/src/guild/services/member/GuildMemberEventService';
-import type {GuildMemberSearchIndexService} from '@fluxer/api/src/guild/services/member/GuildMemberSearchIndexService';
-import type {GuildMemberValidationService} from '@fluxer/api/src/guild/services/member/GuildMemberValidationService';
-import type {EntityAssetService, PreparedAssetUpload} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {GuildManagedTraitService} from '@fluxer/api/src/traits/GuildManagedTraitService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserGuildSettingsToResponse, mapUserSettingsToResponse} from '@fluxer/api/src/user/UserMappers';
-import {removeGuildFromUserFolders} from '@fluxer/api/src/user/utils/GuildFolderUtils';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {JoinSourceTypes, SystemChannelFlags} from '@fluxer/constants/src/GuildConstants';
-import {MAX_GUILDS_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
+import type {GuildID, InviteCode, RoleID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createRoleID} from '@conclavis/api/src/BrandedTypes';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {GuildMemberRow} from '@conclavis/api/src/database/types/GuildTypes';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {GuildAuditLogChange} from '@conclavis/api/src/guild/GuildAuditLogTypes';
+import {resolveMaxGuildMembersLimit} from '@conclavis/api/src/guild/GuildMemberLimitUtils';
+import {mapGuildMemberToResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildMemberAuthService} from '@conclavis/api/src/guild/services/member/GuildMemberAuthService';
+import type {GuildMemberEventService} from '@conclavis/api/src/guild/services/member/GuildMemberEventService';
+import type {GuildMemberSearchIndexService} from '@conclavis/api/src/guild/services/member/GuildMemberSearchIndexService';
+import type {GuildMemberValidationService} from '@conclavis/api/src/guild/services/member/GuildMemberValidationService';
+import type {EntityAssetService, PreparedAssetUpload} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {GuildManagedTraitService} from '@conclavis/api/src/traits/GuildManagedTraitService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserGuildSettingsToResponse, mapUserSettingsToResponse} from '@conclavis/api/src/user/UserMappers';
+import {removeGuildFromUserFolders} from '@conclavis/api/src/user/utils/GuildFolderUtils';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {JoinSourceTypes, SystemChannelFlags} from '@conclavis/constants/src/GuildConstants';
+import {MAX_GUILDS_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
 import {
 	DEFAULT_GUILD_FOLDER_ICON,
 	UNCATEGORIZED_FOLDER_ID,
 	UserNotificationSettings,
-} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {MaxGuildMembersError} from '@fluxer/errors/src/domains/guild/MaxGuildMembersError';
-import {MaxGuildsError} from '@fluxer/errors/src/domains/guild/MaxGuildsError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {UnknownGuildMemberError} from '@fluxer/errors/src/domains/guild/UnknownGuildMemberError';
-import {UserNotInVoiceError} from '@fluxer/errors/src/domains/user/UserNotInVoiceError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildMemberUpdateRequest} from '@fluxer/schema/src/domains/guild/GuildRequestSchemas';
+} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {MaxGuildMembersError} from '@conclavis/errors/src/domains/guild/MaxGuildMembersError';
+import {MaxGuildsError} from '@conclavis/errors/src/domains/guild/MaxGuildsError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {UnknownGuildMemberError} from '@conclavis/errors/src/domains/guild/UnknownGuildMemberError';
+import {UserNotInVoiceError} from '@conclavis/errors/src/domains/user/UserNotInVoiceError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildMemberUpdateRequest} from '@conclavis/schema/src/domains/guild/GuildRequestSchemas';
 import {ms} from 'itty-time';
 
 interface MemberUpdateData {

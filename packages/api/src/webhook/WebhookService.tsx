@@ -1,64 +1,64 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs/promises';
-import type {ChannelID, GuildID, UserID, WebhookID, WebhookToken} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createGuildID, createWebhookID, createWebhookToken} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {MessageRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {Webhook} from '@fluxer/api/src/models/Webhook';
-import * as RandomUtils from '@fluxer/api/src/utils/RandomUtils';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import {transform as GitHubTransform} from '@fluxer/api/src/webhook/transformers/GitHubTransformer';
-import {transform as SentryTransform} from '@fluxer/api/src/webhook/transformers/SentryTransformer';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import type {LimitKey} from '@fluxer/constants/src/LimitConfigMetadata';
-import {MAX_WEBHOOKS_PER_CHANNEL, MAX_WEBHOOKS_PER_GUILD} from '@fluxer/constants/src/LimitConstants';
-import {MaxWebhooksPerChannelError} from '@fluxer/errors/src/domains/channel/MaxWebhooksPerChannelError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {MaxWebhooksPerGuildError} from '@fluxer/errors/src/domains/guild/MaxWebhooksPerGuildError';
-import {UnknownWebhookError} from '@fluxer/errors/src/domains/webhook/UnknownWebhookError';
-import type {AllowedMentionsRequest} from '@fluxer/schema/src/domains/message/SharedMessageSchemas';
-import type {GitHubWebhook} from '@fluxer/schema/src/domains/webhook/GitHubWebhookSchemas';
-import type {SentryWebhook} from '@fluxer/schema/src/domains/webhook/SentryWebhookSchemas';
+import type {ChannelID, GuildID, UserID, WebhookID, WebhookToken} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createGuildID, createWebhookID, createWebhookToken} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {MessageRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {Webhook} from '@conclavis/api/src/models/Webhook';
+import * as RandomUtils from '@conclavis/api/src/utils/RandomUtils';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import {transform as GitHubTransform} from '@conclavis/api/src/webhook/transformers/GitHubTransformer';
+import {transform as SentryTransform} from '@conclavis/api/src/webhook/transformers/SentryTransformer';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import type {LimitKey} from '@conclavis/constants/src/LimitConfigMetadata';
+import {MAX_WEBHOOKS_PER_CHANNEL, MAX_WEBHOOKS_PER_GUILD} from '@conclavis/constants/src/LimitConstants';
+import {MaxWebhooksPerChannelError} from '@conclavis/errors/src/domains/channel/MaxWebhooksPerChannelError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {MaxWebhooksPerGuildError} from '@conclavis/errors/src/domains/guild/MaxWebhooksPerGuildError';
+import {UnknownWebhookError} from '@conclavis/errors/src/domains/webhook/UnknownWebhookError';
+import type {AllowedMentionsRequest} from '@conclavis/schema/src/domains/message/SharedMessageSchemas';
+import type {GitHubWebhook} from '@conclavis/schema/src/domains/webhook/GitHubWebhookSchemas';
+import type {SentryWebhook} from '@conclavis/schema/src/domains/webhook/SentryWebhookSchemas';
 import type {
 	WebhookCreateRequest,
 	WebhookMessageRequest,
 	WebhookTokenUpdateRequest,
 	WebhookUpdateRequest,
-} from '@fluxer/schema/src/domains/webhook/WebhookRequestSchemas';
+} from '@conclavis/schema/src/domains/webhook/WebhookRequestSchemas';
 import {seconds} from 'itty-time';
 
 export interface WebhookExecuteMessageData extends Omit<WebhookMessageRequest, 'attachments'> {
@@ -167,7 +167,7 @@ export class WebhookService {
 			webhook,
 			auditLogReason,
 		});
-		getMetricsService().counter({name: 'fluxer.webhooks.created', value: 1});
+		getMetricsService().counter({name: 'conclavis.webhooks.created', value: 1});
 		return webhook;
 	}
 
@@ -268,7 +268,7 @@ export class WebhookService {
 				auditLogReason,
 			});
 		}
-		getMetricsService().counter({name: 'fluxer.webhooks.deleted', value: 1});
+		getMetricsService().counter({name: 'conclavis.webhooks.deleted', value: 1});
 	}
 
 	async deleteWebhookByToken({webhookId, token}: {webhookId: WebhookID; token: WebhookToken}): Promise<void> {
@@ -279,7 +279,7 @@ export class WebhookService {
 			guildId: webhook.guildId,
 			channelId: webhook.channelId,
 		});
-		getMetricsService().counter({name: 'fluxer.webhooks.deleted', value: 1});
+		getMetricsService().counter({name: 'conclavis.webhooks.deleted', value: 1});
 	}
 
 	async executeWebhook({
@@ -322,7 +322,7 @@ export class WebhookService {
 			});
 
 			getMetricsService().counter({
-				name: 'fluxer.webhooks.executed',
+				name: 'conclavis.webhooks.executed',
 				value: 1,
 				dimensions: {webhook_id: webhookId.toString(), success: 'true'},
 			});
@@ -330,7 +330,7 @@ export class WebhookService {
 			return message;
 		} catch (error) {
 			getMetricsService().counter({
-				name: 'fluxer.webhooks.executed',
+				name: 'conclavis.webhooks.executed',
 				value: 1,
 				dimensions: {
 					webhook_id: webhookId.toString(),
@@ -340,7 +340,7 @@ export class WebhookService {
 			});
 			throw error;
 		} finally {
-			getMetricsService().histogram({name: 'fluxer.webhook.execution.latency', valueMs: Date.now() - start});
+			getMetricsService().histogram({name: 'conclavis.webhook.execution.latency', valueMs: Date.now() - start});
 		}
 	}
 
@@ -375,13 +375,13 @@ export class WebhookService {
 			if (delivery) await this.cacheService.set(`github:${webhookId}:${delivery}`, 1, seconds('1 day'));
 
 			getMetricsService().counter({
-				name: 'fluxer.webhooks.executed',
+				name: 'conclavis.webhooks.executed',
 				value: 1,
 				dimensions: {webhook_id: webhookId.toString(), success: 'true'},
 			});
 		} catch (error) {
 			getMetricsService().counter({
-				name: 'fluxer.webhooks.executed',
+				name: 'conclavis.webhooks.executed',
 				value: 1,
 				dimensions: {
 					webhook_id: webhookId.toString(),
@@ -391,7 +391,7 @@ export class WebhookService {
 			});
 			throw error;
 		} finally {
-			getMetricsService().histogram({name: 'fluxer.webhook.execution.latency', valueMs: Date.now() - start});
+			getMetricsService().histogram({name: 'conclavis.webhook.execution.latency', valueMs: Date.now() - start});
 		}
 	}
 
@@ -420,13 +420,13 @@ export class WebhookService {
 			});
 
 			getMetricsService().counter({
-				name: 'fluxer.webhooks.executed',
+				name: 'conclavis.webhooks.executed',
 				value: 1,
 				dimensions: {webhook_id: webhookId.toString(), success: 'true'},
 			});
 		} catch (error) {
 			getMetricsService().counter({
-				name: 'fluxer.webhooks.executed',
+				name: 'conclavis.webhooks.executed',
 				value: 1,
 				dimensions: {
 					webhook_id: webhookId.toString(),
@@ -436,7 +436,7 @@ export class WebhookService {
 			});
 			throw error;
 		} finally {
-			getMetricsService().histogram({name: 'fluxer.webhook.execution.latency', valueMs: Date.now() - start});
+			getMetricsService().histogram({name: 'conclavis.webhook.execution.latency', valueMs: Date.now() - start});
 		}
 	}
 

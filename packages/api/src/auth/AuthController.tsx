@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {requireSudoMode} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {DefaultUserOnly, LoginRequiredAllowSuspicious} from '@fluxer/api/src/middleware/AuthMiddleware';
-import {CaptchaMiddleware} from '@fluxer/api/src/middleware/CaptchaMiddleware';
-import {LocalAuthMiddleware} from '@fluxer/api/src/middleware/LocalAuthMiddleware';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {SudoModeMiddleware} from '@fluxer/api/src/middleware/SudoModeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoApp} from '@fluxer/api/src/types/HonoEnv';
-import {Validator} from '@fluxer/api/src/Validator';
+import {requireSudoMode} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {DefaultUserOnly, LoginRequiredAllowSuspicious} from '@conclavis/api/src/middleware/AuthMiddleware';
+import {CaptchaMiddleware} from '@conclavis/api/src/middleware/CaptchaMiddleware';
+import {LocalAuthMiddleware} from '@conclavis/api/src/middleware/LocalAuthMiddleware';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {SudoModeMiddleware} from '@conclavis/api/src/middleware/SudoModeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoApp} from '@conclavis/api/src/types/HonoEnv';
+import {Validator} from '@conclavis/api/src/Validator';
 import {
 	AuthLoginResponse,
 	AuthorizeIpRequest,
@@ -57,10 +57,16 @@ import {
 	UsernameSuggestionsRequest,
 	UsernameSuggestionsResponse,
 	VerifyEmailRequest,
+	WalletAuthenticateRequest,
+	WalletAuthenticateResponse,
+	WalletChallengeRequest,
+	WalletChallengeResponse,
+	WalletRegisterRequest,
 	WebAuthnAuthenticateRequest,
 	WebAuthnAuthenticationOptionsResponse,
 	WebAuthnMfaRequest,
-} from '@fluxer/schema/src/domains/auth/AuthSchemas';
+} from '@conclavis/schema/src/domains/auth/AuthSchemas';
+import {requireClientIp} from '@conclavis/ip_utils/src/ClientIp';
 
 export function AuthController(app: HonoApp) {
 	app.get(
@@ -665,6 +671,93 @@ export function AuthController(app: HonoApp) {
 		async (ctx) => {
 			await ctx.get('authRequestService').cancelHandoff({code: ctx.req.valid('param').code});
 			return ctx.body(null, 204);
+		},
+	);
+
+	// Wallet Authentication (SIWE / EIP-4361)
+
+	app.post(
+		'/auth/wallet/challenge',
+		LocalAuthMiddleware,
+		RateLimitMiddleware(RateLimitConfigs.AUTH_WALLET_CHALLENGE),
+		Validator('json', WalletChallengeRequest),
+		OpenAPI({
+			operationId: 'wallet_challenge',
+			summary: 'Generate wallet challenge',
+			responseSchema: WalletChallengeResponse,
+			statusCode: 200,
+			security: [],
+			tags: ['Auth'],
+			description: 'Generate a SIWE (Sign-In With Ethereum) challenge message for wallet authentication.',
+		}),
+		async (ctx) => {
+			const {address} = ctx.req.valid('json');
+			const clientIp = requireClientIp(ctx.req.raw);
+			const result = await ctx.get('authWalletService').generateChallenge(address, clientIp, 'login');
+			return ctx.json(result);
+		},
+	);
+
+	app.post(
+		'/auth/wallet/authenticate',
+		LocalAuthMiddleware,
+		RateLimitMiddleware(RateLimitConfigs.AUTH_WALLET_AUTHENTICATE),
+		Validator('json', WalletAuthenticateRequest),
+		OpenAPI({
+			operationId: 'wallet_authenticate',
+			summary: 'Authenticate with wallet',
+			responseSchema: WalletAuthenticateResponse,
+			statusCode: 200,
+			security: [],
+			tags: ['Auth'],
+			description:
+				'Verify a wallet signature and authenticate. Returns a session token for existing users or a wallet ticket for new users who need to complete registration.',
+		}),
+		async (ctx) => {
+			const {message, signature} = ctx.req.valid('json');
+			const result = await ctx.get('authWalletService').verifyAuthentication(message, signature);
+
+			if ('isNew' in result) {
+				return ctx.json({
+					wallet_ticket: result.walletTicket,
+					address: result.address,
+					is_new: true as const,
+				});
+			}
+
+			// Existing user: create a session
+			const user = await ctx.get('userRepository').findUniqueAssert(result.userId);
+			const sessionResult = await ctx.get('authService').createAuthSessionForUser(user, ctx.req.raw);
+			return ctx.json(sessionResult);
+		},
+	);
+
+	app.post(
+		'/auth/wallet/register',
+		LocalAuthMiddleware,
+		RateLimitMiddleware(RateLimitConfigs.AUTH_REGISTER),
+		Validator('json', WalletRegisterRequest),
+		OpenAPI({
+			operationId: 'wallet_register',
+			summary: 'Register with wallet',
+			responseSchema: AuthTokenWithUserIdResponse,
+			statusCode: 200,
+			security: [],
+			tags: ['Auth'],
+			description: 'Complete registration for a new user who authenticated with a wallet.',
+		}),
+		async (ctx) => {
+			const data = ctx.req.valid('json');
+			const {address, chainType} = await ctx.get('authWalletService').resolveWalletTicket(data.wallet_ticket);
+
+			const result = await ctx.get('authRequestService').registerWalletUser({
+				data,
+				request: ctx.req.raw,
+				requestCache: ctx.get('requestCache'),
+				walletAddress: address,
+				chainType,
+			});
+			return ctx.json(result);
 		},
 	);
 }

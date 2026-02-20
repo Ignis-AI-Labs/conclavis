@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {purgeMessageAttachments} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {ChannelEventDispatcher} from '@fluxer/api/src/worker/services/ChannelEventDispatcher';
-import {chunkArray} from '@fluxer/api/src/worker/tasks/utils/MessageDeletion';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {purgeMessageAttachments} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {ChannelEventDispatcher} from '@conclavis/api/src/worker/services/ChannelEventDispatcher';
+import {chunkArray} from '@conclavis/api/src/worker/tasks/utils/MessageDeletion';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 interface MessageDeletionServiceDeps {
 	channelRepository: IChannelRepository;

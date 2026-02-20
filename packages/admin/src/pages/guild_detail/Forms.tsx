@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {DISABLED_OPERATIONS, GUILD_FEATURES, SELF_HOSTED_GUILD_FEATURES} from '@fluxer/admin/src/AdminPackageConstants';
-import {FormFieldGroup} from '@fluxer/admin/src/components/ui/Form/FormFieldGroup';
-import {Input} from '@fluxer/admin/src/components/ui/Input';
-import {VStack} from '@fluxer/admin/src/components/ui/Layout/VStack';
-import {Text} from '@fluxer/admin/src/components/ui/Typography';
-import type {AdminConfig as Config} from '@fluxer/admin/src/types/Config';
-import {Button} from '@fluxer/ui/src/components/Button';
-import {NativeCheckboxItem} from '@fluxer/ui/src/components/CheckboxForm';
-import {CsrfInput} from '@fluxer/ui/src/components/CsrfInput';
+import {DISABLED_OPERATIONS, GUILD_FEATURES, SELF_HOSTED_GUILD_FEATURES} from '@conclavis/admin/src/AdminPackageConstants';
+import {FormFieldGroup} from '@conclavis/admin/src/components/ui/Form/FormFieldGroup';
+import {Input} from '@conclavis/admin/src/components/ui/Input';
+import {VStack} from '@conclavis/admin/src/components/ui/Layout/VStack';
+import {Text} from '@conclavis/admin/src/components/ui/Typography';
+import type {AdminConfig as Config} from '@conclavis/admin/src/types/Config';
+import {Button} from '@conclavis/ui/src/components/Button';
+import {NativeCheckboxItem} from '@conclavis/ui/src/components/CheckboxForm';
+import {CsrfInput} from '@conclavis/ui/src/components/CsrfInput';
 import type {FC} from 'hono/jsx';
 
 interface RenderFeaturesFormProps {

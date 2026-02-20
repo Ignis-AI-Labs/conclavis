@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createAuthHarness, createTestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import type {ApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
+import {createAuthHarness, createTestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import type {ApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
 import {afterAll, beforeAll, beforeEach, describe, expect, it} from 'vitest';
 
 const HTTP_TOO_MANY_REQUESTS = 429;
@@ -58,15 +58,15 @@ describe('Global API rate limit', () => {
 
 		await createBuilder(harness, account.token)
 			.get('/users/@me')
-			.header('x-fluxer-test-enable-rate-limits', 'true')
-			.header('x-fluxer-test-global-rate-limit', '1')
+			.header('x-conclavis-test-enable-rate-limits', 'true')
+			.header('x-conclavis-test-global-rate-limit', '1')
 			.expect(HTTP_STATUS.OK)
 			.execute();
 
 		const rateLimitError = await createBuilder<RateLimitErrorResponse>(harness, account.token)
 			.get('/users/@me')
-			.header('x-fluxer-test-enable-rate-limits', 'true')
-			.header('x-fluxer-test-global-rate-limit', '1')
+			.header('x-conclavis-test-enable-rate-limits', 'true')
+			.header('x-conclavis-test-global-rate-limit', '1')
 			.expect(HTTP_TOO_MANY_REQUESTS, APIErrorCodes.RATE_LIMITED)
 			.execute();
 

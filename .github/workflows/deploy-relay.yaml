@@ -12,7 +12,7 @@ on:
     branches:
       - canary
     paths:
-      - 'fluxer_relay/**'
+      - 'conclavis_relay/**'
 
 concurrency:
   group: deploy-relay
@@ -32,7 +32,7 @@ jobs:
         with:
           ref: ${{ inputs.ref || '' }}
           sparse-checkout: |
-            fluxer_relay
+            conclavis_relay
             scripts/ci
 
       - name: Set up Erlang

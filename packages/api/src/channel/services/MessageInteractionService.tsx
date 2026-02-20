@@ -1,48 +1,48 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {channelIdToUserId} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import {MessageInteractionAuthService} from '@fluxer/api/src/channel/services/interaction/MessageInteractionAuthService';
-import {MessagePinService} from '@fluxer/api/src/channel/services/interaction/MessagePinService';
-import {MessageReactionService} from '@fluxer/api/src/channel/services/interaction/MessageReactionService';
-import {MessageReadStateService} from '@fluxer/api/src/channel/services/interaction/MessageReadStateService';
-import type {MessagePersistenceService} from '@fluxer/api/src/channel/services/message/MessagePersistenceService';
-import type {GatewayDispatchEvent} from '@fluxer/api/src/constants/Gateway';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {MessageReaction} from '@fluxer/api/src/models/MessageReaction';
-import type {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {ChannelTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import type {ChannelPinResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import type {UserPartialResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {channelIdToUserId} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import {MessageInteractionAuthService} from '@conclavis/api/src/channel/services/interaction/MessageInteractionAuthService';
+import {MessagePinService} from '@conclavis/api/src/channel/services/interaction/MessagePinService';
+import {MessageReactionService} from '@conclavis/api/src/channel/services/interaction/MessageReactionService';
+import {MessageReadStateService} from '@conclavis/api/src/channel/services/interaction/MessageReadStateService';
+import type {MessagePersistenceService} from '@conclavis/api/src/channel/services/message/MessagePersistenceService';
+import type {GatewayDispatchEvent} from '@conclavis/api/src/constants/Gateway';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {MessageReaction} from '@conclavis/api/src/models/MessageReaction';
+import type {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {ChannelTypes, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import type {ChannelPinResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import type {UserPartialResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
 
 export class MessageInteractionService {
 	private authService: MessageInteractionAuthService;

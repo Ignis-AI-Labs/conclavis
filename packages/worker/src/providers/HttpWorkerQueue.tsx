@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {DEFAULT_HTTP_WORKER_TIMEOUT_MS} from '@fluxer/constants/src/Timeouts';
+import {DEFAULT_HTTP_WORKER_TIMEOUT_MS} from '@conclavis/constants/src/Timeouts';
 import type {
 	EnqueueOptions,
 	LeasedQueueJob,
 	TracingInterface,
 	WorkerJobPayload,
-} from '@fluxer/worker/src/contracts/WorkerTypes';
-import type {IQueueProvider} from '@fluxer/worker/src/providers/IQueueProvider';
+} from '@conclavis/worker/src/contracts/WorkerTypes';
+import type {IQueueProvider} from '@conclavis/worker/src/providers/IQueueProvider';
 
 export class HttpWorkerQueue implements IQueueProvider {
 	private readonly baseUrl: string;
@@ -131,7 +131,7 @@ export class HttpWorkerQueue implements IQueueProvider {
 				attributes: {
 					'queue.task_types': taskTypes.join(','),
 					'queue.limit': limit,
-					'queue.service': 'fluxer-queue',
+					'queue.service': 'conclavis-queue',
 				},
 			},
 			async () => {

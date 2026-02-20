@@ -1,25 +1,25 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {Readable} from 'node:stream';
-import {DownloadService} from '@fluxer/api/src/download/DownloadService';
-import {MockStorageService} from '@fluxer/api/src/test/mocks/MockStorageService';
+import {DownloadService} from '@conclavis/api/src/download/DownloadService';
+import {MockStorageService} from '@conclavis/api/src/test/mocks/MockStorageService';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 
 function buildManifest(dmg: string): string {
@@ -52,7 +52,7 @@ describe('DownloadService.resolveLatestDesktopRedirect', () => {
 
 	it('falls back to x64 artefact when manifest points to arm64 file', async () => {
 		const manifestKey = 'desktop/stable/darwin/x64/manifest.json';
-		const manifestBody = buildManifest('fluxer-stable-0.0.8-arm64.dmg');
+		const manifestBody = buildManifest('conclavis-stable-0.0.8-arm64.dmg');
 
 		vi.spyOn(storageService, 'streamObject').mockImplementation(async (params) => {
 			if (params.key !== manifestKey) {
@@ -69,8 +69,8 @@ describe('DownloadService.resolveLatestDesktopRedirect', () => {
 		const listObjects = vi
 			.spyOn(storageService, 'listObjects')
 			.mockResolvedValue([
-				{key: 'desktop/stable/darwin/x64/fluxer-stable-0.0.8-arm64.dmg'},
-				{key: 'desktop/stable/darwin/x64/fluxer-stable-0.0.8-x64.dmg'},
+				{key: 'desktop/stable/darwin/x64/conclavis-stable-0.0.8-arm64.dmg'},
+				{key: 'desktop/stable/darwin/x64/conclavis-stable-0.0.8-x64.dmg'},
 			]);
 
 		const result = await downloadService.resolveLatestDesktopRedirect({
@@ -78,18 +78,18 @@ describe('DownloadService.resolveLatestDesktopRedirect', () => {
 			plat: 'darwin',
 			arch: 'x64',
 			format: 'dmg',
-			host: 'api.fluxer.app',
+			host: 'api.conclavis.app',
 			forwardedProto: 'https',
-			requestUrl: 'https://api.fluxer.app/dl/desktop/stable/darwin/x64/latest/dmg',
+			requestUrl: 'https://api.conclavis.app/dl/desktop/stable/darwin/x64/latest/dmg',
 		});
 
-		expect(result).toBe('https://api.fluxer.app/dl/desktop/stable/darwin/x64/fluxer-stable-0.0.8-x64.dmg');
+		expect(result).toBe('https://api.conclavis.app/dl/desktop/stable/darwin/x64/conclavis-stable-0.0.8-x64.dmg');
 		expect(listObjects).toHaveBeenCalledTimes(1);
 	});
 
 	it('uses manifest filename directly when architecture already matches', async () => {
 		const manifestKey = 'desktop/stable/darwin/x64/manifest.json';
-		const manifestBody = buildManifest('fluxer-stable-0.0.8-x64.dmg');
+		const manifestBody = buildManifest('conclavis-stable-0.0.8-x64.dmg');
 
 		vi.spyOn(storageService, 'streamObject').mockImplementation(async (params) => {
 			if (params.key !== manifestKey) {
@@ -108,12 +108,12 @@ describe('DownloadService.resolveLatestDesktopRedirect', () => {
 			plat: 'darwin',
 			arch: 'x64',
 			format: 'dmg',
-			host: 'api.fluxer.app',
+			host: 'api.conclavis.app',
 			forwardedProto: 'https',
-			requestUrl: 'https://api.fluxer.app/dl/desktop/stable/darwin/x64/latest/dmg',
+			requestUrl: 'https://api.conclavis.app/dl/desktop/stable/darwin/x64/latest/dmg',
 		});
 
-		expect(result).toBe('https://api.fluxer.app/dl/desktop/stable/darwin/x64/fluxer-stable-0.0.8-x64.dmg');
+		expect(result).toBe('https://api.conclavis.app/dl/desktop/stable/darwin/x64/conclavis-stable-0.0.8-x64.dmg');
 		expect(storageService.listObjectsSpy).not.toHaveBeenCalled();
 	});
 });

@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import type {User} from '@fluxer/api/src/models/User';
-import type {PasswordChangeRepository} from '@fluxer/api/src/user/repositories/auth/PasswordChangeRepository';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
+import type {User} from '@conclavis/api/src/models/User';
+import type {PasswordChangeRepository} from '@conclavis/api/src/user/repositories/auth/PasswordChangeRepository';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {RateLimitError} from '@conclavis/errors/src/domains/core/RateLimitError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
 import {ms} from 'itty-time';
 
 export interface IAuthServiceForPasswordChange {

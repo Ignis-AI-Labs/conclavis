@@ -1,21 +1,21 @@
 #!/usr/bin/env sh
 
-# Copyright (C) 2026 Fluxer Contributors
+# Copyright (C) 2026 Conclavis Contributors
 #
-# This file is part of Fluxer.
+# This file is part of Conclavis.
 #
-# Fluxer is free software: you can redistribute it and/or modify
+# Conclavis is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# Fluxer is distributed in the hope that it will be useful,
+# Conclavis is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 # GNU Affero General Public License for more details.
 #
 # You should have received a copy of the GNU Affero General Public License
-# along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+# along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
 
 set -eu
 
@@ -35,14 +35,14 @@ start_watch() {
         echo "Admin css input missing, skipping: packages/admin/src/styles/app.css" >&2
         return
       fi
-      pnpm --filter fluxer_admin build:css:watch &
+      pnpm --filter conclavis_admin build:css:watch &
       ;;
     marketing)
       if [ ! -f "packages/marketing/src/styles/app.css" ]; then
         echo "Marketing css input missing, skipping: packages/marketing/src/styles/app.css" >&2
         return
       fi
-      pnpm --filter @fluxer/marketing build:css:watch &
+      pnpm --filter @conclavis/marketing build:css:watch &
       ;;
     *)
       echo "Unknown css watch target: $target" >&2

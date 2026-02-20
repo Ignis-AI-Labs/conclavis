@@ -1,0 +1,28 @@
+{
+	"name": "conclavis_relay_directory",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsgo",
+		"dev": "tsx watch src/index.tsx",
+		"openapi:generate": "tsx scripts/GenerateOpenAPI.tsx",
+		"start": "tsx src/index.tsx",
+		"typecheck": "tsgo --noEmit"
+	},
+	"dependencies": {
+		"@conclavis/config": "workspace:*",
+		"@conclavis/hono": "workspace:*",
+		"@conclavis/openapi": "workspace:*",
+		"@conclavis/schema": "workspace:*",
+		"@hono/node-server": "catalog:",
+		"hono": "catalog:",
+		"pino": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@typescript/native-preview": "catalog:",
+		"tsx": "catalog:"
+	}
+}

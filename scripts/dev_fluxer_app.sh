@@ -4,7 +4,7 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
-app_dir="$repo_root/fluxer_app"
+app_dir="$repo_root/conclavis_app"
 
 shutting_down=0
 child_pid=""

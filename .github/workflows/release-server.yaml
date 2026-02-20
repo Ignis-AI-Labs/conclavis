@@ -5,8 +5,8 @@ on:
     branches: [canary]
     paths:
       - packages/**
-      - fluxer_server/**
-      - fluxer_gateway/**
+      - conclavis_server/**
+      - conclavis_gateway/**
       - pnpm-lock.yaml
       - .github/workflows/release-server.yaml
 
@@ -31,7 +31,7 @@ on:
         required: false
 
       build_server:
-        description: Build Fluxer Server
+        description: Build Conclavis Server
         type: boolean
         default: true
         required: false
@@ -52,7 +52,7 @@ defaults:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME_SERVER: ${{ github.repository_owner }}/fluxer-server
+  IMAGE_NAME_SERVER: ${{ github.repository_owner }}/conclavis-server
   CHANNEL: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.channel) || 'nightly' }}
   SOURCE_REF: >-
     ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.ref)
@@ -99,7 +99,7 @@ jobs:
           --build-server-input "${{ github.event.inputs.build_server }}"
 
   build-server:
-    name: build fluxer server
+    name: build conclavis server
     needs: meta
     if: needs.meta.outputs.build_server == 'true'
     runs-on: blacksmith-8vcpu-ubuntu-2404
@@ -145,7 +145,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: fluxer_server/Dockerfile
+          file: conclavis_server/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.docker_meta.outputs.tags }}
@@ -155,11 +155,11 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.created=${{ needs.meta.outputs.timestamp }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            dev.fluxer.build.channel=${{ needs.meta.outputs.channel }}
-            dev.fluxer.build.number=${{ needs.meta.outputs.build_number }}
-            dev.fluxer.build.sha=${{ github.sha }}
-            dev.fluxer.build.short_sha=${{ needs.meta.outputs.sha_short }}
-            dev.fluxer.build.date=${{ needs.meta.outputs.date }}
+            dev.conclavis.build.channel=${{ needs.meta.outputs.channel }}
+            dev.conclavis.build.number=${{ needs.meta.outputs.build_number }}
+            dev.conclavis.build.sha=${{ github.sha }}
+            dev.conclavis.build.short_sha=${{ needs.meta.outputs.sha_short }}
+            dev.conclavis.build.date=${{ needs.meta.outputs.date }}
           build-args: |
             BUILD_SHA=${{ github.sha }}
             BUILD_NUMBER=${{ needs.meta.outputs.build_number }}
@@ -197,12 +197,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.meta.outputs.version }}
-          name: Fluxer Server v${{ needs.meta.outputs.version }}
+          name: Conclavis Server v${{ needs.meta.outputs.version }}
           draft: false
           prerelease: false
           generate_release_notes: true
           body: |
-            Fluxer Server
+            Conclavis Server
 
             Pull:
             ```bash
@@ -217,7 +217,7 @@ jobs:
             - time: ${{ needs.meta.outputs.timestamp }}
             - channel: stable
 
-            Docs: https://docs.fluxer.app/self-hosting
+            Docs: https://docs.conclavis.app/self-hosting
 
       - name: nightly release
         if: needs.meta.outputs.channel == 'nightly'
@@ -229,7 +229,7 @@ jobs:
           prerelease: true
           generate_release_notes: true
           body: |
-            Nightly Fluxer Server image from canary.
+            Nightly Conclavis Server image from canary.
 
             Pull:
             ```bash

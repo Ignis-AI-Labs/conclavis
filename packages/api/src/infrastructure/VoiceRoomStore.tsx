@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID} from '@fluxer/api/src/BrandedTypes';
+import type {ChannelID, GuildID} from '@conclavis/api/src/BrandedTypes';
 import {
 	VOICE_OCCUPANCY_REGION_KEY_PREFIX,
 	VOICE_OCCUPANCY_SERVER_KEY_PREFIX,
-} from '@fluxer/api/src/voice/VoiceConstants';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
+} from '@conclavis/api/src/voice/VoiceConstants';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
 
 export interface PinnedRoomServer {
 	regionId: string;

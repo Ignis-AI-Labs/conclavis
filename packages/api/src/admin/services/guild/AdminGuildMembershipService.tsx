@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import {createGuildID, createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import {createRequestCache, type RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {JoinSourceTypes} from '@fluxer/constants/src/GuildConstants';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import {createGuildID, createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import {createRequestCache, type RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {JoinSourceTypes} from '@conclavis/constants/src/GuildConstants';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 import type {
 	BanGuildMemberRequest,
 	BulkAddGuildMembersRequest,
 	ForceAddUserToGuildRequest,
 	KickGuildMemberRequest,
-} from '@fluxer/schema/src/domains/admin/AdminGuildSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminGuildSchemas';
 
 interface AdminGuildMembershipServiceDeps {
 	userRepository: IUserRepository;

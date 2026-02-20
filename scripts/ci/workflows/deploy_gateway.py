@@ -13,7 +13,7 @@ from ci_utils import run_step
 STEPS: dict[str, str] = {
     "compile": """
 set -euo pipefail
-cd fluxer_gateway
+cd conclavis_gateway
 rebar3 as prod compile
 """,
     "add_known_hosts": ADD_KNOWN_HOSTS_SCRIPT,
@@ -24,10 +24,10 @@ rebar3 as prod compile
     "deploy": """
 set -euo pipefail
 
-CONTAINER_ID="$(ssh "${SERVER}" "docker ps -q --filter label=com.docker.swarm.service.name=fluxer-gateway_app | head -1")"
+CONTAINER_ID="$(ssh "${SERVER}" "docker ps -q --filter label=com.docker.swarm.service.name=conclavis-gateway_app | head -1")"
 if [ -z "${CONTAINER_ID}" ]; then
-  echo "::error::No running container found for service fluxer-gateway_app"
-  ssh "${SERVER}" "docker ps --filter 'name=fluxer-gateway_app' --format '{{.ID}} {{.Names}} {{.Status}}'" || true
+  echo "::error::No running container found for service conclavis-gateway_app"
+  ssh "${SERVER}" "docker ps --filter 'name=conclavis-gateway_app' --format '{{.ID}} {{.Names}} {{.Status}}'" || true
   exit 1
 fi
 echo "Container: ${CONTAINER_ID}"
@@ -41,7 +41,7 @@ fi
 
 LOCAL_MD5_LINES="$(
   erl -noshell -eval '
-    Files = filelib:wildcard("fluxer_gateway/_build/prod/lib/fluxer_gateway/ebin/*.beam"),
+    Files = filelib:wildcard("conclavis_gateway/_build/prod/lib/conclavis_gateway/ebin/*.beam"),
     lists:foreach(
       fun(F) ->
         {ok, {M, Md5}} = beam_lib:md5(F),
@@ -54,7 +54,7 @@ LOCAL_MD5_LINES="$(
 )"
 
 REMOTE_MD5_LINES="$(
-  ssh "${SERVER}" "docker exec ${CONTAINER_ID} /opt/fluxer_gateway/bin/fluxer_gateway eval '
+  ssh "${SERVER}" "docker exec ${CONTAINER_ID} /opt/conclavis_gateway/bin/conclavis_gateway eval '
     Mods = hot_reload:get_loaded_modules(),
     lists:foreach(
       fun(M) ->

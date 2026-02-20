@@ -1,30 +1,30 @@
 #!/usr/bin/env tsx
 
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {execFileSync} from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import {OpenAPIGenerator} from '@fluxer/openapi/src/OpenAPIGenerator';
-import {printValidationResult, validateSpec} from '@fluxer/openapi/src/output/SpecValidator';
-import {getDefaultOutputPath, readSpec, writeSpec} from '@fluxer/openapi/src/output/SpecWriter';
+import {OpenAPIGenerator} from '@conclavis/openapi/src/OpenAPIGenerator';
+import {printValidationResult, validateSpec} from '@conclavis/openapi/src/output/SpecValidator';
+import {getDefaultOutputPath, readSpec, writeSpec} from '@conclavis/openapi/src/output/SpecWriter';
 
 function parseArgs(): {validateOnly: boolean; outputPath: string | null} {
 	const args = process.argv.slice(2);
@@ -61,7 +61,7 @@ async function main(): Promise<void> {
 	const basePath = findRepositoryRoot();
 	const outputPath = customOutputPath ?? getDefaultOutputPath(basePath);
 
-	console.log('Fluxer OpenAPI Specification Generator');
+	console.log('Conclavis OpenAPI Specification Generator');
 	console.log('======================================');
 	console.log(`Base path: ${basePath}`);
 	console.log(`Output path: ${outputPath}`);
@@ -83,11 +83,11 @@ async function main(): Promise<void> {
 	try {
 		const generator = new OpenAPIGenerator({
 			basePath,
-			title: 'Fluxer API',
+			title: 'Conclavis API',
 			version: '1.0.0',
 			description:
-				'API for Fluxer, a free and open source instant messaging and VoIP platform built for friends, groups, and communities.',
-			serverUrl: 'https://api.fluxer.app/v1',
+				'API for Conclavis, a free and open source instant messaging and VoIP platform built for friends, groups, and communities.',
+			serverUrl: 'https://api.conclavis.app/v1',
 		});
 
 		const spec = await generator.generate();
@@ -132,7 +132,7 @@ async function main(): Promise<void> {
 }
 
 function runResourceOverviewGenerator(basePath: string): void {
-	const scriptPath = path.join(basePath, 'fluxer_docs/scripts/generate_resources.mjs');
+	const scriptPath = path.join(basePath, 'conclavis_docs/scripts/generate_resources.mjs');
 	execFileSync('node', [scriptPath], {stdio: 'inherit'});
 }
 

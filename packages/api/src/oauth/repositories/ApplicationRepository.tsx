@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ApplicationID, createApplicationID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {SYSTEM_USER_ID} from '@fluxer/api/src/constants/Core';
+import {type ApplicationID, createApplicationID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {SYSTEM_USER_ID} from '@conclavis/api/src/constants/Core';
 import {
 	BatchBuilder,
 	buildPatchFromData,
 	executeVersionedUpdate,
 	fetchMany,
 	fetchOne,
-} from '@fluxer/api/src/database/Cassandra';
-import type {ApplicationByOwnerRow, ApplicationRow} from '@fluxer/api/src/database/types/OAuth2Types';
-import {APPLICATION_COLUMNS} from '@fluxer/api/src/database/types/OAuth2Types';
-import {Application} from '@fluxer/api/src/models/Application';
-import type {IApplicationRepository} from '@fluxer/api/src/oauth/repositories/IApplicationRepository';
-import {Applications, ApplicationsByOwner} from '@fluxer/api/src/Tables';
-import {hashPassword} from '@fluxer/api/src/utils/PasswordUtils';
-import {ADMIN_OAUTH2_APPLICATION_ID} from '@fluxer/constants/src/Core';
+} from '@conclavis/api/src/database/Cassandra';
+import type {ApplicationByOwnerRow, ApplicationRow} from '@conclavis/api/src/database/types/OAuth2Types';
+import {APPLICATION_COLUMNS} from '@conclavis/api/src/database/types/OAuth2Types';
+import {Application} from '@conclavis/api/src/models/Application';
+import type {IApplicationRepository} from '@conclavis/api/src/oauth/repositories/IApplicationRepository';
+import {Applications, ApplicationsByOwner} from '@conclavis/api/src/Tables';
+import {hashPassword} from '@conclavis/api/src/utils/PasswordUtils';
+import {ADMIN_OAUTH2_APPLICATION_ID} from '@conclavis/constants/src/Core';
 
 const SELECT_APPLICATION_CQL = Applications.selectCql({
 	where: Applications.where.eq('application_id'),
@@ -69,7 +69,7 @@ function buildAdminApplication(secretHash: string | null): Application {
 	const row: ApplicationRow = {
 		application_id: createApplicationID(ADMIN_OAUTH2_APPLICATION_ID),
 		owner_user_id: SYSTEM_USER_ID,
-		name: 'Fluxer Admin',
+		name: 'Conclavis Admin',
 		bot_user_id: null,
 		bot_is_public: false,
 		bot_require_code_grant: false,

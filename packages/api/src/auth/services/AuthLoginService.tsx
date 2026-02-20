@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
@@ -24,33 +24,33 @@ import {
 	createMfaTicket,
 	createUserID,
 	type UserID,
-} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {KVAccountDeletionQueueService} from '@fluxer/api/src/infrastructure/KVAccountDeletionQueueService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {InviteService} from '@fluxer/api/src/invite/InviteService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {lookupGeoip} from '@fluxer/api/src/utils/IpUtils';
-import * as RandomUtils from '@fluxer/api/src/utils/RandomUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {UserAuthenticatorTypes, UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {IpAuthorizationRequiredError} from '@fluxer/errors/src/domains/auth/IpAuthorizationRequiredError';
-import {IpAuthorizationResendCooldownError} from '@fluxer/errors/src/domains/auth/IpAuthorizationResendCooldownError';
-import {IpAuthorizationResendLimitExceededError} from '@fluxer/errors/src/domains/auth/IpAuthorizationResendLimitExceededError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {RateLimitError} from '@fluxer/errors/src/domains/core/RateLimitError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import {formatGeoipLocation, UNKNOWN_LOCATION} from '@fluxer/geoip/src/GeoipLookup';
-import {requireClientIp} from '@fluxer/ip_utils/src/ClientIp';
-import type {IRateLimitService, RateLimitResult} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {LoginRequest} from '@fluxer/schema/src/domains/auth/AuthSchemas';
+} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {KVAccountDeletionQueueService} from '@conclavis/api/src/infrastructure/KVAccountDeletionQueueService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {InviteService} from '@conclavis/api/src/invite/InviteService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {lookupGeoip} from '@conclavis/api/src/utils/IpUtils';
+import * as RandomUtils from '@conclavis/api/src/utils/RandomUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {UserAuthenticatorTypes, UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {IpAuthorizationRequiredError} from '@conclavis/errors/src/domains/auth/IpAuthorizationRequiredError';
+import {IpAuthorizationResendCooldownError} from '@conclavis/errors/src/domains/auth/IpAuthorizationResendCooldownError';
+import {IpAuthorizationResendLimitExceededError} from '@conclavis/errors/src/domains/auth/IpAuthorizationResendLimitExceededError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {RateLimitError} from '@conclavis/errors/src/domains/core/RateLimitError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import {formatGeoipLocation, UNKNOWN_LOCATION} from '@conclavis/geoip/src/GeoipLookup';
+import {requireClientIp} from '@conclavis/ip_utils/src/ClientIp';
+import type {IRateLimitService, RateLimitResult} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {LoginRequest} from '@conclavis/schema/src/domains/auth/AuthSchemas';
 import type {AuthenticationResponseJSON} from '@simplewebauthn/server';
 import {ms, seconds} from 'itty-time';
 
@@ -206,10 +206,10 @@ export class AuthLoginService {
 			'user-agent': payload.userAgent,
 		};
 		if (payload.platform) {
-			headers['x-fluxer-platform'] = payload.platform;
+			headers['x-conclavis-platform'] = payload.platform;
 		}
 
-		const syntheticRequest = new Request('https://api.fluxer.app/auth/ip-authorization', {
+		const syntheticRequest = new Request('https://api.conclavis.app/auth/ip-authorization', {
 			headers,
 			method: 'POST',
 		});
@@ -237,7 +237,7 @@ export class AuthLoginService {
 		| {user_id: string; token: string}
 		| {mfa: true; ticket: string; allowed_methods: Array<string>; sms_phone_hint: string | null}
 	> {
-		return await withBusinessSpan('fluxer.auth.login', 'fluxer.auth.logins', {}, () =>
+		return await withBusinessSpan('conclavis.auth.login', 'conclavis.auth.logins', {}, () =>
 			this.performLogin({data, request}),
 		);
 	}
@@ -348,7 +348,7 @@ export class AuthLoginService {
 				const geoipResult = await lookupGeoip(clientIp);
 				const clientLocation = formatGeoipLocation(geoipResult) ?? UNKNOWN_LOCATION;
 				const userAgent = request.headers.get('user-agent') || '';
-				const platform = request.headers.get('x-fluxer-platform');
+				const platform = request.headers.get('x-conclavis-platform');
 
 				const cachePayload: IpAuthorizationTicketCache = {
 					userId: currentUser.id.toString(),

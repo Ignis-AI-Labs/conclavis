@@ -1,0 +1,22 @@
+{application, conclavis_gateway, [
+    {description, "Conclavis Gateway"},
+    {vsn, "0.0.0"},
+    {registered, []},
+    {mod, {conclavis_gateway_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        public_key,
+        ssl,
+        inets,
+        jose,
+        cowboy,
+        ezstd,
+        base64url
+    ]},
+    {env, []},
+    {modules, []},
+    {licenses, ["AGPL-3.0-or-later"]},
+    {links, []}
+]}.

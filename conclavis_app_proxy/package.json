@@ -1,0 +1,29 @@
+{
+	"name": "conclavis_app_proxy",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "tsx watch --clear-screen=false src/index.tsx",
+		"start": "tsx src/index.tsx",
+		"typecheck": "tsgo --noEmit"
+	},
+	"dependencies": {
+		"@conclavis/app_proxy": "workspace:*",
+		"@conclavis/cache": "workspace:*",
+		"@conclavis/config": "workspace:*",
+		"@conclavis/hono": "workspace:*",
+		"@conclavis/initialization": "workspace:*",
+		"@conclavis/kv_client": "workspace:*",
+		"@conclavis/logger": "workspace:*",
+		"@conclavis/rate_limit": "workspace:*",
+		"tsx": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@typescript/native-preview": "catalog:"
+	},
+	"packageManager": "pnpm@10.29.3",
+	"_moduleAliases": {
+		"": "src"
+	}
+}

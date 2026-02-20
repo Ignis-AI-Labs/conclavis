@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import type {IKlipyService} from '@fluxer/api/src/infrastructure/IKlipyService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {FLUXER_USER_AGENT} from '@fluxer/constants/src/Core';
-import type {KlipyCategoryTagResponse, KlipyGifResponse} from '@fluxer/schema/src/domains/klipy/KlipySchemas';
+import {Config} from '@conclavis/api/src/Config';
+import type {IKlipyService} from '@conclavis/api/src/infrastructure/IKlipyService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {CONCLAVIS_USER_AGENT} from '@conclavis/constants/src/Core';
+import type {KlipyCategoryTagResponse, KlipyGifResponse} from '@conclavis/schema/src/domains/klipy/KlipySchemas';
 import {ms} from 'itty-time';
 
 const KLIPY_BASE_URL = 'https://api.klipy.com/v2';
 const DEFAULT_MEDIA_FILTER = 'webm';
 const DEFAULT_CONTENT_FILTER = 'low';
-const CLIENT_KEY = 'fluxer';
+const CLIENT_KEY = 'conclavis';
 const MAX_RETRIES = 3;
 const BACKOFF_BASE_DELAY = ms('1 second');
 const CACHE_EXPIRATION_TIME = ms('5 minutes');
@@ -94,7 +94,7 @@ export class KlipyService implements IKlipyService {
 		for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
 			try {
 				const response = await fetch(url.toString(), {
-					headers: {'User-Agent': FLUXER_USER_AGENT},
+					headers: {'User-Agent': CONCLAVIS_USER_AGENT},
 					signal: AbortSignal.timeout(ms('30 seconds')),
 				});
 				if (!response.ok) {
@@ -177,7 +177,7 @@ export class KlipyService implements IKlipyService {
 			},
 		});
 		await fetch(url.toString(), {
-			headers: {'User-Agent': FLUXER_USER_AGENT},
+			headers: {'User-Agent': CONCLAVIS_USER_AGENT},
 			signal: AbortSignal.timeout(ms('30 seconds')),
 		});
 	}

@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createChannelID, createGuildID, createUserID, type GuildID} from '@fluxer/api/src/BrandedTypes';
-import {GatewayRpcClient} from '@fluxer/api/src/infrastructure/GatewayRpcClient';
-import {GatewayRpcMethodErrorCodes} from '@fluxer/api/src/infrastructure/GatewayRpcError';
-import {GatewayService} from '@fluxer/api/src/infrastructure/GatewayService';
-import {MockGatewayRpcTransport} from '@fluxer/api/src/test/mocks/MockGatewayRpcTransport';
-import {CallAlreadyExistsError} from '@fluxer/errors/src/domains/channel/CallAlreadyExistsError';
-import {InvalidChannelTypeForCallError} from '@fluxer/errors/src/domains/channel/InvalidChannelTypeForCallError';
-import {NoActiveCallError} from '@fluxer/errors/src/domains/channel/NoActiveCallError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {BadGatewayError} from '@fluxer/errors/src/domains/core/BadGatewayError';
-import {GatewayTimeoutError} from '@fluxer/errors/src/domains/core/GatewayTimeoutError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {ServiceUnavailableError} from '@fluxer/errors/src/domains/core/ServiceUnavailableError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {UserNotInVoiceError} from '@fluxer/errors/src/domains/user/UserNotInVoiceError';
+import {createChannelID, createGuildID, createUserID, type GuildID} from '@conclavis/api/src/BrandedTypes';
+import {GatewayRpcClient} from '@conclavis/api/src/infrastructure/GatewayRpcClient';
+import {GatewayRpcMethodErrorCodes} from '@conclavis/api/src/infrastructure/GatewayRpcError';
+import {GatewayService} from '@conclavis/api/src/infrastructure/GatewayService';
+import {MockGatewayRpcTransport} from '@conclavis/api/src/test/mocks/MockGatewayRpcTransport';
+import {CallAlreadyExistsError} from '@conclavis/errors/src/domains/channel/CallAlreadyExistsError';
+import {InvalidChannelTypeForCallError} from '@conclavis/errors/src/domains/channel/InvalidChannelTypeForCallError';
+import {NoActiveCallError} from '@conclavis/errors/src/domains/channel/NoActiveCallError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {BadGatewayError} from '@conclavis/errors/src/domains/core/BadGatewayError';
+import {GatewayTimeoutError} from '@conclavis/errors/src/domains/core/GatewayTimeoutError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {ServiceUnavailableError} from '@conclavis/errors/src/domains/core/ServiceUnavailableError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {UserNotInVoiceError} from '@conclavis/errors/src/domains/user/UserNotInVoiceError';
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 
 describe('GatewayRpcService Error Handling', () => {

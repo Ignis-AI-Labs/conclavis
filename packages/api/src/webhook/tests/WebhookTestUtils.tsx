@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createMultipartFormData} from '@fluxer/api/src/channel/tests/AttachmentTestUtils';
-import {getPngDataUrl, VALID_PNG_BASE64} from '@fluxer/api/src/emoji/tests/EmojiTestUtils';
-import type {ApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {createBuilder, createBuilderWithoutAuth} from '@fluxer/api/src/test/TestRequestBuilder';
-import {ManagedTraits} from '@fluxer/constants/src/ManagedTraits';
-import type {GuildEmojiWithUserResponse} from '@fluxer/schema/src/domains/guild/GuildEmojiSchemas';
-import type {MessageResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import type {WebhookResponse, WebhookTokenResponse} from '@fluxer/schema/src/domains/webhook/WebhookSchemas';
+import {createMultipartFormData} from '@conclavis/api/src/channel/tests/AttachmentTestUtils';
+import {getPngDataUrl, VALID_PNG_BASE64} from '@conclavis/api/src/emoji/tests/EmojiTestUtils';
+import type {ApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {createBuilder, createBuilderWithoutAuth} from '@conclavis/api/src/test/TestRequestBuilder';
+import {ManagedTraits} from '@conclavis/constants/src/ManagedTraits';
+import type {GuildEmojiWithUserResponse} from '@conclavis/schema/src/domains/guild/GuildEmojiSchemas';
+import type {MessageResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import type {WebhookResponse, WebhookTokenResponse} from '@conclavis/schema/src/domains/webhook/WebhookSchemas';
 
 export async function createWebhook(
 	harness: ApiTestHarness,

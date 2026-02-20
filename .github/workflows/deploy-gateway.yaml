@@ -12,7 +12,7 @@ on:
     branches:
       - canary
     paths:
-      - 'fluxer_gateway/**'
+      - 'conclavis_gateway/**'
 
 concurrency:
   group: deploy-gateway
@@ -32,7 +32,7 @@ jobs:
         with:
           ref: ${{ inputs.ref || '' }}
           sparse-checkout: |
-            fluxer_gateway
+            conclavis_gateway
             scripts/ci
 
       - name: Set up Erlang

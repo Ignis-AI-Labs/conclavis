@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
 import {promisify} from 'node:util';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import * as AgeUtils from '@fluxer/api/src/utils/AgeUtils';
-import * as RandomUtils from '@fluxer/api/src/utils/RandomUtils';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {BotUserAuthEndpointAccessDeniedError} from '@fluxer/errors/src/domains/auth/BotUserAuthEndpointAccessDeniedError';
-import {AccountPermanentlySuspendedError} from '@fluxer/errors/src/domains/user/AccountPermanentlySuspendedError';
-import {AccountTemporarilySuspendedError} from '@fluxer/errors/src/domains/user/AccountTemporarilySuspendedError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import * as AgeUtils from '@conclavis/api/src/utils/AgeUtils';
+import * as RandomUtils from '@conclavis/api/src/utils/RandomUtils';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {BotUserAuthEndpointAccessDeniedError} from '@conclavis/errors/src/domains/auth/BotUserAuthEndpointAccessDeniedError';
+import {AccountPermanentlySuspendedError} from '@conclavis/errors/src/domains/user/AccountPermanentlySuspendedError';
+import {AccountTemporarilySuspendedError} from '@conclavis/errors/src/domains/user/AccountTemporarilySuspendedError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
 import {ms} from 'itty-time';
 
 const randomBytesAsync = promisify(crypto.randomBytes);
@@ -78,7 +78,7 @@ export class AuthUtilityService {
 			token = token.slice(0, 36);
 		}
 
-		return `flx_${token}`;
+		return `ccl_${token}`;
 	}
 
 	generateBackupCodes(): Array<string> {

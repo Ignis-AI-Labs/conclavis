@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {AndroidIcon} from '@fluxer/marketing/src/components/icons/AndroidIcon';
-import {AppleIcon} from '@fluxer/marketing/src/components/icons/AppleIcon';
-import {CaretDownIcon} from '@fluxer/marketing/src/components/icons/CaretDownIcon';
-import {DownloadIcon} from '@fluxer/marketing/src/components/icons/DownloadIcon';
-import {LinuxIcon} from '@fluxer/marketing/src/components/icons/LinuxIcon';
-import {WindowsIcon} from '@fluxer/marketing/src/components/icons/WindowsIcon';
-import type {MarketingContext, MarketingPlatform} from '@fluxer/marketing/src/MarketingContext';
-import {apiUrl, href, isCanary} from '@fluxer/marketing/src/UrlUtils';
+import {AndroidIcon} from '@conclavis/marketing/src/components/icons/AndroidIcon';
+import {AppleIcon} from '@conclavis/marketing/src/components/icons/AppleIcon';
+import {CaretDownIcon} from '@conclavis/marketing/src/components/icons/CaretDownIcon';
+import {DownloadIcon} from '@conclavis/marketing/src/components/icons/DownloadIcon';
+import {LinuxIcon} from '@conclavis/marketing/src/components/icons/LinuxIcon';
+import {WindowsIcon} from '@conclavis/marketing/src/components/icons/WindowsIcon';
+import type {MarketingContext, MarketingPlatform} from '@conclavis/marketing/src/MarketingContext';
+import {apiUrl, href, isCanary} from '@conclavis/marketing/src/UrlUtils';
 
 export type ButtonStyle = 'light' | 'dark';
 
@@ -141,7 +141,7 @@ export function renderWithOverlay(ctx: MarketingContext, idPrefix: string | null
 					class={`inline-flex items-center justify-center gap-2 rounded-2xl ${lightBg} px-5 py-3 font-semibold text-base md:px-6 md:py-3.5 md:text-lg ${lightText} shadow-lg transition-colors hover:bg-white/90`}
 				>
 					<DownloadIcon class="h-5 w-5 shrink-0" />
-					<span>{ctx.i18n.getMessage('download.download_fluxer', ctx.locale)}</span>
+					<span>{ctx.i18n.getMessage('download.download_conclavis', ctx.locale)}</span>
 				</a>
 			);
 			break;

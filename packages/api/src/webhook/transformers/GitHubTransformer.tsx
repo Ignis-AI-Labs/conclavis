@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
@@ -22,19 +22,19 @@ import {
 	transformCheckSuite,
 	transformDiscussion,
 	transformDiscussionComment,
-} from '@fluxer/api/src/webhook/transformers/GitHubCheckTransformer';
+} from '@conclavis/api/src/webhook/transformers/GitHubCheckTransformer';
 import {
 	transformCommitComment,
 	transformCreate,
 	transformDelete,
 	transformPush,
-} from '@fluxer/api/src/webhook/transformers/GitHubCommitTransformer';
-import {transformIssue, transformIssueComment} from '@fluxer/api/src/webhook/transformers/GitHubIssueTransformer';
+} from '@conclavis/api/src/webhook/transformers/GitHubCommitTransformer';
+import {transformIssue, transformIssueComment} from '@conclavis/api/src/webhook/transformers/GitHubIssueTransformer';
 import {
 	transformPullRequest,
 	transformPullRequestReview,
 	transformPullRequestReviewComment,
-} from '@fluxer/api/src/webhook/transformers/GitHubPullRequestTransformer';
+} from '@conclavis/api/src/webhook/transformers/GitHubPullRequestTransformer';
 import {
 	transformFork,
 	transformMember,
@@ -42,9 +42,9 @@ import {
 	transformRelease,
 	transformRepository,
 	transformWatch,
-} from '@fluxer/api/src/webhook/transformers/GitHubRepositoryTransformer';
-import type {RichEmbedRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {GitHubWebhook} from '@fluxer/schema/src/domains/webhook/GitHubWebhookSchemas';
+} from '@conclavis/api/src/webhook/transformers/GitHubRepositoryTransformer';
+import type {RichEmbedRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {GitHubWebhook} from '@conclavis/schema/src/domains/webhook/GitHubWebhookSchemas';
 
 export async function transform(event: string, body: GitHubWebhook): Promise<RichEmbedRequest | null> {
 	switch (event) {

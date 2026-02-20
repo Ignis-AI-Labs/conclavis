@@ -1,46 +1,46 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomBytes, randomUUID} from 'node:crypto';
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IBlueskyOAuthService} from '@fluxer/api/src/bluesky/IBlueskyOAuthService';
-import {mapConnectionToResponse} from '@fluxer/api/src/connection/ConnectionMappers';
-import {BlueskyOAuthNotEnabledError} from '@fluxer/api/src/connection/errors/BlueskyOAuthNotEnabledError';
-import {ConnectionAlreadyExistsError} from '@fluxer/api/src/connection/errors/ConnectionAlreadyExistsError';
-import {ConnectionInvalidTypeError} from '@fluxer/api/src/connection/errors/ConnectionInvalidTypeError';
-import {ConnectionLimitReachedError} from '@fluxer/api/src/connection/errors/ConnectionLimitReachedError';
-import {ConnectionNotFoundError} from '@fluxer/api/src/connection/errors/ConnectionNotFoundError';
-import {ConnectionVerificationFailedError} from '@fluxer/api/src/connection/errors/ConnectionVerificationFailedError';
-import type {IConnectionRepository, UpdateConnectionParams} from '@fluxer/api/src/connection/IConnectionRepository';
-import {IConnectionService, type InitiateConnectionResult} from '@fluxer/api/src/connection/IConnectionService';
-import {BlueskyOAuthVerifier} from '@fluxer/api/src/connection/verification/BlueskyOAuthVerifier';
-import {DomainConnectionVerifier} from '@fluxer/api/src/connection/verification/DomainConnectionVerifier';
-import type {IConnectionVerifier} from '@fluxer/api/src/connection/verification/IConnectionVerifier';
-import type {UserConnectionRow} from '@fluxer/api/src/database/types/ConnectionTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IBlueskyOAuthService} from '@conclavis/api/src/bluesky/IBlueskyOAuthService';
+import {mapConnectionToResponse} from '@conclavis/api/src/connection/ConnectionMappers';
+import {BlueskyOAuthNotEnabledError} from '@conclavis/api/src/connection/errors/BlueskyOAuthNotEnabledError';
+import {ConnectionAlreadyExistsError} from '@conclavis/api/src/connection/errors/ConnectionAlreadyExistsError';
+import {ConnectionInvalidTypeError} from '@conclavis/api/src/connection/errors/ConnectionInvalidTypeError';
+import {ConnectionLimitReachedError} from '@conclavis/api/src/connection/errors/ConnectionLimitReachedError';
+import {ConnectionNotFoundError} from '@conclavis/api/src/connection/errors/ConnectionNotFoundError';
+import {ConnectionVerificationFailedError} from '@conclavis/api/src/connection/errors/ConnectionVerificationFailedError';
+import type {IConnectionRepository, UpdateConnectionParams} from '@conclavis/api/src/connection/IConnectionRepository';
+import {IConnectionService, type InitiateConnectionResult} from '@conclavis/api/src/connection/IConnectionService';
+import {BlueskyOAuthVerifier} from '@conclavis/api/src/connection/verification/BlueskyOAuthVerifier';
+import {DomainConnectionVerifier} from '@conclavis/api/src/connection/verification/DomainConnectionVerifier';
+import type {IConnectionVerifier} from '@conclavis/api/src/connection/verification/IConnectionVerifier';
+import type {UserConnectionRow} from '@conclavis/api/src/database/types/ConnectionTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
 import {
 	CONNECTION_VERIFICATION_TOKEN_LENGTH,
 	type ConnectionType,
 	ConnectionTypes,
 	ConnectionVisibilityFlags,
 	MAX_CONNECTIONS_PER_USER,
-} from '@fluxer/constants/src/ConnectionConstants';
+} from '@conclavis/constants/src/ConnectionConstants';
 
 export class ConnectionService extends IConnectionService {
 	constructor(

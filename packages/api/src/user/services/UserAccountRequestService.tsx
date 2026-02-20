@@ -1,52 +1,52 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {AuthMfaService} from '@fluxer/api/src/auth/services/AuthMfaService';
-import {requireSudoMode, type SudoVerificationResult} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {createChannelID, createGuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import type {UserConnectionRow} from '@fluxer/api/src/database/types/ConnectionTypes';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {EmailChangeService} from '@fluxer/api/src/user/services/EmailChangeService';
-import type {UserService} from '@fluxer/api/src/user/services/UserService';
-import {mapUserToPartialResponseWithCache} from '@fluxer/api/src/user/UserCacheHelpers';
-import {createPremiumClearPatch, shouldStripExpiredPremium} from '@fluxer/api/src/user/UserHelpers';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {AuthMfaService} from '@conclavis/api/src/auth/services/AuthMfaService';
+import {requireSudoMode, type SudoVerificationResult} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {createChannelID, createGuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import type {UserConnectionRow} from '@conclavis/api/src/database/types/ConnectionTypes';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {EmailChangeService} from '@conclavis/api/src/user/services/EmailChangeService';
+import type {UserService} from '@conclavis/api/src/user/services/UserService';
+import {mapUserToPartialResponseWithCache} from '@conclavis/api/src/user/UserCacheHelpers';
+import {createPremiumClearPatch, shouldStripExpiredPremium} from '@conclavis/api/src/user/UserHelpers';
 import {
 	mapGuildMemberToProfileResponse,
 	mapUserToPrivateResponse,
 	mapUserToProfileResponse,
-} from '@fluxer/api/src/user/UserMappers';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {UnauthorizedError} from '@fluxer/errors/src/domains/core/UnauthorizedError';
-import {AccountSuspiciousActivityError} from '@fluxer/errors/src/domains/user/AccountSuspiciousActivityError';
-import type {ConnectionResponse} from '@fluxer/schema/src/domains/connection/ConnectionSchemas';
-import type {UserUpdateWithVerificationRequest} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
-import type {UserPrivateResponse, UserProfileFullResponse} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+} from '@conclavis/api/src/user/UserMappers';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {UnauthorizedError} from '@conclavis/errors/src/domains/core/UnauthorizedError';
+import {AccountSuspiciousActivityError} from '@conclavis/errors/src/domains/user/AccountSuspiciousActivityError';
+import type {ConnectionResponse} from '@conclavis/schema/src/domains/connection/ConnectionSchemas';
+import type {UserUpdateWithVerificationRequest} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
+import type {UserPrivateResponse, UserProfileFullResponse} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
 import type {Context} from 'hono';
 import type {z} from 'zod';
 

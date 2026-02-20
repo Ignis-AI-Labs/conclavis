@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AttachmentDecayService} from '@fluxer/api/src/attachment/AttachmentDecayService';
+import {AttachmentDecayService} from '@conclavis/api/src/attachment/AttachmentDecayService';
 import type {
 	AttachmentID,
 	ChannelID,
@@ -27,45 +27,45 @@ import type {
 	StickerID,
 	UserID,
 	WebhookID,
-} from '@fluxer/api/src/BrandedTypes';
-import {createAttachmentID, createGuildID} from '@fluxer/api/src/BrandedTypes';
-import type {AttachmentToProcess} from '@fluxer/api/src/channel/AttachmentDTOs';
-import type {MessageUpdateRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import {AttachmentProcessingService} from '@fluxer/api/src/channel/services/message/AttachmentProcessingService';
-import {MessageContentService} from '@fluxer/api/src/channel/services/message/MessageContentService';
-import {MessageEmbedAttachmentResolver} from '@fluxer/api/src/channel/services/message/MessageEmbedAttachmentResolver';
-import {VIRUS_MESSAGE_PREFIX, VIRUS_RECIPE_SUGGESTIONS} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import {MessageStickerService} from '@fluxer/api/src/channel/services/message/MessageStickerService';
+} from '@conclavis/api/src/BrandedTypes';
+import {createAttachmentID, createGuildID} from '@conclavis/api/src/BrandedTypes';
+import type {AttachmentToProcess} from '@conclavis/api/src/channel/AttachmentDTOs';
+import type {MessageUpdateRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import {AttachmentProcessingService} from '@conclavis/api/src/channel/services/message/AttachmentProcessingService';
+import {MessageContentService} from '@conclavis/api/src/channel/services/message/MessageContentService';
+import {MessageEmbedAttachmentResolver} from '@conclavis/api/src/channel/services/message/MessageEmbedAttachmentResolver';
+import {VIRUS_MESSAGE_PREFIX, VIRUS_RECIPE_SUGGESTIONS} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import {MessageStickerService} from '@conclavis/api/src/channel/services/message/MessageStickerService';
 import type {
 	MessageAttachment,
 	MessageEmbed,
 	MessageReference,
 	MessageStickerItem,
-} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {EmbedService} from '@fluxer/api/src/infrastructure/EmbedService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {ISnowflakeService} from '@fluxer/api/src/infrastructure/ISnowflakeService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {MessageSnapshot} from '@fluxer/api/src/models/MessageSnapshot';
-import type {User} from '@fluxer/api/src/models/User';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {MessageFlags, Permissions, SENDABLE_MESSAGE_FLAGS} from '@fluxer/constants/src/ChannelConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
-import type {RichEmbedRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {AllowedMentionsRequest} from '@fluxer/schema/src/domains/message/SharedMessageSchemas';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import * as BucketUtils from '@fluxer/snowflake/src/SnowflakeBuckets';
-import type {IVirusScanService} from '@fluxer/virus_scan/src/IVirusScanService';
+} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {EmbedService} from '@conclavis/api/src/infrastructure/EmbedService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {ISnowflakeService} from '@conclavis/api/src/infrastructure/ISnowflakeService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {MessageSnapshot} from '@conclavis/api/src/models/MessageSnapshot';
+import type {User} from '@conclavis/api/src/models/User';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {MessageFlags, Permissions, SENDABLE_MESSAGE_FLAGS} from '@conclavis/constants/src/ChannelConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
+import type {RichEmbedRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {AllowedMentionsRequest} from '@conclavis/schema/src/domains/message/SharedMessageSchemas';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
+import * as BucketUtils from '@conclavis/snowflake/src/SnowflakeBuckets';
+import type {IVirusScanService} from '@conclavis/virus_scan/src/IVirusScanService';
 
 interface CreateMessageParams {
 	messageId: MessageID;

@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {LiveKitService} from '@fluxer/api/src/infrastructure/LiveKitService';
-import type {PinnedRoomServer, VoiceRoomStore} from '@fluxer/api/src/infrastructure/VoiceRoomStore';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {VoiceAccessContext, VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import type {VoiceRegionAvailability, VoiceServerRecord} from '@fluxer/api/src/voice/VoiceModel';
-import {resolveVoiceRegionPreference, selectVoiceRegionId} from '@fluxer/api/src/voice/VoiceRegionSelection';
-import {generateConnectionId} from '@fluxer/api/src/words/Words';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import {UnclaimedAccountCannotJoinOneOnOneVoiceCallsError} from '@fluxer/errors/src/domains/channel/UnclaimedAccountCannotJoinOneOnOneVoiceCallsError';
-import {UnclaimedAccountCannotJoinVoiceChannelsError} from '@fluxer/errors/src/domains/channel/UnclaimedAccountCannotJoinVoiceChannelsError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {UnknownGuildMemberError} from '@fluxer/errors/src/domains/guild/UnknownGuildMemberError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {ChannelID, GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {LiveKitService} from '@conclavis/api/src/infrastructure/LiveKitService';
+import type {PinnedRoomServer, VoiceRoomStore} from '@conclavis/api/src/infrastructure/VoiceRoomStore';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {VoiceAccessContext, VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import type {VoiceRegionAvailability, VoiceServerRecord} from '@conclavis/api/src/voice/VoiceModel';
+import {resolveVoiceRegionPreference, selectVoiceRegionId} from '@conclavis/api/src/voice/VoiceRegionSelection';
+import {generateConnectionId} from '@conclavis/api/src/words/Words';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import {UnclaimedAccountCannotJoinOneOnOneVoiceCallsError} from '@conclavis/errors/src/domains/channel/UnclaimedAccountCannotJoinOneOnOneVoiceCallsError';
+import {UnclaimedAccountCannotJoinVoiceChannelsError} from '@conclavis/errors/src/domains/channel/UnclaimedAccountCannotJoinVoiceChannelsError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {UnknownGuildMemberError} from '@conclavis/errors/src/domains/guild/UnknownGuildMemberError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 
 interface GetVoiceTokenParams {
 	guildId?: GuildID;

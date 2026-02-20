@@ -1,0 +1,22 @@
+PackageIdentifier: Conclavis.Conclavis
+PackageVersion: PLACEHOLDER_VERSION
+PackageLocale: en-US
+Publisher: Conclavis Contributors
+PublisherUrl: https://conclavis.app
+PublisherSupportUrl: https://github.com/conclavisapp/conclavis/issues
+PackageName: Conclavis
+PackageUrl: https://conclavis.app
+License: AGPL-3.0-or-later
+LicenseUrl: https://github.com/conclavisapp/conclavis/blob/main/LICENCE
+ShortDescription: Instant messaging and VoIP application
+Description: Conclavis is a free and open-source instant messaging and voice-over-IP application. It provides text chat, voice calls, video calls, and screen sharing in a modern, privacy-respecting interface.
+Tags:
+  - chat
+  - messaging
+  - voip
+  - voice
+  - video
+  - communication
+  - open-source
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {User} from '@fluxer/api/src/models/User';
-import {convertToSearchableGuildMember} from '@fluxer/api/src/search/guild_member/GuildMemberSearchSerializer';
-import type {IGuildMemberSearchService} from '@fluxer/api/src/search/IGuildMemberSearchService';
-import {MeilisearchSearchServiceBase} from '@fluxer/api/src/search/meilisearch/MeilisearchSearchServiceBase';
-import type {MeilisearchGuildMemberAdapterOptions} from '@fluxer/meilisearch_search/src/adapters/MeilisearchGuildMemberAdapter';
-import {MeilisearchGuildMemberAdapter} from '@fluxer/meilisearch_search/src/adapters/MeilisearchGuildMemberAdapter';
-import type {SearchResult as SchemaSearchResult} from '@fluxer/schema/src/contracts/search/SearchAdapterTypes';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {User} from '@conclavis/api/src/models/User';
+import {convertToSearchableGuildMember} from '@conclavis/api/src/search/guild_member/GuildMemberSearchSerializer';
+import type {IGuildMemberSearchService} from '@conclavis/api/src/search/IGuildMemberSearchService';
+import {MeilisearchSearchServiceBase} from '@conclavis/api/src/search/meilisearch/MeilisearchSearchServiceBase';
+import type {MeilisearchGuildMemberAdapterOptions} from '@conclavis/meilisearch_search/src/adapters/MeilisearchGuildMemberAdapter';
+import {MeilisearchGuildMemberAdapter} from '@conclavis/meilisearch_search/src/adapters/MeilisearchGuildMemberAdapter';
+import type {SearchResult as SchemaSearchResult} from '@conclavis/schema/src/contracts/search/SearchAdapterTypes';
 import type {
 	GuildMemberSearchFilters,
 	SearchableGuildMember,
-} from '@fluxer/schema/src/contracts/search/SearchDocumentTypes';
+} from '@conclavis/schema/src/contracts/search/SearchDocumentTypes';
 
 const DEFAULT_LIMIT = 25;
 

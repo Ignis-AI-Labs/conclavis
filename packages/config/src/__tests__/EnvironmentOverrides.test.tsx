@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {buildEnvOverrides, parseEnvValue, setNestedValue} from '@fluxer/config/src/config_loader/EnvironmentOverrides';
+import {buildEnvOverrides, parseEnvValue, setNestedValue} from '@conclavis/config/src/config_loader/EnvironmentOverrides';
 import {describe, expect, test} from 'vitest';
 
 describe('parseEnvValue', () => {
@@ -95,12 +95,12 @@ describe('setNestedValue', () => {
 describe('buildEnvOverrides', () => {
 	test('extracts env vars with the given prefix', () => {
 		const env = {
-			FLUXER_CONFIG__ENV: 'production',
-			FLUXER_CONFIG__DATABASE__HOST: 'db.example.com',
+			CONCLAVIS_CONFIG__ENV: 'production',
+			CONCLAVIS_CONFIG__DATABASE__HOST: 'db.example.com',
 			UNRELATED_VAR: 'ignored',
 		} as NodeJS.ProcessEnv;
 
-		const result = buildEnvOverrides(env, 'FLUXER_CONFIG__');
+		const result = buildEnvOverrides(env, 'CONCLAVIS_CONFIG__');
 		expect(result).toEqual({
 			env: 'production',
 			database: {host: 'db.example.com'},
@@ -109,28 +109,28 @@ describe('buildEnvOverrides', () => {
 
 	test('lowercases key segments', () => {
 		const env = {
-			FLUXER_CONFIG__DATABASE__PORT: '5432',
+			CONCLAVIS_CONFIG__DATABASE__PORT: '5432',
 		} as NodeJS.ProcessEnv;
 
-		const result = buildEnvOverrides(env, 'FLUXER_CONFIG__');
+		const result = buildEnvOverrides(env, 'CONCLAVIS_CONFIG__');
 		expect(result).toEqual({database: {port: 5432}});
 	});
 
 	test('skips keys that are exactly the prefix with no remainder', () => {
 		const env = {
-			FLUXER_CONFIG__: 'ignored',
+			CONCLAVIS_CONFIG__: 'ignored',
 		} as NodeJS.ProcessEnv;
 
-		const result = buildEnvOverrides(env, 'FLUXER_CONFIG__');
+		const result = buildEnvOverrides(env, 'CONCLAVIS_CONFIG__');
 		expect(result).toEqual({});
 	});
 
 	test('skips undefined values', () => {
 		const env = {
-			FLUXER_CONFIG__MISSING: undefined,
+			CONCLAVIS_CONFIG__MISSING: undefined,
 		} as NodeJS.ProcessEnv;
 
-		const result = buildEnvOverrides(env, 'FLUXER_CONFIG__');
+		const result = buildEnvOverrides(env, 'CONCLAVIS_CONFIG__');
 		expect(result).toEqual({});
 	});
 
@@ -148,7 +148,7 @@ describe('buildEnvOverrides', () => {
 			UNRELATED: 'value',
 		} as NodeJS.ProcessEnv;
 
-		const result = buildEnvOverrides(env, 'FLUXER_CONFIG__');
+		const result = buildEnvOverrides(env, 'CONCLAVIS_CONFIG__');
 		expect(result).toEqual({});
 	});
 });

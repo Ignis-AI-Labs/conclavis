@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomUUID} from 'node:crypto';
-import type {ISnowflakeService} from '@fluxer/api/src/infrastructure/ISnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
+import type {ISnowflakeService} from '@conclavis/api/src/infrastructure/ISnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
 import {
-	FLUXER_EPOCH,
+	CONCLAVIS_EPOCH,
 	MAX_SEQUENCE,
 	MAX_WORKER_ID,
 	SEQUENCE_BITS,
 	TIMESTAMP_SHIFT,
-} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/snowflake/src/Snowflake';
 import {seconds} from 'itty-time';
 
 const MAX_SEQ = Number(MAX_SEQUENCE);
@@ -48,7 +48,7 @@ export class SnowflakeService implements ISnowflakeService {
 	private shutdownRequested: boolean = false;
 
 	constructor(kvClient?: IKVProvider) {
-		this.epoch = BigInt(FLUXER_EPOCH);
+		this.epoch = BigInt(CONCLAVIS_EPOCH);
 		this.seq = 0;
 		this.lastSeqExhaustion = 0n;
 		this.instanceId = randomUUID();

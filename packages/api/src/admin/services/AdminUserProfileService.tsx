@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {mapUserToAdminResponse} from '@fluxer/api/src/admin/models/UserTypes';
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import type {AdminUserUpdatePropagator} from '@fluxer/api/src/admin/services/AdminUserUpdatePropagator';
-import {createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {GuildMemberSearchIndexService} from '@fluxer/api/src/guild/services/member/GuildMemberSearchIndexService';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {EntityAssetService, PreparedAssetUpload} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {TagAlreadyTakenError} from '@fluxer/errors/src/domains/user/TagAlreadyTakenError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import {mapUserToAdminResponse} from '@conclavis/api/src/admin/models/UserTypes';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import type {AdminUserUpdatePropagator} from '@conclavis/api/src/admin/services/AdminUserUpdatePropagator';
+import {createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {GuildMemberSearchIndexService} from '@conclavis/api/src/guild/services/member/GuildMemberSearchIndexService';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {EntityAssetService, PreparedAssetUpload} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {TagAlreadyTakenError} from '@conclavis/errors/src/domains/user/TagAlreadyTakenError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 import type {
 	ChangeDobRequest,
 	ChangeEmailRequest,
@@ -42,7 +42,7 @@ import type {
 	SetUserBotStatusRequest,
 	SetUserSystemStatusRequest,
 	VerifyUserEmailRequest,
-} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
 import {types} from 'cassandra-driver';
 
 interface AdminUserProfileServiceDeps {

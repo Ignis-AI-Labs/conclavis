@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
@@ -26,18 +26,18 @@ import {
 	isTextPerk,
 	PLUTONIUM_PERKS,
 	type PlutoniumPerk,
-} from '@fluxer/constants/src/PlutoniumPerks';
-import {FinalCtaSection} from '@fluxer/marketing/src/components/FinalCtaSection';
-import {defaultHeroPadding, HeroBase} from '@fluxer/marketing/src/components/HeroBase';
-import {CheckIcon} from '@fluxer/marketing/src/components/icons/CheckIcon';
-import {CrossIcon} from '@fluxer/marketing/src/components/icons/CrossIcon';
-import {FluxerPremiumIcon} from '@fluxer/marketing/src/components/icons/FluxerPremiumIcon';
-import {Icon} from '@fluxer/marketing/src/components/icons/IconRegistry';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {Currency, getCurrency, getFormattedPrice, PricingTier} from '@fluxer/marketing/src/PricingUtils';
-import {renderLayout} from '@fluxer/marketing/src/pages/Layout';
-import {pageMeta} from '@fluxer/marketing/src/pages/layout/Meta';
-import {formatNumber} from '@fluxer/marketing/src/utils/NumberFormatUtils';
+} from '@conclavis/constants/src/PlutoniumPerks';
+import {FinalCtaSection} from '@conclavis/marketing/src/components/FinalCtaSection';
+import {defaultHeroPadding, HeroBase} from '@conclavis/marketing/src/components/HeroBase';
+import {CheckIcon} from '@conclavis/marketing/src/components/icons/CheckIcon';
+import {CrossIcon} from '@conclavis/marketing/src/components/icons/CrossIcon';
+import {ConclavisPremiumIcon} from '@conclavis/marketing/src/components/icons/ConclavisPremiumIcon';
+import {Icon} from '@conclavis/marketing/src/components/icons/IconRegistry';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {Currency, getCurrency, getFormattedPrice, PricingTier} from '@conclavis/marketing/src/PricingUtils';
+import {renderLayout} from '@conclavis/marketing/src/pages/Layout';
+import {pageMeta} from '@conclavis/marketing/src/pages/layout/Meta';
+import {formatNumber} from '@conclavis/marketing/src/utils/NumberFormatUtils';
 import type {Context} from 'hono';
 
 export async function renderPlutoniumPage(c: Context, ctx: MarketingContext): Promise<Response> {
@@ -63,7 +63,7 @@ function renderHeroSection(ctx: MarketingContext): JSX.Element {
 
 	return (
 		<HeroBase
-			icon={<FluxerPremiumIcon class="h-14 w-14 text-white md:h-18 md:w-18" fillColor="#4641D9" />}
+			icon={<ConclavisPremiumIcon class="h-14 w-14 text-white md:h-18 md:w-18" fillColor="#4641D9" />}
 			title={ctx.i18n.getMessage('pricing_and_tiers.plutonium.tier_name', ctx.locale)}
 			description={ctx.i18n.getMessage('pricing_and_tiers.plutonium.higher_limits_and_early_access', ctx.locale)}
 			extraContent={
@@ -396,7 +396,7 @@ function renderFeaturesSection(ctx: MarketingContext): JSX.Element {
 					)}
 					{renderFeatureCard(
 						ctx,
-						'fluxer_premium',
+						'conclavis_premium',
 						ctx.i18n.getMessage('misc_labels.profile_badge', ctx.locale),
 						ctx.i18n.getMessage('pricing_and_tiers.plutonium.show_off_status_badge', ctx.locale),
 						null,
@@ -420,7 +420,7 @@ type FeatureIconName =
 	| 'video_camera'
 	| 'user_circle'
 	| 'user_plus'
-	| 'fluxer_premium'
+	| 'conclavis_premium'
 	| 'calendar_check'
 	| 'rocket'
 	| 'hash'

@@ -6,7 +6,7 @@ on:
       - main
       - canary
     paths:
-      - 'fluxer_desktop/**'
+      - 'conclavis_desktop/**'
   workflow_dispatch:
     inputs:
       branch:
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   sync:
-    name: Sync to fluxerapp/fluxer_desktop
+    name: Sync to conclavisapp/conclavis_desktop
     runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 25
 
@@ -41,8 +41,8 @@ jobs:
         with:
           app-id: ${{ secrets.SYNC_APP_ID }}
           private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
-          owner: fluxerapp
-          repositories: fluxer_desktop
+          owner: conclavisapp
+          repositories: conclavis_desktop
 
       - name: Get GitHub App user ID
         id: get-user-id

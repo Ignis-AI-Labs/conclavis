@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {SystemDmJobRepository} from '@fluxer/api/src/admin/repositories/SystemDmJobRepository';
-import type {AdminAuditService} from '@fluxer/api/src/admin/services/AdminAuditService';
-import {createGuildID, type GuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {SystemDmJobRow} from '@fluxer/api/src/database/types/SystemDmJobTypes';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {getUserSearchService} from '@fluxer/api/src/SearchFactory';
-import {collectSystemDmTargets, type SystemDmTargetFilters} from '@fluxer/api/src/system_dm/TargetFinder';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {SystemDmJobResponse} from '@fluxer/schema/src/domains/admin/AdminSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {SystemDmJobRepository} from '@conclavis/api/src/admin/repositories/SystemDmJobRepository';
+import type {AdminAuditService} from '@conclavis/api/src/admin/services/AdminAuditService';
+import {createGuildID, type GuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {SystemDmJobRow} from '@conclavis/api/src/database/types/SystemDmJobTypes';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {getUserSearchService} from '@conclavis/api/src/SearchFactory';
+import {collectSystemDmTargets, type SystemDmTargetFilters} from '@conclavis/api/src/system_dm/TargetFinder';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {SystemDmJobResponse} from '@conclavis/schema/src/domains/admin/AdminSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 const JOB_TYPE = 'system_dm';
 const JOB_KEY_PREFIX = 'system_dm_job_';

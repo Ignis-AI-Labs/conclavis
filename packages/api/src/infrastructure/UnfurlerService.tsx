@@ -1,48 +1,48 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {IUnfurlerService} from '@fluxer/api/src/infrastructure/IUnfurlerService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {AudioResolver} from '@fluxer/api/src/unfurler/resolvers/AudioResolver';
-import type {BaseResolver} from '@fluxer/api/src/unfurler/resolvers/BaseResolver';
-import {BlueskyResolver} from '@fluxer/api/src/unfurler/resolvers/BlueskyResolver';
-import {DefaultResolver} from '@fluxer/api/src/unfurler/resolvers/DefaultResolver';
-import {HackerNewsResolver} from '@fluxer/api/src/unfurler/resolvers/HackerNewsResolver';
-import {ImageResolver} from '@fluxer/api/src/unfurler/resolvers/ImageResolver';
-import {KlipyResolver} from '@fluxer/api/src/unfurler/resolvers/KlipyResolver';
-import {TenorResolver} from '@fluxer/api/src/unfurler/resolvers/TenorResolver';
-import {VideoResolver} from '@fluxer/api/src/unfurler/resolvers/VideoResolver';
-import {WikipediaResolver} from '@fluxer/api/src/unfurler/resolvers/WikipediaResolver';
-import {XkcdResolver} from '@fluxer/api/src/unfurler/resolvers/XkcdResolver';
-import {YouTubeResolver} from '@fluxer/api/src/unfurler/resolvers/YouTubeResolver';
-import * as FetchUtils from '@fluxer/api/src/utils/FetchUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {FLUXER_USER_AGENT} from '@fluxer/constants/src/Core';
-import type {MessageEmbedResponse} from '@fluxer/schema/src/domains/message/EmbedSchemas';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {IUnfurlerService} from '@conclavis/api/src/infrastructure/IUnfurlerService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {AudioResolver} from '@conclavis/api/src/unfurler/resolvers/AudioResolver';
+import type {BaseResolver} from '@conclavis/api/src/unfurler/resolvers/BaseResolver';
+import {BlueskyResolver} from '@conclavis/api/src/unfurler/resolvers/BlueskyResolver';
+import {DefaultResolver} from '@conclavis/api/src/unfurler/resolvers/DefaultResolver';
+import {HackerNewsResolver} from '@conclavis/api/src/unfurler/resolvers/HackerNewsResolver';
+import {ImageResolver} from '@conclavis/api/src/unfurler/resolvers/ImageResolver';
+import {KlipyResolver} from '@conclavis/api/src/unfurler/resolvers/KlipyResolver';
+import {TenorResolver} from '@conclavis/api/src/unfurler/resolvers/TenorResolver';
+import {VideoResolver} from '@conclavis/api/src/unfurler/resolvers/VideoResolver';
+import {WikipediaResolver} from '@conclavis/api/src/unfurler/resolvers/WikipediaResolver';
+import {XkcdResolver} from '@conclavis/api/src/unfurler/resolvers/XkcdResolver';
+import {YouTubeResolver} from '@conclavis/api/src/unfurler/resolvers/YouTubeResolver';
+import * as FetchUtils from '@conclavis/api/src/utils/FetchUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {CONCLAVIS_USER_AGENT} from '@conclavis/constants/src/Core';
+import type {MessageEmbedResponse} from '@conclavis/schema/src/domains/message/EmbedSchemas';
 import {HTTPException} from 'hono/http-exception';
 import {ms} from 'itty-time';
 import {filetypemime} from 'magic-bytes.js';
 
 export class UnfurlerService extends IUnfurlerService {
 	private readonly resolvers: Array<BaseResolver>;
-	private static readonly UNFURL_REQUEST_HEADERS = {'User-Agent': FLUXER_USER_AGENT};
+	private static readonly UNFURL_REQUEST_HEADERS = {'User-Agent': CONCLAVIS_USER_AGENT};
 
 	constructor(
 		private cacheService: ICacheService,

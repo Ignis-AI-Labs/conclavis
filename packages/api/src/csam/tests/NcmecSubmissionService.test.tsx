@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createTestAccount, setUserACLs, type TestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {Config} from '@fluxer/api/src/Config';
+import {createTestAccount, setUserACLs, type TestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {Config} from '@conclavis/api/src/Config';
 import {
 	getChannel,
 	sendChannelMessage,
 	setupTestGuildWithMembers,
-} from '@fluxer/api/src/channel/tests/ChannelTestUtils';
-import type {NcmecSubmissionStatusResponse, NcmecSubmitResult} from '@fluxer/api/src/csam/NcmecSubmissionService';
-import {ensureSessionStarted} from '@fluxer/api/src/message/tests/MessageTestUtils';
-import {type ApiTestHarness, createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
-import {HTTP_STATUS} from '@fluxer/api/src/test/TestConstants';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {CATEGORY_CHILD_SAFETY} from '@fluxer/constants/src/ReportCategories';
+} from '@conclavis/api/src/channel/tests/ChannelTestUtils';
+import type {NcmecSubmissionStatusResponse, NcmecSubmitResult} from '@conclavis/api/src/csam/NcmecSubmissionService';
+import {ensureSessionStarted} from '@conclavis/api/src/message/tests/MessageTestUtils';
+import {type ApiTestHarness, createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
+import {HTTP_STATUS} from '@conclavis/api/src/test/TestConstants';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {CATEGORY_CHILD_SAFETY} from '@conclavis/constants/src/ReportCategories';
 import {afterEach, beforeEach, describe, expect, test} from 'vitest';
 
 interface ReportResponse {

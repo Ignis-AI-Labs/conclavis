@@ -6,8 +6,8 @@ on:
       - main
       - canary
     paths:
-      - fluxer_app/**
-      - fluxer_app_proxy/**
+      - conclavis_app/**
+      - conclavis_app_proxy/**
       - .github/workflows/deploy-app.yaml
   workflow_dispatch:
     inputs:
@@ -25,7 +25,7 @@ on:
         description: Optional git ref (defaults to the triggering branch)
 
 concurrency:
-  group: deploy-fluxer-app-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
+  group: deploy-conclavis-app-${{ github.event_name == 'workflow_dispatch' && inputs.channel || (github.ref_name == 'canary' && 'canary') || 'stable' }}
   cancel-in-progress: true
 
 permissions:
@@ -49,9 +49,9 @@ jobs:
       IS_CANARY: ${{ needs.channel-vars.outputs.is_canary }}
       STACK_SUFFIX: ${{ needs.channel-vars.outputs.stack_suffix }}
 
-      SERVICE_NAME: ${{ format('fluxer-app{0}', needs.channel-vars.outputs.stack_suffix) }}
-      DOCKERFILE: fluxer_app_proxy/Dockerfile
-      CACHE_SCOPE: ${{ format('fluxer-app{0}', needs.channel-vars.outputs.stack_suffix) }}
+      SERVICE_NAME: ${{ format('conclavis-app{0}', needs.channel-vars.outputs.stack_suffix) }}
+      DOCKERFILE: conclavis_app_proxy/Dockerfile
+      CACHE_SCOPE: ${{ format('conclavis-app{0}', needs.channel-vars.outputs.stack_suffix) }}
 
       RELEASE_CHANNEL: ${{ needs.channel-vars.outputs.channel }}
       APP_REPLICAS: ${{ needs.channel-vars.outputs.is_canary == 'true' && 1 || 2 }}
@@ -70,7 +70,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: fluxer_app/pnpm-lock.yaml
+          cache-dependency-path: conclavis_app/pnpm-lock.yaml
 
       - name: Install dependencies
         run: python3 scripts/ci/workflows/deploy_app.py --step install_dependencies
@@ -78,9 +78,9 @@ jobs:
       - name: Run Lingui i18n tasks
         run: python3 scripts/ci/workflows/deploy_app.py --step run_lingui
         env:
-          TURBO_API: https://turborepo.fluxer.dev
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
 
       - name: Record deploy commit
         run: python3 scripts/ci/workflows/deploy_app.py --step record_deploy_commit
@@ -98,8 +98,8 @@ jobs:
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
-            fluxer_app/crates/gif_wasm/target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('fluxer_app/crates/gif_wasm/Cargo.lock') }}
+            conclavis_app/crates/gif_wasm/target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('conclavis_app/crates/gif_wasm/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
 
@@ -109,9 +109,9 @@ jobs:
       - name: Generate wasm artifacts
         run: python3 scripts/ci/workflows/deploy_app.py --step generate_wasm
         env:
-          TURBO_API: https://turborepo.fluxer.dev
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
 
       - name: Set up SSH agent
         uses: webfactory/ssh-agent@v0.9.1
@@ -129,10 +129,10 @@ jobs:
 
       - name: Build application
         env:
-          FLUXER_CONFIG: ${{ github.workspace }}/fluxer_app/config.json
-          TURBO_API: https://turborepo.fluxer.dev
+          CONCLAVIS_CONFIG: ${{ github.workspace }}/conclavis_app/config.json
+          TURBO_API: https://turborepo.conclavis.dev
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: team_fluxer
+          TURBO_TEAM: team_conclavis
         run: python3 scripts/ci/workflows/deploy_app.py --step build_application
 
       - name: Install rclone

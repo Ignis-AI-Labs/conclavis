@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {BaseResolver} from '@fluxer/api/src/unfurler/resolvers/BaseResolver';
-import {BlueskyApiClient} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyApiClient';
-import {BlueskyEmbedProcessor} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyEmbedProcessor';
-import {BlueskyTextFormatter} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyTextFormatter';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {BaseResolver} from '@conclavis/api/src/unfurler/resolvers/BaseResolver';
+import {BlueskyApiClient} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyApiClient';
+import {BlueskyEmbedProcessor} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyEmbedProcessor';
+import {BlueskyTextFormatter} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyTextFormatter';
 import type {
 	BlueskyAuthor,
 	BlueskyProcessedEmbeddedPost,
 	BlueskyProcessedExternalEmbed,
 	BlueskyProcessedPostEmbed,
-} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyTypes';
-import {sanitizeOptionalAbsoluteUrl} from '@fluxer/api/src/utils/UrlSanitizer';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {MessageEmbedTypes} from '@fluxer/constants/src/ChannelConstants';
-import type {EmbedFieldResponse, MessageEmbedResponse} from '@fluxer/schema/src/domains/message/EmbedSchemas';
+} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyTypes';
+import {sanitizeOptionalAbsoluteUrl} from '@conclavis/api/src/utils/UrlSanitizer';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {MessageEmbedTypes} from '@conclavis/constants/src/ChannelConstants';
+import type {EmbedFieldResponse, MessageEmbedResponse} from '@conclavis/schema/src/domains/message/EmbedSchemas';
 
 interface BlueskyEmbedBuildInput {
 	postUrl: string;

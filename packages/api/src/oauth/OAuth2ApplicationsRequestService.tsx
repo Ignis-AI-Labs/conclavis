@@ -1,45 +1,45 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {AuthMfaService} from '@fluxer/api/src/auth/services/AuthMfaService';
-import type {SudoVerificationBody} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {requireSudoMode} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {createApplicationID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {UsernameNotAvailableError} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {Application} from '@fluxer/api/src/models/Application';
-import type {User} from '@fluxer/api/src/models/User';
-import type {ApplicationService} from '@fluxer/api/src/oauth/ApplicationService';
-import {ApplicationNotOwnedError} from '@fluxer/api/src/oauth/ApplicationService';
-import {mapApplicationToResponse, mapBotProfileToResponse} from '@fluxer/api/src/oauth/OAuth2Mappers';
-import type {IApplicationRepository} from '@fluxer/api/src/oauth/repositories/IApplicationRepository';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {AccessDeniedError} from '@fluxer/errors/src/domains/core/AccessDeniedError';
-import {BotUserNotFoundError} from '@fluxer/errors/src/domains/oauth/BotUserNotFoundError';
-import {InvalidClientError} from '@fluxer/errors/src/domains/oauth/InvalidClientError';
-import {UnknownApplicationError} from '@fluxer/errors/src/domains/oauth/UnknownApplicationError';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {AuthMfaService} from '@conclavis/api/src/auth/services/AuthMfaService';
+import type {SudoVerificationBody} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {requireSudoMode} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {createApplicationID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {UsernameNotAvailableError} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {Application} from '@conclavis/api/src/models/Application';
+import type {User} from '@conclavis/api/src/models/User';
+import type {ApplicationService} from '@conclavis/api/src/oauth/ApplicationService';
+import {ApplicationNotOwnedError} from '@conclavis/api/src/oauth/ApplicationService';
+import {mapApplicationToResponse, mapBotProfileToResponse} from '@conclavis/api/src/oauth/OAuth2Mappers';
+import type {IApplicationRepository} from '@conclavis/api/src/oauth/repositories/IApplicationRepository';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {AccessDeniedError} from '@conclavis/errors/src/domains/core/AccessDeniedError';
+import {BotUserNotFoundError} from '@conclavis/errors/src/domains/oauth/BotUserNotFoundError';
+import {InvalidClientError} from '@conclavis/errors/src/domains/oauth/InvalidClientError';
+import {UnknownApplicationError} from '@conclavis/errors/src/domains/oauth/UnknownApplicationError';
 import type {
 	ApplicationCreateRequest,
 	ApplicationUpdateRequest,
 	BotProfileResponse,
 	BotProfileUpdateRequest,
-} from '@fluxer/schema/src/domains/oauth/OAuthSchemas';
+} from '@conclavis/schema/src/domains/oauth/OAuthSchemas';
 import type {Context} from 'hono';
 
 export class OAuth2ApplicationsRequestService {

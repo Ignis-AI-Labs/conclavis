@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {S3ServiceException} from '@aws-sdk/client-s3';
-import type {ChannelID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createAttachmentID, createChannelID, createMemeID, createMessageID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import {makeAttachmentCdnKey} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {MessageAttachment} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IFavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/IFavoriteMemeRepository';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {User} from '@fluxer/api/src/models/User';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {MessageAttachmentFlags} from '@fluxer/constants/src/ChannelConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
+import type {ChannelID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createAttachmentID, createChannelID, createMemeID, createMessageID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import {makeAttachmentCdnKey} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {MessageAttachment} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IFavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/IFavoriteMemeRepository';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {User} from '@conclavis/api/src/models/User';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {MessageAttachmentFlags} from '@conclavis/constants/src/ChannelConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
 
 interface MessageOperationsHelpersDeps {
 	channelRepository: IChannelRepositoryAggregate;

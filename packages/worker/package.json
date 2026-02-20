@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/worker",
+	"name": "@conclavis/worker",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -62,9 +62,9 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
-		"@fluxer/logger": "workspace:*",
-		"@fluxer/queue": "workspace:*",
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/logger": "workspace:*",
+		"@conclavis/queue": "workspace:*",
 		"itty-time": "catalog:"
 	},
 	"devDependencies": {

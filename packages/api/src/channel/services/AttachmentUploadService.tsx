@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AttachmentID, ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {UploadedAttachment} from '@fluxer/api/src/channel/AttachmentDTOs';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
+import type {AttachmentID, ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {UploadedAttachment} from '@conclavis/api/src/channel/AttachmentDTOs';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
 import {
 	getContentType,
 	isMessageEmpty,
@@ -29,28 +29,28 @@ import {
 	makeAttachmentCdnKey,
 	makeAttachmentCdnUrl,
 	purgeMessageAttachments as purgeMessageAttachmentsHelper,
-} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Attachment} from '@fluxer/api/src/models/Attachment';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {Message} from '@fluxer/api/src/models/Message';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import {recordAttachmentOperation, recordAttachmentUploadDuration} from '@fluxer/api/src/telemetry/MessageTelemetry';
-import {withSpan} from '@fluxer/api/src/telemetry/Tracing';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
-import {ATTACHMENT_MAX_SIZE_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {FileSizeTooLargeError} from '@fluxer/errors/src/domains/core/FileSizeTooLargeError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Attachment} from '@conclavis/api/src/models/Attachment';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {Message} from '@conclavis/api/src/models/Message';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import {recordAttachmentOperation, recordAttachmentUploadDuration} from '@conclavis/api/src/telemetry/MessageTelemetry';
+import {withSpan} from '@conclavis/api/src/telemetry/Tracing';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
+import {ATTACHMENT_MAX_SIZE_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {FileSizeTooLargeError} from '@conclavis/errors/src/domains/core/FileSizeTooLargeError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 
 interface DeleteAttachmentParams {
 	userId: UserID;
@@ -100,7 +100,7 @@ export class AttachmentUploadService {
 	}: UploadFormDataAttachmentsParams): Promise<Array<UploadedAttachment>> {
 		return await withSpan(
 			{
-				name: 'fluxer.media.upload',
+				name: 'conclavis.media.upload',
 				attributes: {channel_id: channelId.toString()},
 			},
 			async () => this.performUploadFormDataAttachments({userId, channelId, files, attachmentMetadata, expiresAt}),
@@ -211,8 +211,8 @@ export class AttachmentUploadService {
 		requestCache,
 	}: DeleteAttachmentParams): Promise<void> {
 		return await withBusinessSpan(
-			'fluxer.attachment.delete',
-			'fluxer.attachments.deleted',
+			'conclavis.attachment.delete',
+			'conclavis.attachments.deleted',
 			{
 				channel_id: channelId.toString(),
 				attachment_id: attachmentId.toString(),

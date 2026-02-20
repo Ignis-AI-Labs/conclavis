@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {mapUserToAdminResponse} from '@fluxer/api/src/admin/models/UserTypes';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import type {LookupUserRequest} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
+import {mapUserToAdminResponse} from '@conclavis/api/src/admin/models/UserTypes';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import type {LookupUserRequest} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
 
 interface AdminUserLookupServiceDeps {
 	userRepository: IUserRepository;
@@ -46,10 +46,10 @@ export class AdminUserLookupService {
 		let user = null;
 		const query = data.query.trim();
 
-		const fluxerTagMatch = query.match(/^(.+)#(\d{1,4})$/);
-		if (fluxerTagMatch) {
-			const username = fluxerTagMatch[1];
-			const discriminator = parseInt(fluxerTagMatch[2], 10);
+		const conclavisTagMatch = query.match(/^(.+)#(\d{1,4})$/);
+		if (conclavisTagMatch) {
+			const username = conclavisTagMatch[1];
+			const discriminator = parseInt(conclavisTagMatch[2], 10);
 			user = await userRepository.findByUsernameDiscriminator(username, discriminator);
 		} else if (/^\d+$/.test(query)) {
 			try {

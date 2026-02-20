@@ -22,11 +22,11 @@ fi
 """,
     "clone_target": """
 set -euo pipefail
-git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/fluxerapp/fluxer_desktop.git" target || {
+git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/conclavisapp/conclavis_desktop.git" target || {
   mkdir target
   cd target
   git init
-  git remote add origin "https://x-access-token:${TOKEN}@github.com/fluxerapp/fluxer_desktop.git"
+  git remote add origin "https://x-access-token:${TOKEN}@github.com/conclavisapp/conclavis_desktop.git"
 }
 """,
     "configure_git": """
@@ -51,7 +51,7 @@ fi
     "sync_files": """
 set -euo pipefail
 find target -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-cp -a source/fluxer_desktop/. target/
+cp -a source/conclavis_desktop/. target/
 """,
     "commit_and_push": """
 set -euo pipefail
@@ -66,18 +66,18 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
-git commit -m "Sync from fluxerapp/fluxer @ ${SOURCE_SHA}"
+git commit -m "Sync from conclavisapp/conclavis @ ${SOURCE_SHA}"
 git push origin "HEAD:refs/heads/${BRANCH}"
 
-echo "Synced to fluxerapp/fluxer_desktop:${BRANCH}"
+echo "Synced to conclavisapp/conclavis_desktop:${BRANCH}"
 """,
     "summary": """
 set -euo pipefail
 {
   echo "## Desktop Sync Complete"
   echo ""
-  echo "- **Source:** \`fluxerapp/fluxer:${BRANCH_NAME}\`"
-  echo "- **Destination:** \`fluxerapp/fluxer_desktop:${BRANCH_NAME}\`"
+  echo "- **Source:** \`conclavisapp/conclavis:${BRANCH_NAME}\`"
+  echo "- **Destination:** \`conclavisapp/conclavis_desktop:${BRANCH_NAME}\`"
   echo "- **Commit:** \`$(git -C source rev-parse --short HEAD)\`"
 } >> "$GITHUB_STEP_SUMMARY"
 """,

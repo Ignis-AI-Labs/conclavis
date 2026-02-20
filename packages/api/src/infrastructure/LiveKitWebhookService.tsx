@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IVoiceRoomStore} from '@fluxer/api/src/infrastructure/IVoiceRoomStore';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
+import type {ChannelID, GuildID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IVoiceRoomStore} from '@conclavis/api/src/infrastructure/IVoiceRoomStore';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
 import {
 	isDMRoom,
 	parseParticipantIdentity,
 	parseParticipantMetadataWithRaw,
 	parseRoomName,
-} from '@fluxer/api/src/infrastructure/VoiceRoomContext';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {VoiceTopology} from '@fluxer/api/src/voice/VoiceTopology';
+} from '@conclavis/api/src/infrastructure/VoiceRoomContext';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {VoiceTopology} from '@conclavis/api/src/voice/VoiceTopology';
 import type {WebhookEvent} from 'livekit-server-sdk';
 import {WebhookReceiver} from 'livekit-server-sdk';
 
@@ -117,14 +117,14 @@ export class LiveKitWebhookService {
 				);
 
 				getMetricsService().counter({
-					name: 'fluxer.voice.webhook.events_dropped',
+					name: 'conclavis.voice.webhook.events_dropped',
 					value: data.event.numDropped,
 				});
 			}
 
 			await this.processEvent(data);
 			getMetricsService().counter({
-				name: 'fluxer.livekit.webhooks.processed',
+				name: 'conclavis.livekit.webhooks.processed',
 				value: 1,
 				dimensions: {
 					event: data.event.event,
@@ -133,7 +133,7 @@ export class LiveKitWebhookService {
 			return {status: 200, body: null};
 		} catch (error) {
 			getMetricsService().counter({
-				name: 'fluxer.livekit.webhooks.failed',
+				name: 'conclavis.livekit.webhooks.failed',
 				value: 1,
 				dimensions: {
 					error_type: error instanceof Error ? error.name : 'Unknown',
@@ -331,7 +331,7 @@ export class LiveKitWebhookService {
 				);
 
 				getMetricsService().counter({
-					name: 'fluxer.voice.webhook.join_rejected',
+					name: 'conclavis.voice.webhook.join_rejected',
 					value: 1,
 					dimensions: {reason: result.error ?? 'unknown'},
 				});
@@ -353,7 +353,7 @@ export class LiveKitWebhookService {
 			}
 
 			getMetricsService().counter({
-				name: 'fluxer.voice.webhook.join_confirmed',
+				name: 'conclavis.voice.webhook.join_confirmed',
 				value: 1,
 			});
 		} catch (error) {
@@ -398,7 +398,7 @@ export class LiveKitWebhookService {
 				'Cannot determine participant presence due to LiveKit lookup failure',
 			);
 			getMetricsService().counter({
-				name: 'fluxer.voice.reconcile.lookup_error',
+				name: 'conclavis.voice.reconcile.lookup_error',
 				value: 1,
 			});
 			return 'unknown';
@@ -459,7 +459,7 @@ export class LiveKitWebhookService {
 						'Ignoring participant_left from stale server - room has migrated to a different server',
 					);
 					getMetricsService().counter({
-						name: 'fluxer.voice.webhook.stale_server_event_ignored',
+						name: 'conclavis.voice.webhook.stale_server_event_ignored',
 						value: 1,
 					});
 					return;
@@ -499,7 +499,7 @@ export class LiveKitWebhookService {
 					'Skipping participant_left disconnect because participant presence is uncertain',
 				);
 				getMetricsService().counter({
-					name: 'fluxer.voice.reconcile.disconnect_ignored',
+					name: 'conclavis.voice.reconcile.disconnect_ignored',
 					value: 1,
 				});
 				return;

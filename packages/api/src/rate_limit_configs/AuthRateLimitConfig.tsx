@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {RouteRateLimitConfig} from '@fluxer/api/src/middleware/RateLimitMiddleware';
+import type {RouteRateLimitConfig} from '@conclavis/api/src/middleware/RateLimitMiddleware';
 import {ms} from 'itty-time';
 
 export const AuthRateLimitConfigs = {
@@ -199,5 +199,15 @@ export const AuthRateLimitConfigs = {
 	SUDO_MFA_METHODS: {
 		bucket: 'sudo:mfa:methods',
 		config: {limit: 20, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
+
+	AUTH_WALLET_CHALLENGE: {
+		bucket: 'auth:wallet:challenge',
+		config: {limit: 20, windowMs: ms('10 seconds')},
+	} as RouteRateLimitConfig,
+
+	AUTH_WALLET_AUTHENTICATE: {
+		bucket: 'auth:wallet:authenticate',
+		config: {limit: 10, windowMs: ms('10 seconds')},
 	} as RouteRateLimitConfig,
 } as const;

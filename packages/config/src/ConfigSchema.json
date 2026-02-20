@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
-	"title": "Fluxer Config",
+	"title": "Conclavis Config",
 	"type": "object",
 	"required": [
 		"env",
@@ -121,7 +121,7 @@
 			"$ref": "#/$defs/s3"
 		},
 		"services": {
-			"description": "Configuration for individual Fluxer services.",
+			"description": "Configuration for individual Conclavis services.",
 			"$ref": "#/$defs/services"
 		},
 		"auth": {
@@ -203,7 +203,7 @@
 			"default": {}
 		},
 		"federation": {
-			"description": "Federation configuration for connecting with other Fluxer instances.",
+			"description": "Federation configuration for connecting with other Conclavis instances.",
 			"$ref": "#/$defs/federation",
 			"default": {}
 		}
@@ -216,12 +216,12 @@
 				"rp_name": {
 					"type": "string",
 					"description": "Relying Party name displayed to users.",
-					"default": "Fluxer"
+					"default": "Conclavis"
 				},
 				"rp_id": {
 					"type": "string",
 					"description": "Relying Party ID (domain) for WebAuthn credentials.",
-					"default": "fluxer.app"
+					"default": "conclavis.app"
 				},
 				"additional_allowed_origins": {
 					"type": "array",
@@ -230,8 +230,8 @@
 						"type": "string"
 					},
 					"default": [
-						"https://web.fluxer.app",
-						"https://web.canary.fluxer.app"
+						"https://web.conclavis.app",
+						"https://web.canary.conclavis.app"
 					]
 				}
 			}
@@ -280,7 +280,7 @@
 				"client_name": {
 					"type": "string",
 					"description": "Human-readable client name exposed to Bluesky.",
-					"default": "Fluxer"
+					"default": "Conclavis"
 				},
 				"client_uri": {
 					"type": "string",
@@ -290,17 +290,17 @@
 				"logo_uri": {
 					"type": "string",
 					"description": "Optional logo presented during authorization.",
-					"default": "https://fluxerstatic.com/web/apple-touch-icon.png"
+					"default": "https://conclavisstatic.com/web/apple-touch-icon.png"
 				},
 				"tos_uri": {
 					"type": "string",
 					"description": "Terms of service URI exposed to Bluesky.",
-					"default": "https://fluxer.app/terms"
+					"default": "https://conclavis.app/terms"
 				},
 				"policy_uri": {
 					"type": "string",
 					"description": "Privacy policy URI exposed to Bluesky.",
-					"default": "https://fluxer.app/privacy"
+					"default": "https://conclavis.app/privacy"
 				},
 				"keys": {
 					"type": "array",
@@ -313,11 +313,11 @@
 			},
 			"default": {
 				"enabled": true,
-				"client_name": "Fluxer",
+				"client_name": "Conclavis",
 				"client_uri": "",
-				"logo_uri": "https://fluxerstatic.com/web/apple-touch-icon.png",
-				"tos_uri": "https://fluxer.app/terms",
-				"policy_uri": "https://fluxer.app/privacy",
+				"logo_uri": "https://conclavisstatic.com/web/apple-touch-icon.png",
+				"tos_uri": "https://conclavis.app/terms",
+				"policy_uri": "https://conclavis.app/privacy",
 				"keys": []
 			}
 		},
@@ -375,11 +375,11 @@
 					"$ref": "#/$defs/bluesky",
 					"default": {
 						"enabled": true,
-						"client_name": "Fluxer",
+						"client_name": "Conclavis",
 						"client_uri": "",
-						"logo_uri": "https://fluxerstatic.com/web/apple-touch-icon.png",
-						"tos_uri": "https://fluxer.app/terms",
-						"policy_uri": "https://fluxer.app/privacy",
+						"logo_uri": "https://conclavisstatic.com/web/apple-touch-icon.png",
+						"tos_uri": "https://conclavis.app/terms",
+						"policy_uri": "https://conclavis.app/privacy",
 						"keys": []
 					}
 				}
@@ -475,7 +475,7 @@
 				"sqlite_path": {
 					"type": "string",
 					"description": "Filesystem path to the SQLite database file.",
-					"default": "./data/fluxer.db"
+					"default": "./data/conclavis.db"
 				}
 			}
 		},
@@ -486,32 +486,32 @@
 				"cdn": {
 					"type": "string",
 					"description": "Bucket for CDN assets.",
-					"default": "fluxer"
+					"default": "conclavis"
 				},
 				"uploads": {
 					"type": "string",
 					"description": "Bucket for user uploads.",
-					"default": "fluxer-uploads"
+					"default": "conclavis-uploads"
 				},
 				"downloads": {
 					"type": "string",
 					"description": "Bucket for downloads.",
-					"default": "fluxer-downloads"
+					"default": "conclavis-downloads"
 				},
 				"reports": {
 					"type": "string",
 					"description": "Bucket for report data.",
-					"default": "fluxer-reports"
+					"default": "conclavis-reports"
 				},
 				"harvests": {
 					"type": "string",
 					"description": "Bucket for data harvests.",
-					"default": "fluxer-harvests"
+					"default": "conclavis-harvests"
 				},
 				"static": {
 					"type": "string",
 					"description": "Bucket for static site assets.",
-					"default": "fluxer-static"
+					"default": "conclavis-static"
 				}
 			}
 		},
@@ -610,7 +610,7 @@
 				"static_cdn_domain": {
 					"type": "string",
 					"description": "Separate domain for static CDN assets (optional).",
-					"default": "fluxerstatic.com"
+					"default": "conclavisstatic.com"
 				},
 				"invite_domain": {
 					"type": "string",
@@ -693,11 +693,11 @@
 		},
 		"instance": {
 			"type": "object",
-			"description": "Specific settings for this Fluxer instance.",
+			"description": "Specific settings for this Conclavis instance.",
 			"properties": {
 				"deployment_mode": {
 					"type": "string",
-					"description": "Deployment mode. 'monolith' runs all services in one process (fluxer_server). 'microservices' requires separate processes/ports.",
+					"description": "Deployment mode. 'monolith' runs all services in one process (conclavis_server). 'microservices' requires separate processes/ports.",
 					"enum": [
 						"monolith",
 						"microservices"
@@ -733,12 +733,12 @@
 		},
 		"federation": {
 			"type": "object",
-			"description": "Federation configuration for connecting with other Fluxer instances.",
+			"description": "Federation configuration for connecting with other Conclavis instances.",
 			"properties": {
 				"enabled": {
 					"type": "boolean",
 					"default": false,
-					"description": "Enable federation with other Fluxer instances."
+					"description": "Enable federation with other Conclavis instances."
 				}
 			}
 		},
@@ -1082,7 +1082,7 @@
 				"from_name": {
 					"type": "string",
 					"description": "Default sender name.",
-					"default": "Fluxer"
+					"default": "Conclavis"
 				},
 				"smtp": {
 					"$ref": "#/$defs/smtp_email"
@@ -1265,7 +1265,7 @@
 		},
 		"search_integration": {
 			"type": "object",
-			"description": "Search engine integration (Meilisearch). Fluxer always uses Meilisearch for indexing and querying.",
+			"description": "Search engine integration (Meilisearch). Conclavis always uses Meilisearch for indexing and querying.",
 			"properties": {
 				"url": {
 					"type": "string",
@@ -1672,7 +1672,7 @@
 				"release_node": {
 					"type": "string",
 					"description": "Erlang node name for the release.",
-					"default": "fluxer_gateway@gateway"
+					"default": "conclavis_gateway@gateway"
 				},
 				"gateway_metrics_enabled": {
 					"type": "boolean",
@@ -1715,7 +1715,7 @@
 			"properties": {
 				"enabled": {
 					"type": "boolean",
-					"description": "Whether to enable the Marketing service within fluxer_server.",
+					"description": "Whether to enable the Marketing service within conclavis_server.",
 					"default": false
 				},
 				"port": {
@@ -1875,7 +1875,7 @@
 		},
 		"server_service": {
 			"type": "object",
-			"description": "Configuration for the main Fluxer Server.",
+			"description": "Configuration for the main Conclavis Server.",
 			"properties": {
 				"host": {
 					"type": "string",
@@ -1971,7 +1971,7 @@
 				},
 				"service_name": {
 					"type": "string",
-					"default": "fluxer",
+					"default": "conclavis",
 					"description": "Service name reported to telemetry."
 				},
 				"environment": {

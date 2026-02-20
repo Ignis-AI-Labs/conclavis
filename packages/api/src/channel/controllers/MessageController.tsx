@@ -1,47 +1,47 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createAttachmentID, createChannelID, createMessageID} from '@fluxer/api/src/BrandedTypes';
-import type {MessageRequest, MessageUpdateRequest} from '@fluxer/api/src/channel/MessageTypes';
-import {parseMultipartMessageData} from '@fluxer/api/src/channel/services/message/MessageRequestParser';
-import {DefaultUserOnly, LoginRequired} from '@fluxer/api/src/middleware/AuthMiddleware';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoApp} from '@fluxer/api/src/types/HonoEnv';
-import {parseJsonPreservingLargeIntegers} from '@fluxer/api/src/utils/LosslessJsonParser';
-import {Validator} from '@fluxer/api/src/Validator';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
+import {createAttachmentID, createChannelID, createMessageID} from '@conclavis/api/src/BrandedTypes';
+import type {MessageRequest, MessageUpdateRequest} from '@conclavis/api/src/channel/MessageTypes';
+import {parseMultipartMessageData} from '@conclavis/api/src/channel/services/message/MessageRequestParser';
+import {DefaultUserOnly, LoginRequired} from '@conclavis/api/src/middleware/AuthMiddleware';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoApp} from '@conclavis/api/src/types/HonoEnv';
+import {parseJsonPreservingLargeIntegers} from '@conclavis/api/src/utils/LosslessJsonParser';
+import {Validator} from '@conclavis/api/src/Validator';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
 import {
 	ChannelIdMessageIdAttachmentIdParam,
 	ChannelIdMessageIdParam,
 	ChannelIdParam,
-} from '@fluxer/schema/src/domains/common/CommonParamSchemas';
+} from '@conclavis/schema/src/domains/common/CommonParamSchemas';
 import {
 	BulkDeleteMessagesRequest,
 	MessageAckRequest,
 	MessageRequestSchema,
 	MessagesQuery,
 	MessageUpdateRequestSchema,
-} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import {MessageResponseSchema} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
+} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import {MessageResponseSchema} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
 import {z} from 'zod';
 
 export function MessageController(app: HonoApp) {

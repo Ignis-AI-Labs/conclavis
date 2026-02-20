@@ -1,44 +1,44 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {GuildAuditLogChange} from '@fluxer/api/src/guild/GuildAuditLogTypes';
-import {mapGuildBansToResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {GuildMemberSearchIndexService} from '@fluxer/api/src/guild/services/member/GuildMemberSearchIndexService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {GuildBan} from '@fluxer/api/src/models/GuildBan';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {BannedFromGuildError} from '@fluxer/errors/src/domains/guild/BannedFromGuildError';
-import {IpBannedFromGuildError} from '@fluxer/errors/src/domains/guild/IpBannedFromGuildError';
-import {UnknownGuildMemberError} from '@fluxer/errors/src/domains/guild/UnknownGuildMemberError';
-import type {GuildBanResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {GuildAuditLogChange} from '@conclavis/api/src/guild/GuildAuditLogTypes';
+import {mapGuildBansToResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {GuildMemberSearchIndexService} from '@conclavis/api/src/guild/services/member/GuildMemberSearchIndexService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {GuildBan} from '@conclavis/api/src/models/GuildBan';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {BannedFromGuildError} from '@conclavis/errors/src/domains/guild/BannedFromGuildError';
+import {IpBannedFromGuildError} from '@conclavis/errors/src/domains/guild/IpBannedFromGuildError';
+import {UnknownGuildMemberError} from '@conclavis/errors/src/domains/guild/UnknownGuildMemberError';
+import type {GuildBanResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 export class GuildModerationService {
 	private readonly searchIndexService: GuildMemberSearchIndexService;

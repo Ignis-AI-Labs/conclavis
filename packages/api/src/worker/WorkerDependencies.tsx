@@ -1,99 +1,99 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AdminRepository} from '@fluxer/api/src/admin/AdminRepository';
-import {AdminArchiveRepository} from '@fluxer/api/src/admin/repositories/AdminArchiveRepository';
-import {SystemDmJobRepository} from '@fluxer/api/src/admin/repositories/SystemDmJobRepository';
-import {Config} from '@fluxer/api/src/Config';
-import {ChannelRepository} from '@fluxer/api/src/channel/ChannelRepository';
-import {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import {ConnectionRepository} from '@fluxer/api/src/connection/ConnectionRepository';
-import {ConnectionService} from '@fluxer/api/src/connection/ConnectionService';
-import {CsamEvidenceRetentionService} from '@fluxer/api/src/csam/CsamEvidenceRetentionService';
-import {CsamScanJobService} from '@fluxer/api/src/csam/CsamScanJobService';
-import {createEmailProvider} from '@fluxer/api/src/email/EmailProviderFactory';
-import {FavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/FavoriteMemeRepository';
-import {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import {GuildRepository} from '@fluxer/api/src/guild/repositories/GuildRepository';
-import {ExpressionAssetPurger} from '@fluxer/api/src/guild/services/content/ExpressionAssetPurger';
-import {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import {AssetDeletionQueue} from '@fluxer/api/src/infrastructure/AssetDeletionQueue';
-import {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import {CloudflarePurgeQueue, NoopPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import {DisabledLiveKitService} from '@fluxer/api/src/infrastructure/DisabledLiveKitService';
-import {DiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import {EmbedService} from '@fluxer/api/src/infrastructure/EmbedService';
-import {EntityAssetService} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {InMemoryVoiceRoomStore} from '@fluxer/api/src/infrastructure/InMemoryVoiceRoomStore';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {IVoiceRoomStore} from '@fluxer/api/src/infrastructure/IVoiceRoomStore';
-import {KVAccountDeletionQueueService} from '@fluxer/api/src/infrastructure/KVAccountDeletionQueueService';
-import {KVActivityTracker} from '@fluxer/api/src/infrastructure/KVActivityTracker';
-import {KVBulkMessageDeletionQueueService} from '@fluxer/api/src/infrastructure/KVBulkMessageDeletionQueueService';
-import {LiveKitService} from '@fluxer/api/src/infrastructure/LiveKitService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {createStorageService} from '@fluxer/api/src/infrastructure/StorageServiceFactory';
-import {UnfurlerService} from '@fluxer/api/src/infrastructure/UnfurlerService';
-import {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {VirusScanService} from '@fluxer/api/src/infrastructure/VirusScanService';
-import {VoiceRoomStore} from '@fluxer/api/src/infrastructure/VoiceRoomStore';
-import {InstanceConfigRepository} from '@fluxer/api/src/instance/InstanceConfigRepository';
-import {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import {InviteService} from '@fluxer/api/src/invite/InviteService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
+import {AdminRepository} from '@conclavis/api/src/admin/AdminRepository';
+import {AdminArchiveRepository} from '@conclavis/api/src/admin/repositories/AdminArchiveRepository';
+import {SystemDmJobRepository} from '@conclavis/api/src/admin/repositories/SystemDmJobRepository';
+import {Config} from '@conclavis/api/src/Config';
+import {ChannelRepository} from '@conclavis/api/src/channel/ChannelRepository';
+import {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import {ConnectionRepository} from '@conclavis/api/src/connection/ConnectionRepository';
+import {ConnectionService} from '@conclavis/api/src/connection/ConnectionService';
+import {CsamEvidenceRetentionService} from '@conclavis/api/src/csam/CsamEvidenceRetentionService';
+import {CsamScanJobService} from '@conclavis/api/src/csam/CsamScanJobService';
+import {createEmailProvider} from '@conclavis/api/src/email/EmailProviderFactory';
+import {FavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/FavoriteMemeRepository';
+import {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import {GuildRepository} from '@conclavis/api/src/guild/repositories/GuildRepository';
+import {ExpressionAssetPurger} from '@conclavis/api/src/guild/services/content/ExpressionAssetPurger';
+import {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import {AssetDeletionQueue} from '@conclavis/api/src/infrastructure/AssetDeletionQueue';
+import {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import {CloudflarePurgeQueue, NoopPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import {DisabledLiveKitService} from '@conclavis/api/src/infrastructure/DisabledLiveKitService';
+import {DiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import {EmbedService} from '@conclavis/api/src/infrastructure/EmbedService';
+import {EntityAssetService} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {InMemoryVoiceRoomStore} from '@conclavis/api/src/infrastructure/InMemoryVoiceRoomStore';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {IVoiceRoomStore} from '@conclavis/api/src/infrastructure/IVoiceRoomStore';
+import {KVAccountDeletionQueueService} from '@conclavis/api/src/infrastructure/KVAccountDeletionQueueService';
+import {KVActivityTracker} from '@conclavis/api/src/infrastructure/KVActivityTracker';
+import {KVBulkMessageDeletionQueueService} from '@conclavis/api/src/infrastructure/KVBulkMessageDeletionQueueService';
+import {LiveKitService} from '@conclavis/api/src/infrastructure/LiveKitService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {createStorageService} from '@conclavis/api/src/infrastructure/StorageServiceFactory';
+import {UnfurlerService} from '@conclavis/api/src/infrastructure/UnfurlerService';
+import {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {VirusScanService} from '@conclavis/api/src/infrastructure/VirusScanService';
+import {VoiceRoomStore} from '@conclavis/api/src/infrastructure/VoiceRoomStore';
+import {InstanceConfigRepository} from '@conclavis/api/src/instance/InstanceConfigRepository';
+import {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import {InviteService} from '@conclavis/api/src/invite/InviteService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
 import {
 	getGatewayService,
 	getInjectedS3Service,
 	getKVClient,
 	getMediaService,
 	getWorkerService,
-} from '@fluxer/api/src/middleware/ServiceRegistry';
-import {ApplicationRepository} from '@fluxer/api/src/oauth/repositories/ApplicationRepository';
-import {OAuth2TokenRepository} from '@fluxer/api/src/oauth/repositories/OAuth2TokenRepository';
-import {PackRepository} from '@fluxer/api/src/pack/PackRepository';
-import {PackService} from '@fluxer/api/src/pack/PackService';
-import {ReadStateRepository} from '@fluxer/api/src/read_state/ReadStateRepository';
-import {ReadStateService} from '@fluxer/api/src/read_state/ReadStateService';
-import {ReportRepository} from '@fluxer/api/src/report/ReportRepository';
-import {PaymentRepository} from '@fluxer/api/src/user/repositories/PaymentRepository';
-import {UserContactChangeLogRepository} from '@fluxer/api/src/user/repositories/UserContactChangeLogRepository';
-import {UserRepository} from '@fluxer/api/src/user/repositories/UserRepository';
-import {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import {UserDeletionEligibilityService} from '@fluxer/api/src/user/services/UserDeletionEligibilityService';
-import {UserHarvestRepository} from '@fluxer/api/src/user/UserHarvestRepository';
-import {UserPermissionUtils} from '@fluxer/api/src/utils/UserPermissionUtils';
-import {VoiceRepository} from '@fluxer/api/src/voice/VoiceRepository';
-import {VoiceTopology} from '@fluxer/api/src/voice/VoiceTopology';
-import {WebhookRepository} from '@fluxer/api/src/webhook/WebhookRepository';
-import {KVCacheProvider} from '@fluxer/cache/src/providers/KVCacheProvider';
-import {EmailI18nService} from '@fluxer/email/src/EmailI18nService';
-import type {EmailConfig, UserBouncedEmailChecker} from '@fluxer/email/src/EmailProviderTypes';
-import {EmailService} from '@fluxer/email/src/EmailService';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {TestEmailService} from '@fluxer/email/src/TestEmailService';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
-import {RateLimitService} from '@fluxer/rate_limit/src/RateLimitService';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/api/src/middleware/ServiceRegistry';
+import {ApplicationRepository} from '@conclavis/api/src/oauth/repositories/ApplicationRepository';
+import {OAuth2TokenRepository} from '@conclavis/api/src/oauth/repositories/OAuth2TokenRepository';
+import {PackRepository} from '@conclavis/api/src/pack/PackRepository';
+import {PackService} from '@conclavis/api/src/pack/PackService';
+import {ReadStateRepository} from '@conclavis/api/src/read_state/ReadStateRepository';
+import {ReadStateService} from '@conclavis/api/src/read_state/ReadStateService';
+import {ReportRepository} from '@conclavis/api/src/report/ReportRepository';
+import {PaymentRepository} from '@conclavis/api/src/user/repositories/PaymentRepository';
+import {UserContactChangeLogRepository} from '@conclavis/api/src/user/repositories/UserContactChangeLogRepository';
+import {UserRepository} from '@conclavis/api/src/user/repositories/UserRepository';
+import {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import {UserDeletionEligibilityService} from '@conclavis/api/src/user/services/UserDeletionEligibilityService';
+import {UserHarvestRepository} from '@conclavis/api/src/user/UserHarvestRepository';
+import {UserPermissionUtils} from '@conclavis/api/src/utils/UserPermissionUtils';
+import {VoiceRepository} from '@conclavis/api/src/voice/VoiceRepository';
+import {VoiceTopology} from '@conclavis/api/src/voice/VoiceTopology';
+import {WebhookRepository} from '@conclavis/api/src/webhook/WebhookRepository';
+import {KVCacheProvider} from '@conclavis/cache/src/providers/KVCacheProvider';
+import {EmailI18nService} from '@conclavis/email/src/EmailI18nService';
+import type {EmailConfig, UserBouncedEmailChecker} from '@conclavis/email/src/EmailProviderTypes';
+import {EmailService} from '@conclavis/email/src/EmailService';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {TestEmailService} from '@conclavis/email/src/TestEmailService';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
+import {RateLimitService} from '@conclavis/rate_limit/src/RateLimitService';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 import Stripe from 'stripe';
 
 let _workerTestEmailService: TestEmailService | null = null;

@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AppProxyHonoEnv, AppProxyMiddleware} from '@fluxer/app_proxy/src/AppProxyTypes';
-import {isExpectedError} from '@fluxer/app_proxy/src/ErrorClassification';
-import {applyMiddlewareStack} from '@fluxer/hono/src/middleware/MiddlewareStack';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
-import type {Logger} from '@fluxer/logger/src/Logger';
-import {captureException} from '@fluxer/sentry/src/Sentry';
+import type {AppProxyHonoEnv, AppProxyMiddleware} from '@conclavis/app_proxy/src/AppProxyTypes';
+import {isExpectedError} from '@conclavis/app_proxy/src/ErrorClassification';
+import {applyMiddlewareStack} from '@conclavis/hono/src/middleware/MiddlewareStack';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
+import type {Logger} from '@conclavis/logger/src/Logger';
+import {captureException} from '@conclavis/sentry/src/Sentry';
 import type {Context, Hono} from 'hono';
 
 interface ApplyAppProxyMiddlewareOptions {

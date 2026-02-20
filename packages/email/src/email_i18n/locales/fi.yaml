@@ -1,9 +1,9 @@
 account_disabled_suspicious:
-  subject: Fluxer-tilisi on tilapäisesti lukittu
+  subject: Conclavis-tilisi on tilapäisesti lukittu
   body: |-
     Hei {username},
 
-    Fluxer-tilisi on tilapäisesti lukittu epäilyttävän toiminnan vuoksi.
+    Conclavis-tilisi on tilapäisesti lukittu epäilyttävän toiminnan vuoksi.
 
     {reason, select,
       null {}
@@ -18,13 +18,13 @@ account_disabled_suspicious:
 
     Jos uskot, että kyseessä on virhe, ota yhteyttä tukitiimiimme.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 account_scheduled_deletion:
-  subject: Fluxer-tilisi poistetaan pysyvästi
+  subject: Conclavis-tilisi poistetaan pysyvästi
   body: |-
     Hei {username},
 
-    Fluxer-tilisi on ajastettu poistettavaksi pysyvästi, koska olet rikkonut käyttöehtojamme tai yhteisön sääntöjä.
+    Conclavis-tilisi on ajastettu poistettavaksi pysyvästi, koska olet rikkonut käyttöehtojamme tai yhteisön sääntöjä.
 
     Poistopäivä: {deletionDate, date, full} {deletionDate, time, short}
 
@@ -40,21 +40,21 @@ account_scheduled_deletion:
     - Yhteisön säännöt: {guidelinesUrl}
 
     Valitus:
-    Jos uskot, että päätös on väärä tai perusteeton, voit tehdä valituksen 60 päivän kuluessa. Lähetä valitus osoitteeseen appeals@fluxer.app tästä sähköpostiosoitteesta.
+    Jos uskot, että päätös on väärä tai perusteeton, voit tehdä valituksen 60 päivän kuluessa. Lähetä valitus osoitteeseen appeals@conclavis.app tästä sähköpostiosoitteesta.
 
     Valituksessa:
     - Kerro selkeästi, miksi uskot päätöksen olevan väärä tai perusteeton
     - Liitä mukaan mahdollinen lisätieto ja todisteet
 
-    Fluxerin turvallisuustiimin jäsen käsittelee valituksesi ja voi keskeyttää poiston, kunnes lopullinen päätös on tehty.
+    Conclavisin turvallisuustiimin jäsen käsittelee valituksesi ja voi keskeyttää poiston, kunnes lopullinen päätös on tehty.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 account_temp_banned:
-  subject: Fluxer-tilillesi on asetettu tilapäinen käyttökielto
+  subject: Conclavis-tilillesi on asetettu tilapäinen käyttökielto
   body: |-
     Hei {username},
 
-    Fluxer-tilillesi on asetettu tilapäinen käyttökielto, koska olet rikkonut käyttöehtojamme tai yhteisön sääntöjä.
+    Conclavis-tilillesi on asetettu tilapäinen käyttökielto, koska olet rikkonut käyttöehtojamme tai yhteisön sääntöjä.
 
     Kesto: {durationHours, plural,
       =1 {1 tunti}
@@ -73,15 +73,15 @@ account_temp_banned:
     - Käyttöehdot: {termsUrl}
     - Yhteisön säännöt: {guidelinesUrl}
 
-    Jos uskot, että päätös on väärä tai perusteeton, voit tehdä valituksen osoitteeseen appeals@fluxer.app tästä sähköpostiosoitteesta. Kerro selkeästi, miksi uskot päätöksen olevan väärä. Käsittelemme valituksesi ja vastaamme lopullisella päätöksellämme.
+    Jos uskot, että päätös on väärä tai perusteeton, voit tehdä valituksen osoitteeseen appeals@conclavis.app tästä sähköpostiosoitteesta. Kerro selkeästi, miksi uskot päätöksen olevan väärä. Käsittelemme valituksesi ja vastaamme lopullisella päätöksellämme.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 donation_confirmation:
-  subject: Kiitos Fluxer-lahjoituksestasi
+  subject: Kiitos Conclavis-lahjoituksestasi
   body: |-
     Hei,
 
-    Kiitos lahjoituksestasi Fluxerille! {interval, select,
+    Kiitos lahjoituksestasi Conclavisille! {interval, select,
       month {Toistuva lahjoituksesi}
       year {Toistuva lahjoituksesi}
       other {Kertamaksusi}
@@ -108,11 +108,11 @@ donation_confirmation:
 
     {manageUrl}
 
-    Tukesi pitää Fluxerin toiminnassa. Kiitos!
+    Tukesi pitää Conclavisin toiminnassa. Kiitos!
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 donation_magic_link:
-  subject: Hallinnoi Fluxer-lahjoituksiasi
+  subject: Hallinnoi Conclavis-lahjoituksiasi
   body: |-
     Hei,
 
@@ -126,13 +126,13 @@ donation_magic_link:
 
     Jos et pyytänyt tätä linkkiä, voit turvallisesti jättää tämän viestin huomiotta.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 dsa_report_verification:
   subject: Vahvista sähköpostiosoitteesi DSA-ilmoitusta varten
   body: |-
     Hei,
 
-    Käytä alla olevaa koodia lähettääksesi Digital Services Actin (DSA) mukaisen ilmoituksen Fluxerissa:
+    Käytä alla olevaa koodia lähettääksesi Digital Services Actin (DSA) mukaisen ilmoituksen Conclavisissa:
 
     {code}
 
@@ -140,13 +140,13 @@ dsa_report_verification:
 
     Jos et pyytänyt tätä, voit jättää tämän viestin huomiotta.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 email_change_new:
-  subject: Vahvista uusi Fluxer-sähköpostiosoitteesi
+  subject: Vahvista uusi Conclavis-sähköpostiosoitteesi
   body: |-
     Hei {username},
 
-    Syötä tämä koodi sovellukseen vahvistaaksesi uuden Fluxer-sähköpostiosoitteesi:
+    Syötä tämä koodi sovellukseen vahvistaaksesi uuden Conclavis-sähköpostiosoitteesi:
 
     {code}
 
@@ -154,13 +154,13 @@ email_change_new:
 
     Jos et pyytänyt tätä, voit jättää tämän viestin huomiotta.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 email_change_original:
-  subject: Vahvista Fluxer-sähköpostiosoitteen vaihto
+  subject: Vahvista Conclavis-sähköpostiosoitteen vaihto
   body: |-
     Hei {username},
 
-    Saimme pyynnön vaihtaa Fluxer-tilisi sähköpostiosoitteen.
+    Saimme pyynnön vaihtaa Conclavis-tilisi sähköpostiosoitteen.
 
     Vahvista vaihto syöttämällä tämä koodi sovellukseen:
 
@@ -170,13 +170,13 @@ email_change_original:
 
     Jos et pyytänyt tätä, suojaa tilisi heti.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 email_change_revert:
-  subject: Fluxer-sähköpostiosoitteesi vaihdettiin
+  subject: Conclavis-sähköpostiosoitteesi vaihdettiin
   body: |-
     Hei {username},
 
-    Fluxer-tilisi sähköpostiosoite vaihdettiin osoitteeseen {newEmail}.
+    Conclavis-tilisi sähköpostiosoite vaihdettiin osoitteeseen {newEmail}.
 
     Jos teit muutoksen itse, sinun ei tarvitse tehdä mitään. Jos et, voit perua muutoksen ja suojata tilisi tämän linkin kautta:
 
@@ -184,21 +184,21 @@ email_change_revert:
 
     Tämä palauttaa aiemman sähköpostiosoitteesi, kirjaa sinut ulos kaikilta laitteilta, poistaa liitetyt puhelinnumerot, poistaa monivaiheisen tunnistautumisen käytöstä ja edellyttää uuden salasanan asettamista.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 email_verification:
-  subject: Vahvista Fluxer-sähköpostiosoitteesi
+  subject: Vahvista Conclavis-sähköpostiosoitteesi
   body: |-
     Hei {username},
 
-    Vahvista Fluxer-tilisi sähköpostiosoite klikkaamalla alla olevaa linkkiä:
+    Vahvista Conclavis-tilisi sähköpostiosoite klikkaamalla alla olevaa linkkiä:
 
     {verifyUrl}
 
-    Jos et luonut Fluxer-tiliä, voit huoletta jättää tämän viestin huomiotta.
+    Jos et luonut Conclavis-tiliä, voit huoletta jättää tämän viestin huomiotta.
 
     Linkki on voimassa 24 tuntia.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 gift_chargeback_notification:
   subject: Lunastamasi lahjan edut on poistettu
   body: |-
@@ -210,9 +210,9 @@ gift_chargeback_notification:
 
     Jos uskot, että kyseessä on virhe, ota yhteyttä tukitiimiimme ja liitä mukaan kaikki tiedot, jotka sinulla on lahjakoodista ja siitä, milloin lunastit sen.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 harvest_completed:
-  subject: Fluxer-tietojesi vienti on valmis ladattavaksi
+  subject: Conclavis-tietojesi vienti on valmis ladattavaksi
   body: |-
     Hei {username},
 
@@ -228,28 +228,28 @@ harvest_completed:
 
     Jos et pyytänyt tätä vientiä, vaihda salasanasi heti ja ota yhteyttä tukitiimiimme.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 inactivity_warning:
-  subject: Fluxer-tilisi poistetaan käyttämättömyyden vuoksi
+  subject: Conclavis-tilisi poistetaan käyttämättömyyden vuoksi
   body: |-
     Hei {username},
 
-    Emme ole havainneet toimintaa Fluxer-tililläsi sitten {lastActiveDate, date, full}.
+    Emme ole havainneet toimintaa Conclavis-tililläsi sitten {lastActiveDate, date, full}.
 
     Jos et kirjaudu sisään viimeistään {deletionDate, date, full} klo {deletionDate, time, short}, tilisi poistetaan pysyvästi käyttämättömyyden vuoksi.
 
     Kirjaudu sisään täällä:
     {loginUrl}
 
-    Jos olet käyttänyt Fluxeria hiljattain, ota yhteyttä tukitiimiimme heti.
+    Jos olet käyttänyt Conclavisia hiljattain, ota yhteyttä tukitiimiimme heti.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 ip_authorization:
   subject: Hyväksy kirjautuminen uudesta IP-osoitteesta
   body: |-
     Hei {username},
 
-    Huomasimme kirjautumisyrityksen Fluxer-tilillesi uudesta IP-osoitteesta:
+    Huomasimme kirjautumisyrityksen Conclavis-tilillesi uudesta IP-osoitteesta:
 
     IP-osoite: {ipAddress}
     Sijainti: {location}
@@ -262,13 +262,13 @@ ip_authorization:
 
     Tämä vahvistuslinkki on voimassa 30 minuuttia.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 password_change_verification:
-  subject: Vahvista Fluxer-salasanan vaihto
+  subject: Vahvista Conclavis-salasanan vaihto
   body: |-
     Hei {username},
 
-    Saimme pyynnön vaihtaa Fluxer-tilisi salasanan.
+    Saimme pyynnön vaihtaa Conclavis-tilisi salasanan.
 
     Vahvista vaihto syöttämällä tämä koodi sovellukseen:
 
@@ -278,13 +278,13 @@ password_change_verification:
 
     Jos et pyytänyt tätä, jonkun saattaa olla pääsy tilillesi. Vaihda salasanasi heti ja ota käyttöön monivaiheinen tunnistautuminen.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 password_reset:
-  subject: Nollaa Fluxer-salasanasi
+  subject: Nollaa Conclavis-salasanasi
   body: |-
     Hei {username},
 
-    Pyysit Fluxer-salasanan nollausta. Aseta uusi salasana alla olevasta linkistä:
+    Pyysit Conclavis-salasanan nollausta. Aseta uusi salasana alla olevasta linkistä:
 
     {resetUrl}
 
@@ -292,22 +292,22 @@ password_reset:
 
     Linkki on voimassa 1 tunnin.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 registration_approved:
-  subject: Fluxer-rekisteröintisi on hyväksytty
+  subject: Conclavis-rekisteröintisi on hyväksytty
   body: |-
     Hei {username},
 
-    Hyviä uutisia: Fluxer-rekisteröintisi on hyväksytty.
+    Hyviä uutisia: Conclavis-rekisteröintisi on hyväksytty.
 
-    Voit nyt kirjautua Fluxer-sovellukseen täällä:
+    Voit nyt kirjautua Conclavis-sovellukseen täällä:
     {channelsUrl}
 
-    Tervetuloa Fluxer-yhteisöön.
+    Tervetuloa Conclavis-yhteisöön.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 report_resolved:
-  subject: Fluxer-ilmoituksesi on käsitelty
+  subject: Conclavis-ilmoituksesi on käsitelty
   body: |-
     Hei {username},
 
@@ -316,17 +316,17 @@ report_resolved:
     Turvallisuustiimin vastaus:
     {publicComment}
 
-    Kiitos, että autat pitämään Fluxerin turvallisena kaikille. Suhtaudumme kaikkiin ilmoituksiin vakavasti ja arvostamme panostasi yhteisöön.
+    Kiitos, että autat pitämään Conclavisin turvallisena kaikille. Suhtaudumme kaikkiin ilmoituksiin vakavasti ja arvostamme panostasi yhteisöön.
 
-    Jos sinulla on kysyttävää tai huolia tästä lopputuloksesta, ota yhteyttä osoitteeseen safety@fluxer.app.
+    Jos sinulla on kysyttävää tai huolia tästä lopputuloksesta, ota yhteyttä osoitteeseen safety@conclavis.app.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 scheduled_deletion_notification:
-  subject: Fluxer-tilisi poistetaan pysyvästi
+  subject: Conclavis-tilisi poistetaan pysyvästi
   body: |-
     Hei {username},
 
-    Fluxer-tilisi on ajastettu poistettavaksi pysyvästi.
+    Conclavis-tilisi on ajastettu poistettavaksi pysyvästi.
 
     Poistopäivä: {deletionDate, date, full} {deletionDate, time, short}
 
@@ -337,33 +337,33 @@ scheduled_deletion_notification:
 
     Tämä on vakava toimenpide. Tilisi tiedot poistetaan pysyvästi ilmoitettuna ajankohtana.
 
-    Jos uskot, että päätös on väärä, voit tehdä valituksen osoitteeseen appeals@fluxer.app tästä sähköpostiosoitteesta.
+    Jos uskot, että päätös on väärä, voit tehdä valituksen osoitteeseen appeals@conclavis.app tästä sähköpostiosoitteesta.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi
 self_deletion_scheduled:
-  subject: Fluxer-tilisi poisto on ajastettu
+  subject: Conclavis-tilisi poisto on ajastettu
   body: |-
     Hei {username},
 
-    Pyysit Fluxer-tilisi poistamista. Tilisi poistetaan pysyvästi seuraavana ajankohtana:
+    Pyysit Conclavis-tilisi poistamista. Tilisi poistetaan pysyvästi seuraavana ajankohtana:
 
     {deletionDate, date, full} klo {deletionDate, time, short}
 
     Jos et pyytänyt tätä, kirjaudu sisään tilillesi peruuttaaksesi poiston. Suosittelemme myös vaihtamaan salasanasi tilisi suojaamiseksi.
 
-    – Fluxer-tiimi
+    – Conclavis-tiimi
 unban_notification:
-  subject: Fluxer-tilisi käyttökielto on poistettu
+  subject: Conclavis-tilisi käyttökielto on poistettu
   body: |-
     Hei {username},
 
-    Hyviä uutisia: Fluxer-tilisi käyttökielto on poistettu.
+    Hyviä uutisia: Conclavis-tilisi käyttökielto on poistettu.
 
     {reason, select,
       null {}
       other {Syy: {reason}}
     }
 
-    Voit nyt kirjautua takaisin tilillesi ja jatkaa Fluxerin käyttöä normaalisti.
+    Voit nyt kirjautua takaisin tilillesi ja jatkaa Conclavisin käyttöä normaalisti.
 
-    – Fluxerin turvallisuustiimi
+    – Conclavisin turvallisuustiimi

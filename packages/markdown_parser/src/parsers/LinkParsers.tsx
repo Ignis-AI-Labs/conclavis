@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {NodeType, ParserFlags} from '@fluxer/markdown_parser/src/types/Enums';
-import {MAX_LINK_URL_LENGTH} from '@fluxer/markdown_parser/src/types/MarkdownConstants';
-import type {Node, ParserResult} from '@fluxer/markdown_parser/src/types/Nodes';
-import * as StringUtils from '@fluxer/markdown_parser/src/utils/StringUtils';
-import * as URLUtils from '@fluxer/markdown_parser/src/utils/UrlUtils';
+import {NodeType, ParserFlags} from '@conclavis/markdown_parser/src/types/Enums';
+import {MAX_LINK_URL_LENGTH} from '@conclavis/markdown_parser/src/types/MarkdownConstants';
+import type {Node, ParserResult} from '@conclavis/markdown_parser/src/types/Nodes';
+import * as StringUtils from '@conclavis/markdown_parser/src/utils/StringUtils';
+import * as URLUtils from '@conclavis/markdown_parser/src/utils/UrlUtils';
 
 const SPOOFED_LINK_PATTERN = /^\[https?:\/\/[^\s[\]]+\]\(https?:\/\/[^\s[\]]+\)$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

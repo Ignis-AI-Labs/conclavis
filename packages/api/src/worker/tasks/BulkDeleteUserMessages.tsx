@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Logger} from '@fluxer/api/src/Logger';
-import {withSpan} from '@fluxer/api/src/telemetry/Tracing';
-import {MessageDeletionService} from '@fluxer/api/src/worker/services/MessageDeletionService';
-import {getWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {recordCounter, recordHistogram} from '@fluxer/telemetry/src/Metrics';
-import type {WorkerTaskHandler} from '@fluxer/worker/src/contracts/WorkerTask';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Logger} from '@conclavis/api/src/Logger';
+import {withSpan} from '@conclavis/api/src/telemetry/Tracing';
+import {MessageDeletionService} from '@conclavis/api/src/worker/services/MessageDeletionService';
+import {getWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {recordCounter, recordHistogram} from '@conclavis/telemetry/src/Metrics';
+import type {WorkerTaskHandler} from '@conclavis/worker/src/contracts/WorkerTask';
 import {z} from 'zod';
 
 const PayloadSchema = z.object({
@@ -41,7 +41,7 @@ const bulkDeleteUserMessages: WorkerTaskHandler = async (payload, helpers) => {
 
 	return await withSpan(
 		{
-			name: 'fluxer.worker.bulk_delete_user_messages',
+			name: 'conclavis.worker.bulk_delete_user_messages',
 			attributes: {user_id: userIdStr},
 		},
 		async () => {
@@ -82,7 +82,7 @@ const bulkDeleteUserMessages: WorkerTaskHandler = async (payload, helpers) => {
 				const duration = Date.now() - start;
 
 				recordCounter({
-					name: 'fluxer.worker.messages.bulk_deleted',
+					name: 'conclavis.worker.messages.bulk_deleted',
 					dimensions: {
 						status: 'success',
 						user_id: userIdStr,
@@ -90,7 +90,7 @@ const bulkDeleteUserMessages: WorkerTaskHandler = async (payload, helpers) => {
 				});
 
 				recordHistogram({
-					name: 'fluxer.worker.bulk_delete.duration',
+					name: 'conclavis.worker.bulk_delete.duration',
 					valueMs: duration,
 					dimensions: {
 						user_id: userIdStr,
@@ -98,7 +98,7 @@ const bulkDeleteUserMessages: WorkerTaskHandler = async (payload, helpers) => {
 				});
 
 				recordHistogram({
-					name: 'fluxer.worker.bulk_delete.count',
+					name: 'conclavis.worker.bulk_delete.count',
 					valueMs: totalDeleted,
 					dimensions: {
 						user_id: userIdStr,
@@ -108,7 +108,7 @@ const bulkDeleteUserMessages: WorkerTaskHandler = async (payload, helpers) => {
 				Logger.debug({userId, totalDeleted}, 'Bulk message deletion completed');
 			} catch (error) {
 				recordCounter({
-					name: 'fluxer.worker.messages.bulk_deleted',
+					name: 'conclavis.worker.messages.bulk_deleted',
 					dimensions: {
 						status: 'error',
 						user_id: userIdStr,

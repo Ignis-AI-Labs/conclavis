@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createMessageID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {ChannelUtilsService} from '@fluxer/api/src/channel/services/channel_data/ChannelUtilsService';
-import type {MessagePersistenceService} from '@fluxer/api/src/channel/services/message/MessagePersistenceService';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import {ChannelTypes, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
-import {InvalidChannelTypeError} from '@fluxer/errors/src/domains/channel/InvalidChannelTypeError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {ChannelID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createMessageID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {ChannelUtilsService} from '@conclavis/api/src/channel/services/channel_data/ChannelUtilsService';
+import type {MessagePersistenceService} from '@conclavis/api/src/channel/services/message/MessagePersistenceService';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import {ChannelTypes, MessageTypes} from '@conclavis/constants/src/ChannelConstants';
+import {InvalidChannelTypeError} from '@conclavis/errors/src/domains/channel/InvalidChannelTypeError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 
 export class GroupDmUpdateService {
 	constructor(

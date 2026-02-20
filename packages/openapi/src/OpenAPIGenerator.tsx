@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {discoverControllerFiles, extractRoutesFromControllers} from '@fluxer/openapi/src/extractors/RouteExtractor';
-import {isExcludedRoutePath, OpenAPIGeneratorCatalog} from '@fluxer/openapi/src/generator/OpenAPIGeneratorCatalog';
-import {OpenAPIOperationBuilder} from '@fluxer/openapi/src/generator/OpenAPIOperationBuilder';
-import {collectReferencedSchemaNames} from '@fluxer/openapi/src/generator/OpenAPISchemaReferenceCollector';
-import {loadSchemasIntoRegistry} from '@fluxer/openapi/src/generator/OpenAPISchemaRegistryLoader';
-import type {OpenAPIGenerationResult, OpenAPIGeneratorOptions} from '@fluxer/openapi/src/OpenAPIGenerationTypes';
-import type {ExtractedRoute, OpenAPIDocument, OpenAPIPathItem, OpenAPISchema} from '@fluxer/openapi/src/OpenAPITypes';
-import {convertPathToOpenAPI} from '@fluxer/openapi/src/registry/ParameterRegistry';
-import {SchemaRegistry} from '@fluxer/openapi/src/registry/SchemaRegistry';
+import {discoverControllerFiles, extractRoutesFromControllers} from '@conclavis/openapi/src/extractors/RouteExtractor';
+import {isExcludedRoutePath, OpenAPIGeneratorCatalog} from '@conclavis/openapi/src/generator/OpenAPIGeneratorCatalog';
+import {OpenAPIOperationBuilder} from '@conclavis/openapi/src/generator/OpenAPIOperationBuilder';
+import {collectReferencedSchemaNames} from '@conclavis/openapi/src/generator/OpenAPISchemaReferenceCollector';
+import {loadSchemasIntoRegistry} from '@conclavis/openapi/src/generator/OpenAPISchemaRegistryLoader';
+import type {OpenAPIGenerationResult, OpenAPIGeneratorOptions} from '@conclavis/openapi/src/OpenAPIGenerationTypes';
+import type {ExtractedRoute, OpenAPIDocument, OpenAPIPathItem, OpenAPISchema} from '@conclavis/openapi/src/OpenAPITypes';
+import {convertPathToOpenAPI} from '@conclavis/openapi/src/registry/ParameterRegistry';
+import {SchemaRegistry} from '@conclavis/openapi/src/registry/SchemaRegistry';
 
 interface PathBuildResult {
 	readonly paths: Record<string, OpenAPIPathItem>;
@@ -44,10 +44,10 @@ interface GeneratorSettings {
 function createGeneratorSettings(options: OpenAPIGeneratorOptions): GeneratorSettings {
 	return {
 		basePath: options.basePath,
-		title: options.title ?? 'Fluxer API',
+		title: options.title ?? 'Conclavis API',
 		version: options.version ?? '1.0.0',
-		description: options.description ?? 'The Fluxer API',
-		serverUrl: options.serverUrl ?? 'https://api.fluxer.app',
+		description: options.description ?? 'The Conclavis API',
+		serverUrl: options.serverUrl ?? 'https://api.conclavis.app',
 	};
 }
 
@@ -99,8 +99,8 @@ export class OpenAPIGenerator {
 				version: this.settings.version,
 				description: this.settings.description,
 				contact: {
-					name: 'Fluxer Developers',
-					email: 'developers@fluxer.app',
+					name: 'Conclavis Developers',
+					email: 'developers@conclavis.app',
 				},
 				license: {
 					name: 'AGPL-3.0',

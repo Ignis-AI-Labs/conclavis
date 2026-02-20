@@ -1,44 +1,44 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID} from '@fluxer/api/src/BrandedTypes';
+import type {ChannelID} from '@conclavis/api/src/BrandedTypes';
 import {
 	type AttachmentRequestData,
 	mergeUploadWithClientData,
 	type UploadedAttachment,
-} from '@fluxer/api/src/channel/AttachmentDTOs';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {MessageRequest, MessageUpdateRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {User} from '@fluxer/api/src/models/User';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {parseJsonPreservingLargeIntegers} from '@fluxer/api/src/utils/LosslessJsonParser';
-import {MAX_ATTACHMENTS_PER_MESSAGE} from '@fluxer/constants/src/LimitConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
+} from '@conclavis/api/src/channel/AttachmentDTOs';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {MessageRequest, MessageUpdateRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {User} from '@conclavis/api/src/models/User';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {parseJsonPreservingLargeIntegers} from '@conclavis/api/src/utils/LosslessJsonParser';
+import {MAX_ATTACHMENTS_PER_MESSAGE} from '@conclavis/constants/src/LimitConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
 import type {
 	ClientAttachmentReferenceRequest,
 	ClientAttachmentRequest,
-} from '@fluxer/schema/src/domains/message/AttachmentSchemas';
+} from '@conclavis/schema/src/domains/message/AttachmentSchemas';
 import type {Context} from 'hono';
 import type {z} from 'zod';
 

@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {FeatureCard} from '@fluxer/marketing/src/components/FeatureCard';
-import {Section} from '@fluxer/marketing/src/components/Section';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
+import {FeatureCard} from '@conclavis/marketing/src/components/FeatureCard';
+import {Section} from '@conclavis/marketing/src/components/Section';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
 
 interface CurrentFeaturesSectionProps {
 	ctx: MarketingContext;
@@ -109,7 +109,7 @@ export function CurrentFeaturesSection(props: CurrentFeaturesSectionProps): JSX.
 						ctx.i18n.getMessage('platform_support.desktop.use_desktop_client_mobile_soon', ctx.locale),
 						ctx.i18n.getMessage('product_positioning.self_hosting.switch_between_instances', ctx.locale),
 					]}
-					learnMoreLink="https://docs.fluxer.app/self-hosting"
+					learnMoreLink="https://docs.conclavis.app/self-hosting"
 				/>
 			</div>
 		</Section>

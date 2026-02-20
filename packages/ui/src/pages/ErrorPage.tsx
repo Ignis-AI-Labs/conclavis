@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {CdnEndpoints} from '@fluxer/constants/src/CdnEndpoints';
+import {CdnEndpoints} from '@conclavis/constants/src/CdnEndpoints';
 import type {FC} from 'hono/jsx';
 export interface ErrorPageProps {
 	statusCode: number;
@@ -128,7 +128,7 @@ body {
 }
 `;
 
-const FluxerLogoWordmark: FC = () => {
+const ConclavisLogoWordmark: FC = () => {
 	return (
 		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1959 512" class="logo">
 			<path
@@ -151,7 +151,7 @@ export function ErrorPage({
 	staticCdnEndpoint = CdnEndpoints.STATIC,
 	homeUrl,
 	homeLabel = 'Go home',
-	helpUrl = 'https://fluxer.app/help',
+	helpUrl = 'https://conclavis.app/help',
 	helpLabel = 'Get help',
 	showLogo = true,
 }: ErrorPageProps) {
@@ -177,7 +177,7 @@ export function ErrorPage({
 			</head>
 			<body>
 				<div class="error-container">
-					{showLogo && <FluxerLogoWordmark />}
+					{showLogo && <ConclavisLogoWordmark />}
 					<div class="status-code">{statusCode}</div>
 					<h1 class="title">{title}</h1>
 					<p class="description">{description}</p>

@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {HttpStatus} from '@fluxer/constants/src/HttpConstants';
-import {CaptchaRequiredError, InvalidCaptchaError} from '@fluxer/errors/src/CaptchaErrors';
-import {BadRequestError} from '@fluxer/errors/src/domains/core/BadRequestError';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
-import {ErrorCodeToI18nKey} from '@fluxer/errors/src/i18n/ErrorCodeMappings';
-import {getErrorMessage} from '@fluxer/errors/src/i18n/ErrorI18n';
-import type {ErrorI18nKey} from '@fluxer/errors/src/i18n/ErrorI18nTypes.generated';
+import {HttpStatus} from '@conclavis/constants/src/HttpConstants';
+import {CaptchaRequiredError, InvalidCaptchaError} from '@conclavis/errors/src/CaptchaErrors';
+import {BadRequestError} from '@conclavis/errors/src/domains/core/BadRequestError';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
+import {ErrorCodeToI18nKey} from '@conclavis/errors/src/i18n/ErrorCodeMappings';
+import {getErrorMessage} from '@conclavis/errors/src/i18n/ErrorI18n';
+import type {ErrorI18nKey} from '@conclavis/errors/src/i18n/ErrorI18nTypes.generated';
 import {describe, expect, it} from 'vitest';
 
 describe('CaptchaErrors', () => {
@@ -47,10 +47,10 @@ describe('CaptchaErrors', () => {
 			expect(error).toBeInstanceOf(BadRequestError);
 		});
 
-		it('should extend FluxerError', () => {
+		it('should extend ConclavisError', () => {
 			const error = new CaptchaRequiredError();
 
-			expect(error).toBeInstanceOf(FluxerError);
+			expect(error).toBeInstanceOf(ConclavisError);
 		});
 
 		it('should have an i18n mapping that resolves to the correct message', () => {
@@ -82,10 +82,10 @@ describe('CaptchaErrors', () => {
 			expect(error).toBeInstanceOf(BadRequestError);
 		});
 
-		it('should extend FluxerError', () => {
+		it('should extend ConclavisError', () => {
 			const error = new InvalidCaptchaError();
 
-			expect(error).toBeInstanceOf(FluxerError);
+			expect(error).toBeInstanceOf(ConclavisError);
 		});
 
 		it('should have an i18n mapping that resolves to the correct message', () => {

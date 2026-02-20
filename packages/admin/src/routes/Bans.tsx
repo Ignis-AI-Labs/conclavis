@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import * as bansApi from '@fluxer/admin/src/api/Bans';
-import {getErrorMessage} from '@fluxer/admin/src/api/Errors';
-import {redirectWithFlash} from '@fluxer/admin/src/middleware/Auth';
-import {BanManagementPage, type BanType, getBanConfig} from '@fluxer/admin/src/pages/BanManagementPage';
-import {getRouteContext} from '@fluxer/admin/src/routes/RouteContext';
-import type {RouteFactoryDeps} from '@fluxer/admin/src/routes/RouteTypes';
-import {getPageConfig} from '@fluxer/admin/src/SelfHostedOverride';
-import type {AppContext, AppVariables, Session} from '@fluxer/admin/src/types/App';
-import type {AdminConfig as Config} from '@fluxer/admin/src/types/Config';
-import {getOptionalString, getRequiredString, type ParsedBody} from '@fluxer/admin/src/utils/Forms';
+import * as bansApi from '@conclavis/admin/src/api/Bans';
+import {getErrorMessage} from '@conclavis/admin/src/api/Errors';
+import {redirectWithFlash} from '@conclavis/admin/src/middleware/Auth';
+import {BanManagementPage, type BanType, getBanConfig} from '@conclavis/admin/src/pages/BanManagementPage';
+import {getRouteContext} from '@conclavis/admin/src/routes/RouteContext';
+import type {RouteFactoryDeps} from '@conclavis/admin/src/routes/RouteTypes';
+import {getPageConfig} from '@conclavis/admin/src/SelfHostedOverride';
+import type {AppContext, AppVariables, Session} from '@conclavis/admin/src/types/App';
+import type {AdminConfig as Config} from '@conclavis/admin/src/types/Config';
+import {getOptionalString, getRequiredString, type ParsedBody} from '@conclavis/admin/src/utils/Forms';
 import {Hono} from 'hono';
 
 async function handleBanAction(

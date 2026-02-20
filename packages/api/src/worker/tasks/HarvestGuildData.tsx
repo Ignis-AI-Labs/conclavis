@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {createGuildID, type MessageID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {Logger} from '@fluxer/api/src/Logger';
+import {createGuildID, type MessageID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {Logger} from '@conclavis/api/src/Logger';
 import {
 	appendAssetToArchive,
 	buildHashedAssetKey,
 	buildSimpleAssetKey,
 	getAnimatedAssetExtension,
 	getEmojiExtension,
-} from '@fluxer/api/src/worker/utils/AssetArchiveHelpers';
-import {getWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import type {WorkerTaskHandler} from '@fluxer/worker/src/contracts/WorkerTask';
+} from '@conclavis/api/src/worker/utils/AssetArchiveHelpers';
+import {getWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
+import type {WorkerTaskHandler} from '@conclavis/worker/src/contracts/WorkerTask';
 import archiver from 'archiver';
 import {ms} from 'itty-time';
 import {z} from 'zod';
@@ -201,7 +201,7 @@ const harvestGuildData: WorkerTaskHandler = async (payload, helpers) => {
 
 		await progress.updateProgress(ZIP_PROGRESS, 'Creating archive');
 
-		const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'fluxer-guild-archive-'));
+		const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'conclavis-guild-archive-'));
 		const zipPath = path.join(tempDir, `guild-${guildId}.zip`);
 
 		let output: fs.WriteStream | null = null;

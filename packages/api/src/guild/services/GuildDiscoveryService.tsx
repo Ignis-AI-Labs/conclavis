@@ -1,45 +1,45 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {GuildDiscoveryRow} from '@fluxer/api/src/database/types/GuildDiscoveryTypes';
-import {mapGuildToGuildResponse} from '@fluxer/api/src/guild/GuildModel';
-import type {IGuildDiscoveryRepository} from '@fluxer/api/src/guild/repositories/GuildDiscoveryRepository';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {IGuildSearchService} from '@fluxer/api/src/search/IGuildSearchService';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {GuildDiscoveryRow} from '@conclavis/api/src/database/types/GuildDiscoveryTypes';
+import {mapGuildToGuildResponse} from '@conclavis/api/src/guild/GuildModel';
+import type {IGuildDiscoveryRepository} from '@conclavis/api/src/guild/repositories/GuildDiscoveryRepository';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {IGuildSearchService} from '@conclavis/api/src/search/IGuildSearchService';
 import {
 	DiscoveryApplicationStatus,
 	DiscoveryCategories,
 	type DiscoveryCategory,
-} from '@fluxer/constants/src/DiscoveryConstants';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import {DiscoveryAlreadyAppliedError} from '@fluxer/errors/src/domains/discovery/DiscoveryAlreadyAppliedError';
-import {DiscoveryApplicationAlreadyReviewedError} from '@fluxer/errors/src/domains/discovery/DiscoveryApplicationAlreadyReviewedError';
-import {DiscoveryApplicationNotFoundError} from '@fluxer/errors/src/domains/discovery/DiscoveryApplicationNotFoundError';
-import {DiscoveryInsufficientMembersError} from '@fluxer/errors/src/domains/discovery/DiscoveryInsufficientMembersError';
-import {DiscoveryInvalidCategoryError} from '@fluxer/errors/src/domains/discovery/DiscoveryInvalidCategoryError';
-import {DiscoveryNotDiscoverableError} from '@fluxer/errors/src/domains/discovery/DiscoveryNotDiscoverableError';
-import type {GuildSearchFilters} from '@fluxer/schema/src/contracts/search/SearchDocumentTypes.jsx';
-import type {DiscoveryApplicationPatchRequest} from '@fluxer/schema/src/domains/guild/GuildDiscoverySchemas';
+} from '@conclavis/constants/src/DiscoveryConstants';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import {DiscoveryAlreadyAppliedError} from '@conclavis/errors/src/domains/discovery/DiscoveryAlreadyAppliedError';
+import {DiscoveryApplicationAlreadyReviewedError} from '@conclavis/errors/src/domains/discovery/DiscoveryApplicationAlreadyReviewedError';
+import {DiscoveryApplicationNotFoundError} from '@conclavis/errors/src/domains/discovery/DiscoveryApplicationNotFoundError';
+import {DiscoveryInsufficientMembersError} from '@conclavis/errors/src/domains/discovery/DiscoveryInsufficientMembersError';
+import {DiscoveryInvalidCategoryError} from '@conclavis/errors/src/domains/discovery/DiscoveryInvalidCategoryError';
+import {DiscoveryNotDiscoverableError} from '@conclavis/errors/src/domains/discovery/DiscoveryNotDiscoverableError';
+import type {GuildSearchFilters} from '@conclavis/schema/src/contracts/search/SearchDocumentTypes.jsx';
+import type {DiscoveryApplicationPatchRequest} from '@conclavis/schema/src/domains/guild/GuildDiscoverySchemas';
 
 const VALID_CATEGORY_TYPES = new Set<number>(Object.values(DiscoveryCategories));
 

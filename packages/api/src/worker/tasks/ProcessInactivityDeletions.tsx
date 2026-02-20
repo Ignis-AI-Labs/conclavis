@@ -1,36 +1,36 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {KVActivityTracker} from '@fluxer/api/src/infrastructure/KVActivityTracker';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserRepository} from '@fluxer/api/src/user/repositories/UserRepository';
-import type {UserDeletionEligibilityService} from '@fluxer/api/src/user/services/UserDeletionEligibilityService';
-import {getWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import {DeletionReasons} from '@fluxer/constants/src/Core';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import type {IEmailService} from '@fluxer/email/src/IEmailService';
-import {TestEmailService} from '@fluxer/email/src/TestEmailService';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
-import type {WorkerTaskHandler} from '@fluxer/worker/src/contracts/WorkerTask';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {KVActivityTracker} from '@conclavis/api/src/infrastructure/KVActivityTracker';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserRepository} from '@conclavis/api/src/user/repositories/UserRepository';
+import type {UserDeletionEligibilityService} from '@conclavis/api/src/user/services/UserDeletionEligibilityService';
+import {getWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import {DeletionReasons} from '@conclavis/constants/src/Core';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import type {IEmailService} from '@conclavis/email/src/IEmailService';
+import {TestEmailService} from '@conclavis/email/src/TestEmailService';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
+import type {WorkerTaskHandler} from '@conclavis/worker/src/contracts/WorkerTask';
 import {ms} from 'itty-time';
 
 const BATCH_SIZE = 100;

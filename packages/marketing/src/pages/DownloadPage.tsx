@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {defaultHeroPadding} from '@fluxer/marketing/src/components/HeroBase';
-import {CoinsIcon} from '@fluxer/marketing/src/components/icons/CoinsIcon';
-import {DownloadIcon} from '@fluxer/marketing/src/components/icons/DownloadIcon';
-import {GithubIcon} from '@fluxer/marketing/src/components/icons/GithubIcon';
-import {HeartIcon} from '@fluxer/marketing/src/components/icons/HeartIcon';
-import {getSystemRequirements, renderDesktopButton} from '@fluxer/marketing/src/components/PlatformDownloadButton';
-import {renderPwaInstallModal, renderPwaInstallTrigger} from '@fluxer/marketing/src/components/PwaInstallDialog';
-import {Section} from '@fluxer/marketing/src/components/Section';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {renderLayout} from '@fluxer/marketing/src/pages/Layout';
-import {pageMeta} from '@fluxer/marketing/src/pages/layout/Meta';
-import {href} from '@fluxer/marketing/src/UrlUtils';
-import {GRADIENTS} from '@fluxer/ui/src/styles/Gradients';
+import {defaultHeroPadding} from '@conclavis/marketing/src/components/HeroBase';
+import {CoinsIcon} from '@conclavis/marketing/src/components/icons/CoinsIcon';
+import {DownloadIcon} from '@conclavis/marketing/src/components/icons/DownloadIcon';
+import {GithubIcon} from '@conclavis/marketing/src/components/icons/GithubIcon';
+import {HeartIcon} from '@conclavis/marketing/src/components/icons/HeartIcon';
+import {getSystemRequirements, renderDesktopButton} from '@conclavis/marketing/src/components/PlatformDownloadButton';
+import {renderPwaInstallModal, renderPwaInstallTrigger} from '@conclavis/marketing/src/components/PwaInstallDialog';
+import {Section} from '@conclavis/marketing/src/components/Section';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {renderLayout} from '@conclavis/marketing/src/pages/Layout';
+import {pageMeta} from '@conclavis/marketing/src/pages/layout/Meta';
+import {href} from '@conclavis/marketing/src/UrlUtils';
+import {GRADIENTS} from '@conclavis/ui/src/styles/Gradients';
 import type {Context} from 'hono';
 
 export async function renderDownloadPage(c: Context, ctx: MarketingContext): Promise<Response> {
@@ -42,7 +42,7 @@ export async function renderDownloadPage(c: Context, ctx: MarketingContext): Pro
 		renderSupportSection(ctx),
 	];
 	const meta = pageMeta(
-		ctx.i18n.getMessage('download.download_fluxer', ctx.locale),
+		ctx.i18n.getMessage('download.download_conclavis', ctx.locale),
 		ctx.i18n.getMessage('platform_support.desktop.download_desktop_intro', ctx.locale),
 		'website',
 	);
@@ -63,7 +63,7 @@ function renderHeroSection(ctx: MarketingContext): JSX.Element {
 						<DownloadIcon class="h-14 w-14 text-white md:h-18 md:w-18" />
 					</div>
 				</div>
-				<h1 class="hero">{ctx.i18n.getMessage('download.download_fluxer', ctx.locale)}</h1>
+				<h1 class="hero">{ctx.i18n.getMessage('download.download_conclavis', ctx.locale)}</h1>
 				<p class="lead mx-auto max-w-2xl text-white/90">
 					{ctx.i18n.getMessage('platform_support.desktop.available_on_desktop_and_web', ctx.locale)}
 				</p>
@@ -155,7 +155,7 @@ function renderSupportSection(ctx: MarketingContext): JSX.Element {
 						false,
 					)}
 					{renderSupportCard(
-						'https://github.com/fluxerapp/fluxer',
+						'https://github.com/conclavisapp/conclavis',
 						<GithubIcon class="h-8 w-8 text-white" />,
 						ctx.i18n.getMessage('company_and_resources.source_and_contribution.contribute_on_github', ctx.locale),
 						ctx.i18n.getMessage('company_and_resources.source_and_contribution.code_issues_docs_reviews', ctx.locale),

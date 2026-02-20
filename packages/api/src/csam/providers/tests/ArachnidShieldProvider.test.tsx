@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomUUID} from 'node:crypto';
-import {ArachnidShieldProvider} from '@fluxer/api/src/csam/providers/ArachnidShieldProvider';
-import {createNoopLogger, TEST_FIXTURES} from '@fluxer/api/src/csam/tests/CsamTestUtils';
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import {MockStorageService} from '@fluxer/api/src/test/mocks/MockStorageService';
+import {ArachnidShieldProvider} from '@conclavis/api/src/csam/providers/ArachnidShieldProvider';
+import {createNoopLogger, TEST_FIXTURES} from '@conclavis/api/src/csam/tests/CsamTestUtils';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import {MockStorageService} from '@conclavis/api/src/test/mocks/MockStorageService';
 import {
 	type ArachnidShieldRequestCapture,
 	createArachnidShieldErrorHandler,
 	createArachnidShieldHandler,
 	createArachnidShieldSequenceHandler,
-} from '@fluxer/api/src/test/msw/handlers/ArachnidShieldHandlers';
-import {server} from '@fluxer/api/src/test/msw/server';
+} from '@conclavis/api/src/test/msw/handlers/ArachnidShieldHandlers';
+import {server} from '@conclavis/api/src/test/msw/server';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
 const DEFAULT_CONFIG = {

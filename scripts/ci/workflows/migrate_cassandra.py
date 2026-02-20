@@ -13,12 +13,12 @@ from ci_utils import run_step
 STEPS: dict[str, str] = {
     "install_dependencies": """
 set -euo pipefail
-cd fluxer_api
+cd conclavis_api
 pnpm install --frozen-lockfile
 """,
     "validate_migrations": """
 set -euo pipefail
-cd fluxer_api
+cd conclavis_api
 pnpm tsx scripts/CassandraMigrate.tsx check
 """,
     "add_known_hosts": ADD_KNOWN_HOSTS_SCRIPT,
@@ -53,7 +53,7 @@ ps -p "$SSH_TUNNEL_PID" > /dev/null || exit 1
 """,
     "test_connection": """
 set -euo pipefail
-cd fluxer_api
+cd conclavis_api
 pnpm tsx scripts/CassandraMigrate.tsx \
   --host localhost \
   --port 9042 \
@@ -63,7 +63,7 @@ pnpm tsx scripts/CassandraMigrate.tsx \
 """,
     "run_migrations": """
 set -euo pipefail
-cd fluxer_api
+cd conclavis_api
 pnpm tsx scripts/CassandraMigrate.tsx \
   --host localhost \
   --port 9042 \

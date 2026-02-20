@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {AttachmentDecayRepository} from '@fluxer/api/src/attachment/AttachmentDecayRepository';
-import {Config} from '@fluxer/api/src/Config';
-import {makeAttachmentCdnKey, makeAttachmentCdnUrl} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {getExpiryBucket} from '@fluxer/api/src/utils/AttachmentDecay';
-import {getWorkerDependencies} from '@fluxer/api/src/worker/WorkerContext';
-import type {WorkerTaskHandler} from '@fluxer/worker/src/contracts/WorkerTask';
+import {AttachmentDecayRepository} from '@conclavis/api/src/attachment/AttachmentDecayRepository';
+import {Config} from '@conclavis/api/src/Config';
+import {makeAttachmentCdnKey, makeAttachmentCdnUrl} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {getExpiryBucket} from '@conclavis/api/src/utils/AttachmentDecay';
+import {getWorkerDependencies} from '@conclavis/api/src/worker/WorkerContext';
+import type {WorkerTaskHandler} from '@conclavis/worker/src/contracts/WorkerTask';
 
 const BUCKET_LOOKBACK_DAYS = 3;
 const FETCH_LIMIT = 200;

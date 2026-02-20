@@ -1,4 +1,4 @@
-# Contributing to Fluxer
+# Contributing to Conclavis
 
 Thanks for contributing. This document explains how we work so your changes can land smoothly and nobody wastes time on work we can't merge.
 
@@ -143,4 +143,4 @@ Please don't report security issues via public GitHub issues.
 
 Use our security policy and reporting instructions here:
 
-- https://fluxer.app/security
+- https://conclavis.app/security

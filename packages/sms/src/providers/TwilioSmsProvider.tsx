@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {SMS_TWILIO_DEFAULT_VERIFY_API_URL} from '@fluxer/constants/src/SmsVerificationConstants';
-import {InvalidPhoneNumberError} from '@fluxer/errors/src/domains/auth/InvalidPhoneNumberError';
-import {createLogger} from '@fluxer/logger/src/Logger';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import type {ISmsProvider} from '@fluxer/sms/src/providers/ISmsProvider';
-import {maskPhoneNumber} from '@fluxer/sms/src/SmsVerificationUtils';
+import {SMS_TWILIO_DEFAULT_VERIFY_API_URL} from '@conclavis/constants/src/SmsVerificationConstants';
+import {InvalidPhoneNumberError} from '@conclavis/errors/src/domains/auth/InvalidPhoneNumberError';
+import {createLogger} from '@conclavis/logger/src/Logger';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import type {ISmsProvider} from '@conclavis/sms/src/providers/ISmsProvider';
+import {maskPhoneNumber} from '@conclavis/sms/src/SmsVerificationUtils';
 
 const TWILIO_INVALID_PHONE_ERROR_CODE = 21211;
 
@@ -56,7 +56,7 @@ export class TwilioSmsProvider implements ISmsProvider {
 
 	constructor({config, logger, fetchFn = fetch}: TwilioSmsProviderDependencies) {
 		this.verifyApiUrl = config.verifyApiUrl ?? SMS_TWILIO_DEFAULT_VERIFY_API_URL;
-		this.logger = logger ?? createLogger('@fluxer/sms/src');
+		this.logger = logger ?? createLogger('@conclavis/sms/src');
 		this.config = config;
 		this.fetchFn = fetchFn;
 	}

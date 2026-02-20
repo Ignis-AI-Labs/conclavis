@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/geoip",
+	"name": "@conclavis/geoip",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -10,8 +10,8 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/geo_utils": "workspace:*",
-		"@fluxer/ip_utils": "workspace:*",
+		"@conclavis/geo_utils": "workspace:*",
+		"@conclavis/ip_utils": "workspace:*",
 		"maxmind": "catalog:"
 	},
 	"devDependencies": {

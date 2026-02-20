@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/hono",
+	"name": "@conclavis/hono",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -11,11 +11,11 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
-		"@fluxer/errors": "workspace:*",
-		"@fluxer/hono_types": "workspace:*",
-		"@fluxer/ip_utils": "workspace:*",
-		"@fluxer/telemetry": "workspace:*",
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/errors": "workspace:*",
+		"@conclavis/hono_types": "workspace:*",
+		"@conclavis/ip_utils": "workspace:*",
+		"@conclavis/telemetry": "workspace:*",
 		"@hono/node-server": "catalog:",
 		"hono": "catalog:"
 	},

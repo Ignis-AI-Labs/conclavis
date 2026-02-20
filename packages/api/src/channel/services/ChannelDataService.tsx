@@ -1,55 +1,55 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import {mapChannelToPartialResponse} from '@fluxer/api/src/channel/ChannelMappers';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {AuthenticatedChannel} from '@fluxer/api/src/channel/services/AuthenticatedChannel';
-import {ChannelAuthService} from '@fluxer/api/src/channel/services/channel_data/ChannelAuthService';
-import type {ChannelUpdateData} from '@fluxer/api/src/channel/services/channel_data/ChannelOperationsService';
-import {ChannelOperationsService} from '@fluxer/api/src/channel/services/channel_data/ChannelOperationsService';
-import {ChannelUtilsService} from '@fluxer/api/src/channel/services/channel_data/ChannelUtilsService';
-import {GroupDmUpdateService} from '@fluxer/api/src/channel/services/channel_data/GroupDmUpdateService';
-import type {MessagePersistenceService} from '@fluxer/api/src/channel/services/message/MessagePersistenceService';
-import type {GuildAuditLogService} from '@fluxer/api/src/guild/GuildAuditLogService';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {AvatarService} from '@fluxer/api/src/infrastructure/AvatarService';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {ILiveKitService} from '@fluxer/api/src/infrastructure/ILiveKitService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {IVoiceRoomStore} from '@fluxer/api/src/infrastructure/IVoiceRoomStore';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {IInviteRepository} from '@fluxer/api/src/invite/IInviteRepository';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {VoiceAvailabilityService} from '@fluxer/api/src/voice/VoiceAvailabilityService';
-import type {VoiceRegionAvailability} from '@fluxer/api/src/voice/VoiceModel';
-import type {IWebhookRepository} from '@fluxer/api/src/webhook/IWebhookRepository';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import type {ChannelUpdateRequest} from '@fluxer/schema/src/domains/channel/ChannelRequestSchemas';
-import type {ChannelPartialResponse} from '@fluxer/schema/src/domains/channel/ChannelSchemas';
+import type {ChannelID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import {mapChannelToPartialResponse} from '@conclavis/api/src/channel/ChannelMappers';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {AuthenticatedChannel} from '@conclavis/api/src/channel/services/AuthenticatedChannel';
+import {ChannelAuthService} from '@conclavis/api/src/channel/services/channel_data/ChannelAuthService';
+import type {ChannelUpdateData} from '@conclavis/api/src/channel/services/channel_data/ChannelOperationsService';
+import {ChannelOperationsService} from '@conclavis/api/src/channel/services/channel_data/ChannelOperationsService';
+import {ChannelUtilsService} from '@conclavis/api/src/channel/services/channel_data/ChannelUtilsService';
+import {GroupDmUpdateService} from '@conclavis/api/src/channel/services/channel_data/GroupDmUpdateService';
+import type {MessagePersistenceService} from '@conclavis/api/src/channel/services/message/MessagePersistenceService';
+import type {GuildAuditLogService} from '@conclavis/api/src/guild/GuildAuditLogService';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {AvatarService} from '@conclavis/api/src/infrastructure/AvatarService';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {ILiveKitService} from '@conclavis/api/src/infrastructure/ILiveKitService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {IVoiceRoomStore} from '@conclavis/api/src/infrastructure/IVoiceRoomStore';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {IInviteRepository} from '@conclavis/api/src/invite/IInviteRepository';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {VoiceAvailabilityService} from '@conclavis/api/src/voice/VoiceAvailabilityService';
+import type {VoiceRegionAvailability} from '@conclavis/api/src/voice/VoiceModel';
+import type {IWebhookRepository} from '@conclavis/api/src/webhook/IWebhookRepository';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import type {ChannelUpdateRequest} from '@conclavis/schema/src/domains/channel/ChannelRequestSchemas';
+import type {ChannelPartialResponse} from '@conclavis/schema/src/domains/channel/ChannelSchemas';
 
 type GuildChannelUpdateRequest = Exclude<ChannelUpdateRequest, {type: typeof ChannelTypes.GROUP_DM}>;
 type GuildChannelUpdatePayload = Omit<GuildChannelUpdateRequest, 'type'>;

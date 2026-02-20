@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Config} from '@fluxer/api/src/Config';
-import {Logger} from '@fluxer/api/src/Logger';
-import {DefaultUserOnly, LoginRequired} from '@fluxer/api/src/middleware/AuthMiddleware';
-import {RateLimitMiddleware} from '@fluxer/api/src/middleware/RateLimitMiddleware';
-import {OpenAPI} from '@fluxer/api/src/middleware/ResponseTypeMiddleware';
-import {RateLimitConfigs} from '@fluxer/api/src/RateLimitConfig';
-import type {HonoApp, HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {Validator} from '@fluxer/api/src/Validator';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
+import {Config} from '@conclavis/api/src/Config';
+import {Logger} from '@conclavis/api/src/Logger';
+import {DefaultUserOnly, LoginRequired} from '@conclavis/api/src/middleware/AuthMiddleware';
+import {RateLimitMiddleware} from '@conclavis/api/src/middleware/RateLimitMiddleware';
+import {OpenAPI} from '@conclavis/api/src/middleware/ResponseTypeMiddleware';
+import {RateLimitConfigs} from '@conclavis/api/src/RateLimitConfig';
+import type {HonoApp, HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {Validator} from '@conclavis/api/src/Validator';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
 import {
 	TenorFeaturedResponse,
 	TenorGifResponse,
 	TenorLocaleQuery,
 	TenorRegisterShareRequest,
 	TenorSearchQuery,
-} from '@fluxer/schema/src/domains/tenor/TenorSchemas';
+} from '@conclavis/schema/src/domains/tenor/TenorSchemas';
 import type {Context} from 'hono';
 import {createMiddleware} from 'hono/factory';
 import {z} from 'zod';

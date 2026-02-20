@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/media_proxy_utils",
+	"name": "@conclavis/media_proxy_utils",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",

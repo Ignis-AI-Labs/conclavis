@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {type ApiError, parseApiResponse} from '@fluxer/admin/src/api/Errors';
-import type {JsonValue} from '@fluxer/admin/src/api/JsonTypes';
-import type {Session} from '@fluxer/admin/src/types/App';
-import type {AdminConfig} from '@fluxer/admin/src/types/Config';
-import {buildEndpointUrl, validateOutboundEndpointUrl} from '@fluxer/hono/src/security/OutboundEndpoint';
+import {type ApiError, parseApiResponse} from '@conclavis/admin/src/api/Errors';
+import type {JsonValue} from '@conclavis/admin/src/api/JsonTypes';
+import type {Session} from '@conclavis/admin/src/types/App';
+import type {AdminConfig} from '@conclavis/admin/src/types/Config';
+import {buildEndpointUrl, validateOutboundEndpointUrl} from '@conclavis/hono/src/security/OutboundEndpoint';
 
 export type ApiResult<T> = {ok: true; data: T} | {ok: false; error: ApiError};
 export interface RequestOptions {

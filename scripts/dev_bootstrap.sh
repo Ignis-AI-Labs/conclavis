@@ -1,21 +1,21 @@
 #!/usr/bin/env sh
 
-# Copyright (C) 2026 Fluxer Contributors
+# Copyright (C) 2026 Conclavis Contributors
 #
-# This file is part of Fluxer.
+# This file is part of Conclavis.
 #
-# Fluxer is free software: you can redistribute it and/or modify
+# Conclavis is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# Fluxer is distributed in the hope that it will be useful,
+# Conclavis is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 # GNU Affero General Public License for more details.
 #
 # You should have received a copy of the GNU Affero General Public License
-# along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+# along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
 
 set -eu
 
@@ -37,7 +37,7 @@ prepare_log_dir() {
 }
 
 check_config() {
-    config_path="${FLUXER_CONFIG:-$REPO_ROOT/config/config.json}"
+    config_path="${CONCLAVIS_CONFIG:-$REPO_ROOT/config/config.json}"
     template_path="$REPO_ROOT/config/config.dev.template.json"
 
     if [ ! -f "$config_path" ]; then
@@ -116,7 +116,7 @@ sync_meilisearch_key_file() {
 }
 
 ensure_core_secrets() {
-    config_path="${FLUXER_CONFIG:-$REPO_ROOT/config/config.json}"
+    config_path="${CONCLAVIS_CONFIG:-$REPO_ROOT/config/config.json}"
 
     info "Checking development secret configuration..."
 
@@ -146,8 +146,8 @@ ensure_core_secrets() {
     has_search=$(jq -r '.integrations.search != null' "$config_path" 2>/dev/null || echo "false")
     has_voice=$(jq -r '.integrations.voice != null' "$config_path" 2>/dev/null || echo "false")
 
-    seeded_s3_access_key_id=$(seed_hex_secret "$current_s3_access_key_id" 16 "dev-access-key" "fluxer-dev-access-key")
-    seeded_s3_secret_access_key=$(seed_hex_secret "$current_s3_secret_access_key" 32 "dev-secret-key" "fluxer-dev-secret-key")
+    seeded_s3_access_key_id=$(seed_hex_secret "$current_s3_access_key_id" 16 "dev-access-key" "conclavis-dev-access-key")
+    seeded_s3_secret_access_key=$(seed_hex_secret "$current_s3_secret_access_key" 32 "dev-secret-key" "conclavis-dev-secret-key")
     seeded_media_proxy_secret_key=$(seed_hex_secret "$current_media_proxy_secret_key" 32 "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
     seeded_admin_secret_key_base=$(seed_hex_secret "$current_admin_secret_key_base" 32 "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789")
     seeded_admin_oauth_client_secret=$(seed_hex_secret "$current_admin_oauth_client_secret" 32 "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210")
@@ -298,7 +298,7 @@ NODE
 }
 
 ensure_vapid_keys() {
-    config_path="${FLUXER_CONFIG:-$REPO_ROOT/config/config.json}"
+    config_path="${CONCLAVIS_CONFIG:-$REPO_ROOT/config/config.json}"
 
     info "Checking VAPID configuration..."
 
@@ -345,7 +345,7 @@ ensure_vapid_keys() {
 }
 
 generate_bluesky_oauth_keys() {
-    config_path="${FLUXER_CONFIG:-$REPO_ROOT/config/config.json}"
+    config_path="${CONCLAVIS_CONFIG:-$REPO_ROOT/config/config.json}"
     key_path="$REPO_ROOT/dev/bluesky_oauth_key.pem"
 
     info "Checking Bluesky OAuth configuration..."
@@ -398,9 +398,9 @@ generate_bluesky_oauth_keys() {
     jq --arg kid "dev-key-1" \
        --arg key_path "$key_path" \
        '.auth.bluesky.enabled = true |
-        .auth.bluesky.logo_uri = "https://fluxerstatic.com/web/apple-touch-icon.png" |
-        .auth.bluesky.tos_uri = "https://fluxer.app/terms" |
-        .auth.bluesky.policy_uri = "https://fluxer.app/privacy" |
+        .auth.bluesky.logo_uri = "https://conclavisstatic.com/web/apple-touch-icon.png" |
+        .auth.bluesky.tos_uri = "https://conclavis.app/terms" |
+        .auth.bluesky.policy_uri = "https://conclavis.app/privacy" |
         .auth.bluesky.token_endpoint_auth_signing_alg = "ES256" |
         .auth.bluesky.keys = [{
             "kid": $kid,
@@ -418,7 +418,7 @@ generate_bluesky_oauth_keys() {
 }
 
 generate_livekit_config() {
-    config_path="${FLUXER_CONFIG:-$REPO_ROOT/config/config.json}"
+    config_path="${CONCLAVIS_CONFIG:-$REPO_ROOT/config/config.json}"
     livekit_config="$REPO_ROOT/dev/livekit.yaml"
     template="$REPO_ROOT/dev/livekit.template.yaml"
 
@@ -468,8 +468,8 @@ generate_livekit_config() {
 }
 
 setup_model_symlink() {
-    source="$REPO_ROOT/fluxer_media_proxy/data/model.onnx"
-    target_dir="$REPO_ROOT/fluxer_server/data"
+    source="$REPO_ROOT/conclavis_media_proxy/data/model.onnx"
+    target_dir="$REPO_ROOT/conclavis_server/data"
     target="$target_dir/model.onnx"
 
     info "Setting up ONNX model symlink..."
@@ -502,7 +502,7 @@ setup_model_symlink() {
 
 main() {
     echo ""
-    info "Fluxer Development Bootstrap"
+    info "Conclavis Development Bootstrap"
     echo ""
 
     prepare_log_dir

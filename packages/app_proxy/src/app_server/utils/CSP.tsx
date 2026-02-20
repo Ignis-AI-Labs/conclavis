@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {randomBytes} from 'node:crypto';
-import {parseSentryDSN} from '@fluxer/app_proxy/src/app_server/utils/SentryDSN';
+import {parseSentryDSN} from '@conclavis/app_proxy/src/app_server/utils/SentryDSN';
 
 export const CSP_HOSTS = {
 	FRAME: [
@@ -29,54 +29,54 @@ export const CSP_HOSTS = {
 		'https://challenges.cloudflare.com',
 	],
 	IMAGE: [
-		'https://*.fluxer.app',
+		'https://*.conclavis.app',
 		'https://i.ytimg.com',
 		'https://*.youtube.com',
-		'https://fluxerusercontent.com',
-		'https://fluxerstatic.com',
-		'https://*.fluxer.media',
-		'https://fluxer.media',
+		'https://conclavisusercontent.com',
+		'https://conclavisstatic.com',
+		'https://*.conclavis.media',
+		'https://conclavis.media',
 	],
 	MEDIA: [
-		'https://*.fluxer.app',
+		'https://*.conclavis.app',
 		'https://*.youtube.com',
-		'https://fluxerusercontent.com',
-		'https://fluxerstatic.com',
-		'https://*.fluxer.media',
-		'https://fluxer.media',
+		'https://conclavisusercontent.com',
+		'https://conclavisstatic.com',
+		'https://*.conclavis.media',
+		'https://conclavis.media',
 	],
 	SCRIPT: [
-		'https://*.fluxer.app',
+		'https://*.conclavis.app',
 		'https://hcaptcha.com',
 		'https://*.hcaptcha.com',
 		'https://challenges.cloudflare.com',
-		'https://fluxerstatic.com',
+		'https://conclavisstatic.com',
 	],
 	STYLE: [
-		'https://*.fluxer.app',
+		'https://*.conclavis.app',
 		'https://hcaptcha.com',
 		'https://*.hcaptcha.com',
 		'https://challenges.cloudflare.com',
-		'https://fluxerstatic.com',
+		'https://conclavisstatic.com',
 	],
-	FONT: ['https://*.fluxer.app', 'https://fluxerstatic.com'],
+	FONT: ['https://*.conclavis.app', 'https://conclavisstatic.com'],
 	CONNECT: [
-		'https://*.fluxer.app',
-		'wss://*.fluxer.app',
-		'https://*.fluxer.media',
-		'wss://*.fluxer.media',
+		'https://*.conclavis.app',
+		'wss://*.conclavis.app',
+		'https://*.conclavis.media',
+		'wss://*.conclavis.media',
 		'https://hcaptcha.com',
 		'https://*.hcaptcha.com',
 		'https://challenges.cloudflare.com',
-		'https://*.fluxer.workers.dev',
-		'https://fluxerusercontent.com',
-		'https://fluxerstatic.com',
-		'https://fluxer.media',
+		'https://*.conclavis.workers.dev',
+		'https://conclavisusercontent.com',
+		'https://conclavisstatic.com',
+		'https://conclavis.media',
 		'http://127.0.0.1:21863',
 		'http://127.0.0.1:21864',
 	],
-	WORKER: ['https://*.fluxer.app', 'https://fluxerstatic.com', 'blob:'],
-	MANIFEST: ['https://*.fluxer.app'],
+	WORKER: ['https://*.conclavis.app', 'https://conclavisstatic.com', 'blob:'],
+	MANIFEST: ['https://*.conclavis.app'],
 } as const;
 
 export interface CSPOptions {
@@ -151,7 +151,7 @@ export function buildCSP(nonce: string, options?: CSPOptions): string {
 	return directives.join('; ');
 }
 
-export function buildFluxerCSPOptions(config: SentryCSPConfig): CSPOptions {
+export function buildConclavisCSPOptions(config: SentryCSPConfig): CSPOptions {
 	const reportURI = buildSentryReportURI(config);
 	const sentry = parseSentryDSN(config.sentryDsn);
 	const connectSrc: Array<string> = [...CSP_HOSTS.CONNECT];
@@ -173,6 +173,6 @@ export function buildFluxerCSPOptions(config: SentryCSPConfig): CSPOptions {
 	};
 }
 
-export function buildFluxerCSP(nonce: string, config: SentryCSPConfig): string {
-	return buildCSP(nonce, buildFluxerCSPOptions(config));
+export function buildConclavisCSP(nonce: string, config: SentryCSPConfig): string {
+	return buildCSP(nonce, buildConclavisCSPOptions(config));
 }

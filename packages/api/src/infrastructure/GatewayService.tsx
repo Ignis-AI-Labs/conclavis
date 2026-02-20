@@ -1,41 +1,41 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, RoleID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID, createRoleID, createUserID} from '@fluxer/api/src/BrandedTypes';
-import type {GatewayDispatchEvent} from '@fluxer/api/src/constants/Gateway';
-import {GatewayRpcClient} from '@fluxer/api/src/infrastructure/GatewayRpcClient';
-import {GatewayRpcMethodError, GatewayRpcMethodErrorCodes} from '@fluxer/api/src/infrastructure/GatewayRpcError';
-import type {CallData} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {CallAlreadyExistsError} from '@fluxer/errors/src/domains/channel/CallAlreadyExistsError';
-import {InvalidChannelTypeForCallError} from '@fluxer/errors/src/domains/channel/InvalidChannelTypeForCallError';
-import {NoActiveCallError} from '@fluxer/errors/src/domains/channel/NoActiveCallError';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {BadGatewayError} from '@fluxer/errors/src/domains/core/BadGatewayError';
-import {GatewayTimeoutError} from '@fluxer/errors/src/domains/core/GatewayTimeoutError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {ServiceUnavailableError} from '@fluxer/errors/src/domains/core/ServiceUnavailableError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import {UserNotInVoiceError} from '@fluxer/errors/src/domains/user/UserNotInVoiceError';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import type {ChannelID, GuildID, RoleID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID, createRoleID, createUserID} from '@conclavis/api/src/BrandedTypes';
+import type {GatewayDispatchEvent} from '@conclavis/api/src/constants/Gateway';
+import {GatewayRpcClient} from '@conclavis/api/src/infrastructure/GatewayRpcClient';
+import {GatewayRpcMethodError, GatewayRpcMethodErrorCodes} from '@conclavis/api/src/infrastructure/GatewayRpcError';
+import type {CallData} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {CallAlreadyExistsError} from '@conclavis/errors/src/domains/channel/CallAlreadyExistsError';
+import {InvalidChannelTypeForCallError} from '@conclavis/errors/src/domains/channel/InvalidChannelTypeForCallError';
+import {NoActiveCallError} from '@conclavis/errors/src/domains/channel/NoActiveCallError';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {BadGatewayError} from '@conclavis/errors/src/domains/core/BadGatewayError';
+import {GatewayTimeoutError} from '@conclavis/errors/src/domains/core/GatewayTimeoutError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {ServiceUnavailableError} from '@conclavis/errors/src/domains/core/ServiceUnavailableError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import {UserNotInVoiceError} from '@conclavis/errors/src/domains/user/UserNotInVoiceError';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 import {ms} from 'itty-time';
 
 const GATEWAY_ERROR_TO_DOMAIN_ERROR: Record<string, () => Error> = {

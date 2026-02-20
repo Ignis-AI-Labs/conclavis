@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import {PassThrough, pipeline, type Readable} from 'node:stream';
 import {promisify} from 'node:util';
-import {Config} from '@fluxer/api/src/Config';
-import {DirectS3ExpirationManager} from '@fluxer/api/src/infrastructure/DirectS3ExpirationManager';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {processAndUploadJpeg, streamToBuffer} from '@fluxer/api/src/infrastructure/StorageObjectHelpers';
-import {Logger} from '@fluxer/api/src/Logger';
-import {S3Errors} from '@fluxer/s3/src/errors/S3Error';
-import {generatePresignedUrl} from '@fluxer/s3/src/s3/PresignedUrlGenerator';
-import type {S3Service} from '@fluxer/s3/src/s3/S3Service';
+import {Config} from '@conclavis/api/src/Config';
+import {DirectS3ExpirationManager} from '@conclavis/api/src/infrastructure/DirectS3ExpirationManager';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {processAndUploadJpeg, streamToBuffer} from '@conclavis/api/src/infrastructure/StorageObjectHelpers';
+import {Logger} from '@conclavis/api/src/Logger';
+import {S3Errors} from '@conclavis/s3/src/errors/S3Error';
+import {generatePresignedUrl} from '@conclavis/s3/src/s3/PresignedUrlGenerator';
+import type {S3Service} from '@conclavis/s3/src/s3/S3Service';
 import {seconds} from 'itty-time';
 
 const pipelinePromise = promisify(pipeline);

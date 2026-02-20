@@ -1,48 +1,48 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {purgeAssets} from '@fluxer/admin/src/api/Assets';
+import {purgeAssets} from '@conclavis/admin/src/api/Assets';
 import {
 	addSnowflakeReservation,
 	deleteSnowflakeReservation,
 	updateInstanceConfig,
-} from '@fluxer/admin/src/api/InstanceConfig';
-import {getLimitConfig, updateLimitConfig} from '@fluxer/admin/src/api/LimitConfig';
-import {refreshSearchIndex, refreshSearchIndexWithGuild} from '@fluxer/admin/src/api/Search';
-import {reloadAllGuilds} from '@fluxer/admin/src/api/System';
-import {redirectWithFlash} from '@fluxer/admin/src/middleware/Auth';
-import {getFirstAccessiblePath} from '@fluxer/admin/src/Navigation';
-import {AssetPurgePage} from '@fluxer/admin/src/pages/AssetPurgePage';
-import {AuditLogsPage} from '@fluxer/admin/src/pages/AuditLogsPage';
-import {GatewayPage} from '@fluxer/admin/src/pages/GatewayPage';
-import {InstanceConfigPage} from '@fluxer/admin/src/pages/InstanceConfigPage';
-import {LimitConfigPage} from '@fluxer/admin/src/pages/LimitConfigPage';
-import {SearchIndexPage} from '@fluxer/admin/src/pages/SearchIndexPage';
-import {StrangePlacePage} from '@fluxer/admin/src/pages/StrangePlacePage';
-import {getRouteContext} from '@fluxer/admin/src/routes/RouteContext';
-import type {RouteFactoryDeps} from '@fluxer/admin/src/routes/RouteTypes';
-import {getPageConfig, isSelfHostedOverride} from '@fluxer/admin/src/SelfHostedOverride';
-import type {AppContext, AppVariables} from '@fluxer/admin/src/types/App';
-import {getOptionalString, type ParsedBody, parseDelimitedStringList} from '@fluxer/admin/src/utils/Forms';
+} from '@conclavis/admin/src/api/InstanceConfig';
+import {getLimitConfig, updateLimitConfig} from '@conclavis/admin/src/api/LimitConfig';
+import {refreshSearchIndex, refreshSearchIndexWithGuild} from '@conclavis/admin/src/api/Search';
+import {reloadAllGuilds} from '@conclavis/admin/src/api/System';
+import {redirectWithFlash} from '@conclavis/admin/src/middleware/Auth';
+import {getFirstAccessiblePath} from '@conclavis/admin/src/Navigation';
+import {AssetPurgePage} from '@conclavis/admin/src/pages/AssetPurgePage';
+import {AuditLogsPage} from '@conclavis/admin/src/pages/AuditLogsPage';
+import {GatewayPage} from '@conclavis/admin/src/pages/GatewayPage';
+import {InstanceConfigPage} from '@conclavis/admin/src/pages/InstanceConfigPage';
+import {LimitConfigPage} from '@conclavis/admin/src/pages/LimitConfigPage';
+import {SearchIndexPage} from '@conclavis/admin/src/pages/SearchIndexPage';
+import {StrangePlacePage} from '@conclavis/admin/src/pages/StrangePlacePage';
+import {getRouteContext} from '@conclavis/admin/src/routes/RouteContext';
+import type {RouteFactoryDeps} from '@conclavis/admin/src/routes/RouteTypes';
+import {getPageConfig, isSelfHostedOverride} from '@conclavis/admin/src/SelfHostedOverride';
+import type {AppContext, AppVariables} from '@conclavis/admin/src/types/App';
+import {getOptionalString, type ParsedBody, parseDelimitedStringList} from '@conclavis/admin/src/utils/Forms';
 import {
 	AddSnowflakeReservationRequest,
 	DeleteSnowflakeReservationRequest,
@@ -50,7 +50,7 @@ import {
 	PurgeGuildAssetsRequest,
 	RefreshSearchIndexRequest,
 	ReloadGuildsRequest,
-} from '@fluxer/schema/src/domains/admin/AdminSchemas';
+} from '@conclavis/schema/src/domains/admin/AdminSchemas';
 import {Hono} from 'hono';
 
 function trimToUndefined(value: string | undefined): string | undefined {

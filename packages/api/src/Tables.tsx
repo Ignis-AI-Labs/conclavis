@@ -1,24 +1,24 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AttachmentID, ChannelID, GuildID, MemeID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {defineTable} from '@fluxer/api/src/database/Cassandra';
+import type {AttachmentID, ChannelID, GuildID, MemeID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {defineTable} from '@conclavis/api/src/database/Cassandra';
 import {
 	ADMIN_ARCHIVE_COLUMNS,
 	ADMIN_AUDIT_LOG_COLUMNS,
@@ -30,13 +30,13 @@ import {
 	type BannedEmailRow,
 	type BannedIpRow,
 	type BannedPhoneRow,
-} from '@fluxer/api/src/database/types/AdminArchiveTypes';
+} from '@conclavis/api/src/database/types/AdminArchiveTypes';
 import {
 	ADMIN_API_KEY_BY_CREATOR_COLUMNS,
 	ADMIN_API_KEY_COLUMNS,
 	type AdminApiKeyByCreatorRow,
 	type AdminApiKeyRow,
-} from '@fluxer/api/src/database/types/AdminAuthTypes';
+} from '@conclavis/api/src/database/types/AdminAuthTypes';
 import {
 	AUTH_SESSION_COLUMNS,
 	AUTHORIZED_IP_COLUMNS,
@@ -60,9 +60,11 @@ import {
 	type PasswordResetTokenRow,
 	PHONE_TOKEN_COLUMNS,
 	type PhoneTokenRow,
+	WALLET_CREDENTIAL_COLUMNS,
+	type WalletCredentialRow,
 	WEBAUTHN_CREDENTIAL_COLUMNS,
 	type WebAuthnCredentialRow,
-} from '@fluxer/api/src/database/types/AuthTypes';
+} from '@conclavis/api/src/database/types/AuthTypes';
 import {
 	CHANNEL_COLUMNS,
 	CHANNELS_BY_GUILD_COLUMNS,
@@ -76,8 +78,8 @@ import {
 	type PrivateChannelRow,
 	WEBHOOK_COLUMNS,
 	type WebhookRow,
-} from '@fluxer/api/src/database/types/ChannelTypes';
-import {USER_CONNECTION_COLUMNS, type UserConnectionRow} from '@fluxer/api/src/database/types/ConnectionTypes';
+} from '@conclavis/api/src/database/types/ChannelTypes';
+import {USER_CONNECTION_COLUMNS, type UserConnectionRow} from '@conclavis/api/src/database/types/ConnectionTypes';
 import {
 	CSAM_EVIDENCE_EXPIRATION_COLUMNS,
 	CSAM_EVIDENCE_LEGAL_HOLD_COLUMNS,
@@ -89,13 +91,13 @@ import {
 	type CsamScanJobRow,
 	NCMEC_SUBMISSION_COLUMNS,
 	type NcmecSubmissionRow,
-} from '@fluxer/api/src/database/types/CsamTypes';
+} from '@conclavis/api/src/database/types/CsamTypes';
 import {
 	GUILD_DISCOVERY_BY_STATUS_COLUMNS,
 	GUILD_DISCOVERY_COLUMNS,
 	type GuildDiscoveryByStatusRow,
 	type GuildDiscoveryRow,
-} from '@fluxer/api/src/database/types/GuildDiscoveryTypes';
+} from '@conclavis/api/src/database/types/GuildDiscoveryTypes';
 import {
 	GUILD_AUDIT_LOG_COLUMNS,
 	GUILD_BAN_COLUMNS,
@@ -115,11 +117,11 @@ import {
 	type GuildRoleRow,
 	type GuildRow,
 	type GuildStickerRow,
-} from '@fluxer/api/src/database/types/GuildTypes';
+} from '@conclavis/api/src/database/types/GuildTypes';
 import {
 	INSTANCE_CONFIGURATION_COLUMNS,
 	type InstanceConfigurationRow,
-} from '@fluxer/api/src/database/types/InstanceConfigTypes';
+} from '@conclavis/api/src/database/types/InstanceConfigTypes';
 import {
 	ATTACHMENT_LOOKUP_COLUMNS,
 	type AttachmentLookupRow,
@@ -137,7 +139,7 @@ import {
 	type MessageByAuthorRow,
 	type MessageReactionRow,
 	type MessageRow,
-} from '@fluxer/api/src/database/types/MessageTypes';
+} from '@conclavis/api/src/database/types/MessageTypes';
 import {
 	APPLICATION_COLUMNS,
 	type ApplicationByOwnerRow,
@@ -150,7 +152,7 @@ import {
 	type OAuth2AuthorizationCodeRow,
 	type OAuth2RefreshTokenByUserRow,
 	type OAuth2RefreshTokenRow,
-} from '@fluxer/api/src/database/types/OAuth2Types';
+} from '@conclavis/api/src/database/types/OAuth2Types';
 import {
 	GIFT_CODE_BY_CREATOR_COLUMNS,
 	GIFT_CODE_BY_PAYMENT_INTENT_COLUMNS,
@@ -170,7 +172,7 @@ import {
 	type PaymentRow,
 	VISIONARY_SLOT_COLUMNS,
 	type VisionarySlotRow,
-} from '@fluxer/api/src/database/types/PaymentTypes';
+} from '@conclavis/api/src/database/types/PaymentTypes';
 import {
 	DSA_REPORT_EMAIL_VERIFICATION_COLUMNS,
 	DSA_REPORT_TICKET_COLUMNS,
@@ -178,8 +180,8 @@ import {
 	type DSAReportTicketRow,
 	IAR_SUBMISSION_COLUMNS,
 	type IARSubmissionRow,
-} from '@fluxer/api/src/database/types/ReportTypes';
-import {SYSTEM_DM_JOB_COLUMNS, type SystemDmJobRow} from '@fluxer/api/src/database/types/SystemDmJobTypes';
+} from '@conclavis/api/src/database/types/ReportTypes';
+import {SYSTEM_DM_JOB_COLUMNS, type SystemDmJobRow} from '@conclavis/api/src/database/types/SystemDmJobTypes';
 import {
 	EXPRESSION_PACK_COLUMNS,
 	type ExpressionPackRow,
@@ -222,8 +224,8 @@ import {
 	type UserRow,
 	type UserSettingsRow,
 	type UsersPendingDeletionRow,
-} from '@fluxer/api/src/database/types/UserTypes';
-import {ATTACHMENT_DECAY_COLUMNS, type AttachmentDecayRow} from '@fluxer/api/src/types/AttachmentDecayTypes';
+} from '@conclavis/api/src/database/types/UserTypes';
+import {ATTACHMENT_DECAY_COLUMNS, type AttachmentDecayRow} from '@conclavis/api/src/types/AttachmentDecayTypes';
 
 export const Users = defineTable<UserRow, 'user_id'>({
 	name: 'users',
@@ -780,6 +782,21 @@ export const WebAuthnCredentialLookup = defineTable<{credential_id: string; user
 	name: 'webauthn_credential_lookup',
 	columns: ['credential_id', 'user_id'],
 	primaryKey: ['credential_id'],
+});
+
+export const WalletCredentials = defineTable<WalletCredentialRow, 'user_id' | 'wallet_address'>({
+	name: 'wallet_credentials',
+	columns: WALLET_CREDENTIAL_COLUMNS,
+	primaryKey: ['user_id', 'wallet_address'],
+});
+
+export const WalletCredentialLookup = defineTable<
+	{wallet_address: string; user_id: UserID},
+	'wallet_address'
+>({
+	name: 'wallet_credential_lookup',
+	columns: ['wallet_address', 'user_id'],
+	primaryKey: ['wallet_address'],
 });
 
 export const IpAuthorizationTokens = defineTable<IpAuthorizationTokenRow, 'token_' | 'user_id'>({

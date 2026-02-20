@@ -1,20 +1,20 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
@@ -23,18 +23,18 @@ import {
 	type GuildID,
 	type UserID,
 	vanityCodeToInviteCode,
-} from '@fluxer/api/src/BrandedTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildDataHelpers} from '@fluxer/api/src/guild/services/data/GuildDataHelpers';
-import type {InviteRepository} from '@fluxer/api/src/invite/InviteRepository';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import {InviteTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import type {GuildVanityURLResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+} from '@conclavis/api/src/BrandedTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildDataHelpers} from '@conclavis/api/src/guild/services/data/GuildDataHelpers';
+import type {InviteRepository} from '@conclavis/api/src/invite/InviteRepository';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import {InviteTypes, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import type {GuildVanityURLResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 
 export class GuildVanityService {
 	constructor(
@@ -82,8 +82,8 @@ export class GuildVanityService {
 			throw InputValidationError.fromCode('code', ValidationErrorCodes.VANITY_URL_REQUIRES_FEATURE);
 		}
 
-		if (code?.includes('fluxer')) {
-			throw InputValidationError.fromCode('code', ValidationErrorCodes.VANITY_URL_CODE_CANNOT_CONTAIN_FLUXER);
+		if (code?.includes('conclavis')) {
+			throw InputValidationError.fromCode('code', ValidationErrorCodes.VANITY_URL_CODE_CANNOT_CONTAIN_CONCLAVIS);
 		}
 
 		if (code != null && guild.vanityUrlCode === code) {

@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createChannelID, createGuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {GlobalSearchService} from '@fluxer/api/src/search/GlobalSearchService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {GlobalSearchMessagesRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {MessageSearchResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import {createChannelID, createGuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {GlobalSearchService} from '@conclavis/api/src/search/GlobalSearchService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {GlobalSearchMessagesRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {MessageSearchResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 export class SearchService {
 	private readonly globalSearch: GlobalSearchService;
@@ -140,14 +140,14 @@ export class SearchService {
 		const resultCount = 'messages' in result ? result.messages.length : 0;
 
 		getMetricsService().counter({
-			name: 'fluxer.search.messages',
+			name: 'conclavis.search.messages',
 			dimensions: {
 				result_count: resultCount.toString(),
 			},
 		});
 
 		getMetricsService().histogram({
-			name: 'fluxer.search.latency',
+			name: 'conclavis.search.latency',
 			valueMs: durationMs,
 			dimensions: {
 				search_type: scope,

@@ -48,7 +48,7 @@
 			"sqlite_path": {
 				"type": "string",
 				"description": "Filesystem path to the SQLite database file.",
-				"default": "./data/fluxer.db"
+				"default": "./data/conclavis.db"
 			}
 		}
 	},
@@ -60,32 +60,32 @@
 			"cdn": {
 				"type": "string",
 				"description": "Bucket for CDN assets.",
-				"default": "fluxer"
+				"default": "conclavis"
 			},
 			"uploads": {
 				"type": "string",
 				"description": "Bucket for user uploads.",
-				"default": "fluxer-uploads"
+				"default": "conclavis-uploads"
 			},
 			"downloads": {
 				"type": "string",
 				"description": "Bucket for downloads.",
-				"default": "fluxer-downloads"
+				"default": "conclavis-downloads"
 			},
 			"reports": {
 				"type": "string",
 				"description": "Bucket for report data.",
-				"default": "fluxer-reports"
+				"default": "conclavis-reports"
 			},
 			"harvests": {
 				"type": "string",
 				"description": "Bucket for data harvests.",
-				"default": "fluxer-harvests"
+				"default": "conclavis-harvests"
 			},
 			"static": {
 				"type": "string",
 				"description": "Bucket for static site assets.",
-				"default": "fluxer-static"
+				"default": "conclavis-static"
 			}
 		}
 	},

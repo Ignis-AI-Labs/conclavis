@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
-import {Locales} from '@fluxer/constants/src/Locales';
-import {OAuth2Error} from '@fluxer/errors/src/domains/auth/OAuth2Error';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
+import {Locales} from '@conclavis/constants/src/Locales';
+import {OAuth2Error} from '@conclavis/errors/src/domains/auth/OAuth2Error';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
 import {
 	getErrorRecord,
 	hasApiErrorCode,
@@ -30,16 +30,16 @@ import {
 	resolveErrorMessage,
 	resolveErrorStatus,
 	resolveMessageVariables,
-} from '@fluxer/errors/src/error_handling/ErrorIntrospection';
-import {createJsonErrorResponse} from '@fluxer/errors/src/error_handling/ErrorResponse';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
-import {ErrorCodeToI18nKey} from '@fluxer/errors/src/i18n/ErrorCodeMappings';
-import {getErrorMessage} from '@fluxer/errors/src/i18n/ErrorI18n';
-import type {ErrorI18nKey} from '@fluxer/errors/src/i18n/ErrorI18nTypes.generated';
-import type {BaseHonoEnv, ErrorI18nService} from '@fluxer/hono_types/src/HonoTypes';
-import {createLogger} from '@fluxer/logger/src/Logger';
-import {captureException} from '@fluxer/sentry/src/Sentry';
-import {recordCounter} from '@fluxer/telemetry/src/Metrics';
+} from '@conclavis/errors/src/error_handling/ErrorIntrospection';
+import {createJsonErrorResponse} from '@conclavis/errors/src/error_handling/ErrorResponse';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
+import {ErrorCodeToI18nKey} from '@conclavis/errors/src/i18n/ErrorCodeMappings';
+import {getErrorMessage} from '@conclavis/errors/src/i18n/ErrorI18n';
+import type {ErrorI18nKey} from '@conclavis/errors/src/i18n/ErrorI18nTypes.generated';
+import type {BaseHonoEnv, ErrorI18nService} from '@conclavis/hono_types/src/HonoTypes';
+import {createLogger} from '@conclavis/logger/src/Logger';
+import {captureException} from '@conclavis/sentry/src/Sentry';
+import {recordCounter} from '@conclavis/telemetry/src/Metrics';
 import type {Context} from 'hono';
 import {HTTPException} from 'hono/http-exception';
 
@@ -178,7 +178,7 @@ function handleLocalizedValidationErrors<E extends BaseHonoEnv>(
 	}
 }
 
-function handleFluxerError<E extends BaseHonoEnv>(err: FluxerError, ctx: Context<E>): Response {
+function handleConclavisError<E extends BaseHonoEnv>(err: ConclavisError, ctx: Context<E>): Response {
 	if (err instanceof InputValidationError) {
 		const localizedResponse = handleLocalizedValidationErrors(err, ctx);
 		if (localizedResponse) {
@@ -287,7 +287,7 @@ export function AppErrorHandler<E extends BaseHonoEnv = BaseHonoEnv>(
 	err: Error,
 	ctx: Context<E>,
 ): Response | Promise<Response> {
-	if (!(err instanceof FluxerError || isExpectedError(err))) {
+	if (!(err instanceof ConclavisError || isExpectedError(err))) {
 		captureException(err);
 	}
 
@@ -295,8 +295,8 @@ export function AppErrorHandler<E extends BaseHonoEnv = BaseHonoEnv>(
 		return err.getResponse();
 	}
 
-	if (err instanceof FluxerError) {
-		return handleFluxerError(err, ctx);
+	if (err instanceof ConclavisError) {
+		return handleConclavisError(err, ctx);
 	}
 
 	const errorCode = resolveApiErrorCode(err);

@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createGuildID, type GuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {getGlobalLimitConfigSnapshot} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {GuildChannelOverride} from '@fluxer/api/src/models/GuildChannelOverride';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {MuteConfiguration} from '@fluxer/api/src/models/MuteConfiguration';
-import type {Relationship} from '@fluxer/api/src/models/Relationship';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import {isUserAdult} from '@fluxer/api/src/utils/AgeUtils';
+import {createGuildID, type GuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {getGlobalLimitConfigSnapshot} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {GuildChannelOverride} from '@conclavis/api/src/models/GuildChannelOverride';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {MuteConfiguration} from '@conclavis/api/src/models/MuteConfiguration';
+import type {Relationship} from '@conclavis/api/src/models/Relationship';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import {isUserAdult} from '@conclavis/api/src/utils/AgeUtils';
 import {
 	DEFAULT_GUILD_FOLDER_ICON,
 	DELETED_USER_DISCRIMINATOR,
@@ -39,7 +39,7 @@ import {
 	SuspiciousActivityFlags,
 	UNCATEGORIZED_FOLDER_ID,
 	UserFlags,
-} from '@fluxer/constants/src/UserConstants';
+} from '@conclavis/constants/src/UserConstants';
 import type {
 	RelationshipResponse,
 	UserGuildSettingsResponse,
@@ -47,7 +47,7 @@ import type {
 	UserPrivateResponse,
 	UserProfileResponse,
 	UserSettingsResponse,
-} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
+} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
 
 const PUBLIC_USER_FLAGS_WITHOUT_STAFF = PUBLIC_USER_FLAGS & ~UserFlags.STAFF;
 

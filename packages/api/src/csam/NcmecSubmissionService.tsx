@@ -1,36 +1,36 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ReportID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {NcmecReporter} from '@fluxer/api/src/csam/NcmecReporter';
-import {fetchOne, upsertOne} from '@fluxer/api/src/database/Cassandra';
-import type {CsamEvidencePackageRow, NcmecSubmissionRow} from '@fluxer/api/src/database/types/CsamTypes';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {IARSubmission} from '@fluxer/api/src/report/IReportRepository';
-import type {ReportRepository} from '@fluxer/api/src/report/ReportRepository';
-import {CsamEvidencePackages, NcmecSubmissions} from '@fluxer/api/src/Tables';
-import {CATEGORY_CHILD_SAFETY} from '@fluxer/constants/src/ReportCategories';
-import {NcmecAlreadySubmittedError} from '@fluxer/errors/src/domains/moderation/NcmecAlreadySubmittedError';
-import {NcmecSubmissionFailedError} from '@fluxer/errors/src/domains/moderation/NcmecSubmissionFailedError';
-import {UnknownReportError} from '@fluxer/errors/src/domains/moderation/UnknownReportError';
+import type {ReportID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {NcmecReporter} from '@conclavis/api/src/csam/NcmecReporter';
+import {fetchOne, upsertOne} from '@conclavis/api/src/database/Cassandra';
+import type {CsamEvidencePackageRow, NcmecSubmissionRow} from '@conclavis/api/src/database/types/CsamTypes';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {IARSubmission} from '@conclavis/api/src/report/IReportRepository';
+import type {ReportRepository} from '@conclavis/api/src/report/ReportRepository';
+import {CsamEvidencePackages, NcmecSubmissions} from '@conclavis/api/src/Tables';
+import {CATEGORY_CHILD_SAFETY} from '@conclavis/constants/src/ReportCategories';
+import {NcmecAlreadySubmittedError} from '@conclavis/errors/src/domains/moderation/NcmecAlreadySubmittedError';
+import {NcmecSubmissionFailedError} from '@conclavis/errors/src/domains/moderation/NcmecSubmissionFailedError';
+import {UnknownReportError} from '@conclavis/errors/src/domains/moderation/UnknownReportError';
 import {XMLBuilder} from 'fast-xml-parser';
 
 export type NcmecSubmissionStatus = 'not_submitted' | 'submitted' | 'failed';

@@ -33,7 +33,7 @@
 			},
 			"service_name": {
 				"type": "string",
-				"default": "fluxer",
+				"default": "conclavis",
 				"description": "Service name reported to telemetry."
 			},
 			"environment": {

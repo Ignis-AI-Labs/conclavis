@@ -1,42 +1,42 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {hasPermission} from '@fluxer/admin/src/AccessControlList';
-import * as archivesApi from '@fluxer/admin/src/api/Archives';
-import * as bulkApi from '@fluxer/admin/src/api/Bulk';
-import {getErrorMessage} from '@fluxer/admin/src/api/Errors';
-import * as messagesApi from '@fluxer/admin/src/api/Messages';
-import * as systemDmApi from '@fluxer/admin/src/api/SystemDm';
-import {redirectWithFlash} from '@fluxer/admin/src/middleware/Auth';
-import {ArchivesPage} from '@fluxer/admin/src/pages/ArchivesPage';
-import {BulkActionsPage} from '@fluxer/admin/src/pages/BulkActionsPage';
-import {handleMessagesGet, MessagesPage} from '@fluxer/admin/src/pages/MessagesPage';
-import {SystemDmPage} from '@fluxer/admin/src/pages/SystemDmPage';
-import {getRouteContext} from '@fluxer/admin/src/routes/RouteContext';
-import type {RouteFactoryDeps} from '@fluxer/admin/src/routes/RouteTypes';
-import {getPageConfig} from '@fluxer/admin/src/SelfHostedOverride';
-import type {AppVariables} from '@fluxer/admin/src/types/App';
-import {getOptionalString, getRequiredString, getStringArray, type ParsedBody} from '@fluxer/admin/src/utils/Forms';
-import {AdminACLs} from '@fluxer/constants/src/AdminACLs';
+import {hasPermission} from '@conclavis/admin/src/AccessControlList';
+import * as archivesApi from '@conclavis/admin/src/api/Archives';
+import * as bulkApi from '@conclavis/admin/src/api/Bulk';
+import {getErrorMessage} from '@conclavis/admin/src/api/Errors';
+import * as messagesApi from '@conclavis/admin/src/api/Messages';
+import * as systemDmApi from '@conclavis/admin/src/api/SystemDm';
+import {redirectWithFlash} from '@conclavis/admin/src/middleware/Auth';
+import {ArchivesPage} from '@conclavis/admin/src/pages/ArchivesPage';
+import {BulkActionsPage} from '@conclavis/admin/src/pages/BulkActionsPage';
+import {handleMessagesGet, MessagesPage} from '@conclavis/admin/src/pages/MessagesPage';
+import {SystemDmPage} from '@conclavis/admin/src/pages/SystemDmPage';
+import {getRouteContext} from '@conclavis/admin/src/routes/RouteContext';
+import type {RouteFactoryDeps} from '@conclavis/admin/src/routes/RouteTypes';
+import {getPageConfig} from '@conclavis/admin/src/SelfHostedOverride';
+import type {AppVariables} from '@conclavis/admin/src/types/App';
+import {getOptionalString, getRequiredString, getStringArray, type ParsedBody} from '@conclavis/admin/src/utils/Forms';
+import {AdminACLs} from '@conclavis/constants/src/AdminACLs';
 import {Hono} from 'hono';
 
 function resolveArchiveSubjectType(

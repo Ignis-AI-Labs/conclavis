@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createOAuth2Client, OAuth2Client} from '@fluxer/oauth2/src/client/OAuth2Client';
-import type {OAuth2ClientConfig, OAuth2ClientEndpoints} from '@fluxer/oauth2/src/config/OAuth2ClientConfig';
-import type {IOAuth2HttpClient} from '@fluxer/oauth2/src/http/IOAuth2HttpClient';
-import type {IOAuth2Logger} from '@fluxer/oauth2/src/logging/IOAuth2Logger';
-import type {OAuth2TokenResponse} from '@fluxer/oauth2/src/models/OAuth2TokenResponse';
-import type {OAuth2UserInfo} from '@fluxer/oauth2/src/models/OAuth2UserInfo';
+import {createOAuth2Client, OAuth2Client} from '@conclavis/oauth2/src/client/OAuth2Client';
+import type {OAuth2ClientConfig, OAuth2ClientEndpoints} from '@conclavis/oauth2/src/config/OAuth2ClientConfig';
+import type {IOAuth2HttpClient} from '@conclavis/oauth2/src/http/IOAuth2HttpClient';
+import type {IOAuth2Logger} from '@conclavis/oauth2/src/logging/IOAuth2Logger';
+import type {OAuth2TokenResponse} from '@conclavis/oauth2/src/models/OAuth2TokenResponse';
+import type {OAuth2UserInfo} from '@conclavis/oauth2/src/models/OAuth2UserInfo';
 import {describe, expect, it} from 'vitest';
 
 interface LoggerMethodCalls {

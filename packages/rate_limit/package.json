@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/rate_limit",
+	"name": "@conclavis/rate_limit",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -12,7 +12,7 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
+		"@conclavis/constants": "workspace:*",
 		"hono": "catalog:"
 	},
 	"devDependencies": {

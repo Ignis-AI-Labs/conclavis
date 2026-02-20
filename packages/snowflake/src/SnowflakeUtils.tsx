@@ -1,39 +1,39 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {
 	createSnowflake,
-	FLUXER_EPOCH,
+	CONCLAVIS_EPOCH,
 	MAX_SEQUENCE,
 	MAX_WORKER_ID,
 	TIMESTAMP_SHIFT,
-} from '@fluxer/snowflake/src/Snowflake';
+} from '@conclavis/snowflake/src/Snowflake';
 
-const FLUXER_EPOCH_NUMBER = Number(FLUXER_EPOCH);
+const CONCLAVIS_EPOCH_NUMBER = Number(CONCLAVIS_EPOCH);
 
 function extractTimestampWithEpoch(snowflake: bigint, epoch: bigint): number {
 	return Number((snowflake >> TIMESTAMP_SHIFT) + epoch);
 }
 
 function toClampedTimestamp(timestamp: number): number {
-	if (timestamp <= FLUXER_EPOCH_NUMBER) {
-		return FLUXER_EPOCH_NUMBER;
+	if (timestamp <= CONCLAVIS_EPOCH_NUMBER) {
+		return CONCLAVIS_EPOCH_NUMBER;
 	}
 
 	return timestamp;
@@ -62,19 +62,19 @@ function assertValidSequenceValue(sequence: number): void {
 
 export function extractTimestamp(snowflake: string): number {
 	try {
-		return extractTimestampWithEpoch(BigInt(snowflake), FLUXER_EPOCH);
+		return extractTimestampWithEpoch(BigInt(snowflake), CONCLAVIS_EPOCH);
 	} catch (_error) {
 		return Number.NaN;
 	}
 }
 
 export function extractTimestampBigInt(snowflake: bigint): number {
-	return extractTimestampWithEpoch(snowflake, FLUXER_EPOCH);
+	return extractTimestampWithEpoch(snowflake, CONCLAVIS_EPOCH);
 }
 
 export function fromTimestamp(timestamp: number): string {
 	const clampedTimestamp = toClampedTimestamp(timestamp);
-	if (clampedTimestamp === FLUXER_EPOCH_NUMBER) {
+	if (clampedTimestamp === CONCLAVIS_EPOCH_NUMBER) {
 		return '0';
 	}
 
@@ -83,7 +83,7 @@ export function fromTimestamp(timestamp: number): string {
 
 export function fromTimestampBigInt(timestamp: number): bigint {
 	const clampedTimestamp = toClampedTimestamp(timestamp);
-	if (clampedTimestamp === FLUXER_EPOCH_NUMBER) {
+	if (clampedTimestamp === CONCLAVIS_EPOCH_NUMBER) {
 		return 0n;
 	}
 
@@ -214,7 +214,7 @@ export function ageBigInt(snowflake: bigint): number {
 
 export function extractTimestampFromSnowflake(snowflake: string, epoch?: string | bigint): number {
 	try {
-		const epochBigInt = epoch != null ? (typeof epoch === 'string' ? BigInt(epoch) : epoch) : FLUXER_EPOCH;
+		const epochBigInt = epoch != null ? (typeof epoch === 'string' ? BigInt(epoch) : epoch) : CONCLAVIS_EPOCH;
 		return extractTimestampWithEpoch(BigInt(snowflake), epochBigInt);
 	} catch (_error) {
 		return Number.NaN;

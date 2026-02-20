@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createUserID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {MessageAnonymizationService} from '@fluxer/api/src/channel/services/message/MessageAnonymizationService';
-import {EMPTY_USER_ROW} from '@fluxer/api/src/database/types/UserTypes';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
+import {createUserID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {MessageAnonymizationService} from '@conclavis/api/src/channel/services/message/MessageAnonymizationService';
+import {EMPTY_USER_ROW} from '@conclavis/api/src/database/types/UserTypes';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
 import {
 	DELETED_USER_DISCRIMINATOR,
 	DELETED_USER_GLOBAL_NAME,
 	DELETED_USER_USERNAME,
 	UserFlags,
-} from '@fluxer/constants/src/UserConstants';
+} from '@conclavis/constants/src/UserConstants';
 
 interface RemapAuthorMessagesToDeletedUserParams {
 	originalAuthorId: UserID;

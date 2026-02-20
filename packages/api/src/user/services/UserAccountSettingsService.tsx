@@ -1,34 +1,34 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ChannelID, createChannelID, createGuildID, type GuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {ChannelOverride, UserGuildSettingsRow} from '@fluxer/api/src/database/types/UserTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {PackService} from '@fluxer/api/src/pack/PackService';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserSettingsRepository} from '@fluxer/api/src/user/repositories/IUserSettingsRepository';
-import {CustomStatusValidator} from '@fluxer/api/src/user/services/CustomStatusValidator';
-import type {UserAccountUpdatePropagator} from '@fluxer/api/src/user/services/UserAccountUpdatePropagator';
+import {type ChannelID, createChannelID, createGuildID, type GuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {ChannelOverride, UserGuildSettingsRow} from '@conclavis/api/src/database/types/UserTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {PackService} from '@conclavis/api/src/pack/PackService';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserSettingsRepository} from '@conclavis/api/src/user/repositories/IUserSettingsRepository';
+import {CustomStatusValidator} from '@conclavis/api/src/user/services/CustomStatusValidator';
+import type {UserAccountUpdatePropagator} from '@conclavis/api/src/user/services/UserAccountUpdatePropagator';
 import {
 	DEFAULT_GUILD_FOLDER_ICON,
 	FriendSourceFlags,
@@ -36,13 +36,13 @@ import {
 	IncomingCallFlags,
 	UNCATEGORIZED_FOLDER_ID,
 	UserNotificationSettings,
-} from '@fluxer/constants/src/UserConstants';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import {ValidationError} from '@fluxer/errors/src/ValidationError';
+} from '@conclavis/constants/src/UserConstants';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import {ValidationError} from '@conclavis/errors/src/ValidationError';
 import type {
 	UserGuildSettingsUpdateRequest,
 	UserSettingsUpdateRequest,
-} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
+} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
 
 interface UserAccountSettingsServiceDeps {
 	userAccountRepository: IUserAccountRepository;
@@ -87,7 +87,7 @@ export class UserAccountSettingsService {
 		if (data.theme !== undefined) {
 			if (data.theme !== currentSettings.theme) {
 				getMetricsService().counter({
-					name: 'fluxer.users.theme_changed',
+					name: 'conclavis.users.theme_changed',
 					dimensions: {
 						new_theme: data.theme,
 						old_theme: currentSettings.theme,

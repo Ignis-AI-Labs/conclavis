@@ -1,61 +1,61 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {mapMessageToResponse} from '@fluxer/api/src/channel/MessageMappers';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import type {PushSubscriptionRow} from '@fluxer/api/src/database/types/UserTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import type {KVBulkMessageDeletionQueueService} from '@fluxer/api/src/infrastructure/KVBulkMessageDeletionQueueService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {PushSubscription} from '@fluxer/api/src/models/PushSubscription';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserContentRepository} from '@fluxer/api/src/user/repositories/IUserContentRepository';
-import {BaseUserUpdatePropagator} from '@fluxer/api/src/user/services/BaseUserUpdatePropagator';
-import {UserHarvest, type UserHarvestResponse} from '@fluxer/api/src/user/UserHarvestModel';
-import {UserHarvestRepository} from '@fluxer/api/src/user/UserHarvestRepository';
-import {MAX_BOOKMARKS_NON_PREMIUM} from '@fluxer/constants/src/LimitConstants';
-import {UnknownChannelError} from '@fluxer/errors/src/domains/channel/UnknownChannelError';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {MaxBookmarksError} from '@fluxer/errors/src/domains/core/MaxBookmarksError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {HarvestExpiredError} from '@fluxer/errors/src/domains/moderation/HarvestExpiredError';
-import {HarvestFailedError} from '@fluxer/errors/src/domains/moderation/HarvestFailedError';
-import {HarvestNotReadyError} from '@fluxer/errors/src/domains/moderation/HarvestNotReadyError';
-import {HarvestOnCooldownError} from '@fluxer/errors/src/domains/moderation/HarvestOnCooldownError';
-import {UnknownHarvestError} from '@fluxer/errors/src/domains/moderation/UnknownHarvestError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {SavedMessageStatus} from '@fluxer/schema/src/domains/user/UserResponseSchemas';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {mapMessageToResponse} from '@conclavis/api/src/channel/MessageMappers';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import type {PushSubscriptionRow} from '@conclavis/api/src/database/types/UserTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import type {KVBulkMessageDeletionQueueService} from '@conclavis/api/src/infrastructure/KVBulkMessageDeletionQueueService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {PushSubscription} from '@conclavis/api/src/models/PushSubscription';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserContentRepository} from '@conclavis/api/src/user/repositories/IUserContentRepository';
+import {BaseUserUpdatePropagator} from '@conclavis/api/src/user/services/BaseUserUpdatePropagator';
+import {UserHarvest, type UserHarvestResponse} from '@conclavis/api/src/user/UserHarvestModel';
+import {UserHarvestRepository} from '@conclavis/api/src/user/UserHarvestRepository';
+import {MAX_BOOKMARKS_NON_PREMIUM} from '@conclavis/constants/src/LimitConstants';
+import {UnknownChannelError} from '@conclavis/errors/src/domains/channel/UnknownChannelError';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {MaxBookmarksError} from '@conclavis/errors/src/domains/core/MaxBookmarksError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {HarvestExpiredError} from '@conclavis/errors/src/domains/moderation/HarvestExpiredError';
+import {HarvestFailedError} from '@conclavis/errors/src/domains/moderation/HarvestFailedError';
+import {HarvestNotReadyError} from '@conclavis/errors/src/domains/moderation/HarvestNotReadyError';
+import {HarvestOnCooldownError} from '@conclavis/errors/src/domains/moderation/HarvestOnCooldownError';
+import {UnknownHarvestError} from '@conclavis/errors/src/domains/moderation/UnknownHarvestError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {SavedMessageStatus} from '@conclavis/schema/src/domains/user/UserResponseSchemas';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 import {ms} from 'itty-time';
 
 export interface SavedMessageEntry {

@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import crypto from 'node:crypto';
-import {createTestAccount} from '@fluxer/api/src/auth/tests/AuthTestUtils';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {createApiTestHarness} from '@fluxer/api/src/test/ApiTestHarness';
+import {createTestAccount} from '@conclavis/api/src/auth/tests/AuthTestUtils';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {createApiTestHarness} from '@conclavis/api/src/test/ApiTestHarness';
 import {
 	createMockWebhookPayload,
 	type StripeWebhookEventData,
-} from '@fluxer/api/src/test/msw/handlers/StripeApiHandlers';
-import {createBuilder} from '@fluxer/api/src/test/TestRequestBuilder';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
+} from '@conclavis/api/src/test/msw/handlers/StripeApiHandlers';
+import {createBuilder} from '@conclavis/api/src/test/TestRequestBuilder';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
 import {afterAll, beforeAll, beforeEach, describe, expect, test} from 'vitest';
 
 describe('Stripe Webhook Refund', () => {
@@ -72,8 +72,8 @@ describe('Stripe Webhook Refund', () => {
 			const account = await createTestAccount(harness);
 			const userId = createUserID(BigInt(account.userId));
 
-			const {PaymentRepository} = await import('@fluxer/api/src/user/repositories/PaymentRepository');
-			const {UserRepository} = await import('@fluxer/api/src/user/repositories/UserRepository');
+			const {PaymentRepository} = await import('@conclavis/api/src/user/repositories/PaymentRepository');
+			const {UserRepository} = await import('@conclavis/api/src/user/repositories/UserRepository');
 			const paymentRepository = new PaymentRepository();
 			const userRepository = new UserRepository();
 
@@ -119,7 +119,7 @@ describe('Stripe Webhook Refund', () => {
 			const account = await createTestAccount(harness);
 			const userId = createUserID(BigInt(account.userId));
 
-			const {UserRepository} = await import('@fluxer/api/src/user/repositories/UserRepository');
+			const {UserRepository} = await import('@conclavis/api/src/user/repositories/UserRepository');
 			const userRepository = new UserRepository();
 
 			const firstRefundDate = new Date('2024-01-01');
@@ -131,7 +131,7 @@ describe('Stripe Webhook Refund', () => {
 				(await userRepository.findUnique(userId))!.toRow(),
 			);
 
-			const {PaymentRepository} = await import('@fluxer/api/src/user/repositories/PaymentRepository');
+			const {PaymentRepository} = await import('@conclavis/api/src/user/repositories/PaymentRepository');
 			const paymentRepository = new PaymentRepository();
 
 			const paymentIntentId = 'pi_test_refund_second_456';
@@ -179,7 +179,7 @@ describe('Stripe Webhook Refund', () => {
 			const account = await createTestAccount(harness);
 			const userId = createUserID(BigInt(account.userId));
 
-			const {UserRepository} = await import('@fluxer/api/src/user/repositories/UserRepository');
+			const {UserRepository} = await import('@conclavis/api/src/user/repositories/UserRepository');
 			const userRepository = new UserRepository();
 
 			const stripeCustomerId = 'cus_test_subscription_fallback';
@@ -209,7 +209,7 @@ describe('Stripe Webhook Refund', () => {
 		test('skips premium action for donation customer refund', async () => {
 			const donationCustomerId = 'cus_test_donation_refund';
 
-			const {DonationRepository} = await import('@fluxer/api/src/donation/DonationRepository');
+			const {DonationRepository} = await import('@conclavis/api/src/donation/DonationRepository');
 			const donationRepository = new DonationRepository();
 
 			await donationRepository.createDonor({

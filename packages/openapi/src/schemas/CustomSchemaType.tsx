@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {OpenAPIRef, OpenAPISchema} from '@fluxer/openapi/src/Types';
+import type {OpenAPIRef, OpenAPISchema} from '@conclavis/openapi/src/Types';
 import type {ZodTypeAny} from 'zod';
 
-const FLUXER_CUSTOM_TYPE_KEY = '__fluxer_custom_type__';
+const CONCLAVIS_CUSTOM_TYPE_KEY = '__conclavis_custom_type__';
 
 export interface CustomSchemaTypeConfig<TName extends string = string> {
 	readonly name: TName;
@@ -67,7 +67,7 @@ export class CustomSchemaType<TName extends string = string> {
 }
 
 export function markAsCustomType<T extends ZodTypeAny>(schema: T, typeName: string): T {
-	(schema as Record<string, unknown>)[FLUXER_CUSTOM_TYPE_KEY] = typeName;
+	(schema as Record<string, unknown>)[CONCLAVIS_CUSTOM_TYPE_KEY] = typeName;
 	return schema;
 }
 

@@ -1,41 +1,41 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {CdnEndpoints} from '@fluxer/constants/src/CdnEndpoints';
-import type {HttpStatusCode} from '@fluxer/constants/src/HttpConstants';
-import {HttpStatus} from '@fluxer/constants/src/HttpConstants';
-import {createErrorHandler} from '@fluxer/errors/src/ErrorHandler';
-import {FluxerError} from '@fluxer/errors/src/FluxerError';
-import {applyMiddlewareStack} from '@fluxer/hono/src/middleware/MiddlewareStack';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
-import {extractClientIp} from '@fluxer/ip_utils/src/ClientIp';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import type {MarketingConfig} from '@fluxer/marketing/src/MarketingConfig';
-import {cacheHeadersMiddleware} from '@fluxer/marketing/src/middleware/CacheHeadersMiddleware';
-import {marketingCsrfMiddleware} from '@fluxer/marketing/src/middleware/Csrf';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import {captureException} from '@fluxer/sentry/src/Sentry';
-import {ErrorPage} from '@fluxer/ui/src/pages/ErrorPage';
+import {CdnEndpoints} from '@conclavis/constants/src/CdnEndpoints';
+import type {HttpStatusCode} from '@conclavis/constants/src/HttpConstants';
+import {HttpStatus} from '@conclavis/constants/src/HttpConstants';
+import {createErrorHandler} from '@conclavis/errors/src/ErrorHandler';
+import {ConclavisError} from '@conclavis/errors/src/ConclavisError';
+import {applyMiddlewareStack} from '@conclavis/hono/src/middleware/MiddlewareStack';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
+import {extractClientIp} from '@conclavis/ip_utils/src/ClientIp';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import type {MarketingConfig} from '@conclavis/marketing/src/MarketingConfig';
+import {cacheHeadersMiddleware} from '@conclavis/marketing/src/middleware/CacheHeadersMiddleware';
+import {marketingCsrfMiddleware} from '@conclavis/marketing/src/middleware/Csrf';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import {captureException} from '@conclavis/sentry/src/Sentry';
+import {ErrorPage} from '@conclavis/ui/src/pages/ErrorPage';
 import type {Context, Hono, ErrorHandler as HonoErrorHandler} from 'hono';
 
 export interface ApplyMarketingMiddlewareStackOptions {
@@ -97,7 +97,7 @@ function createMarketingErrorHandler(logger: LoggerInterface, config: MarketingC
 	return createErrorHandler({
 		includeStack: config.env === 'development',
 		logError: (error, c) => {
-			if (!(error instanceof FluxerError)) {
+			if (!(error instanceof ConclavisError)) {
 				captureException(error);
 			}
 

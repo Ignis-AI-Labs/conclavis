@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ILogger} from '@fluxer/api/src/ILogger';
-import {RequestCacheMiddleware} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {ServiceMiddleware} from '@fluxer/api/src/middleware/ServiceMiddleware';
-import type {HonoEnv} from '@fluxer/api/src/types/HonoEnv';
-import {Validator} from '@fluxer/api/src/Validator';
-import {AppErrorHandler} from '@fluxer/errors/src/domains/core/ErrorHandlers';
-import type {INatsConnectionManager} from '@fluxer/nats/src/INatsConnectionManager';
-import {RpcRequest} from '@fluxer/schema/src/domains/rpc/RpcSchemas';
+import type {ILogger} from '@conclavis/api/src/ILogger';
+import {RequestCacheMiddleware} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {ServiceMiddleware} from '@conclavis/api/src/middleware/ServiceMiddleware';
+import type {HonoEnv} from '@conclavis/api/src/types/HonoEnv';
+import {Validator} from '@conclavis/api/src/Validator';
+import {AppErrorHandler} from '@conclavis/errors/src/domains/core/ErrorHandlers';
+import type {INatsConnectionManager} from '@conclavis/nats/src/INatsConnectionManager';
+import {RpcRequest} from '@conclavis/schema/src/domains/rpc/RpcSchemas';
 import {Hono} from 'hono';
 import {type Msg, StringCodec, type Subscription} from 'nats';
 

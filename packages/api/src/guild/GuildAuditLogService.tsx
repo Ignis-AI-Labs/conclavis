@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GuildAuditLogRow} from '@fluxer/api/src/database/types/GuildTypes';
-import type {AuditLogChange, GuildAuditLogChange} from '@fluxer/api/src/guild/GuildAuditLogTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {GuildAuditLog} from '@fluxer/api/src/models/GuildAuditLog';
-import {AuditLogActionType} from '@fluxer/constants/src/AuditLogActionType';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GuildAuditLogRow} from '@conclavis/api/src/database/types/GuildTypes';
+import type {AuditLogChange, GuildAuditLogChange} from '@conclavis/api/src/guild/GuildAuditLogTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {GuildAuditLog} from '@conclavis/api/src/models/GuildAuditLog';
+import {AuditLogActionType} from '@conclavis/constants/src/AuditLogActionType';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 import {ms} from 'itty-time';
 
 interface MessageDeleteBatchGroup {

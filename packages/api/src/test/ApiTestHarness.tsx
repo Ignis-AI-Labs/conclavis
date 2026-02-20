@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createAPIApp} from '@fluxer/api/src/App';
-import {Config} from '@fluxer/api/src/Config';
-import {clearSqliteStore} from '@fluxer/api/src/database/SqliteKV';
-import {MeilisearchSearchProvider} from '@fluxer/api/src/infrastructure/MeilisearchSearchProvider';
-import {NullSearchProvider} from '@fluxer/api/src/infrastructure/NullSearchProvider';
+import {createAPIApp} from '@conclavis/api/src/App';
+import {Config} from '@conclavis/api/src/Config';
+import {clearSqliteStore} from '@conclavis/api/src/database/SqliteKV';
+import {MeilisearchSearchProvider} from '@conclavis/api/src/infrastructure/MeilisearchSearchProvider';
+import {NullSearchProvider} from '@conclavis/api/src/infrastructure/NullSearchProvider';
 import {
 	setInjectedBlueskyOAuthService,
 	setInjectedGatewayService,
@@ -30,19 +30,19 @@ import {
 	setInjectedS3Service,
 	setInjectedSearchProviderService,
 	setInjectedWorkerService,
-} from '@fluxer/api/src/middleware/ServiceRegistry';
-import type {ISearchProvider} from '@fluxer/api/src/search/ISearchProvider';
-import {acquireMeilisearchTestServer} from '@fluxer/api/src/test/meilisearch/MeilisearchTestServer';
-import {MockBlueskyOAuthService} from '@fluxer/api/src/test/mocks/MockBlueskyOAuthService';
-import {MockKVProvider} from '@fluxer/api/src/test/mocks/MockKVProvider';
-import {NoopLogger} from '@fluxer/api/src/test/mocks/NoopLogger';
-import {NoopGatewayService} from '@fluxer/api/src/test/NoopGatewayService';
-import {NoopWorkerService} from '@fluxer/api/src/test/NoopWorkerService';
-import {TestMediaService} from '@fluxer/api/src/test/TestMediaService';
-import {TestS3Service} from '@fluxer/api/src/test/TestS3Service';
-import type {HonoApp} from '@fluxer/api/src/types/HonoEnv';
-import {DEFAULT_SEARCH_CLIENT_TIMEOUT_MS} from '@fluxer/constants/src/Timeouts';
-import type {IKVProvider} from '@fluxer/kv_client/src/IKVProvider';
+} from '@conclavis/api/src/middleware/ServiceRegistry';
+import type {ISearchProvider} from '@conclavis/api/src/search/ISearchProvider';
+import {acquireMeilisearchTestServer} from '@conclavis/api/src/test/meilisearch/MeilisearchTestServer';
+import {MockBlueskyOAuthService} from '@conclavis/api/src/test/mocks/MockBlueskyOAuthService';
+import {MockKVProvider} from '@conclavis/api/src/test/mocks/MockKVProvider';
+import {NoopLogger} from '@conclavis/api/src/test/mocks/NoopLogger';
+import {NoopGatewayService} from '@conclavis/api/src/test/NoopGatewayService';
+import {NoopWorkerService} from '@conclavis/api/src/test/NoopWorkerService';
+import {TestMediaService} from '@conclavis/api/src/test/TestMediaService';
+import {TestS3Service} from '@conclavis/api/src/test/TestS3Service';
+import type {HonoApp} from '@conclavis/api/src/types/HonoEnv';
+import {DEFAULT_SEARCH_CLIENT_TIMEOUT_MS} from '@conclavis/constants/src/Timeouts';
+import type {IKVProvider} from '@conclavis/kv_client/src/IKVProvider';
 
 export interface ApiTestHarness {
 	app: HonoApp;

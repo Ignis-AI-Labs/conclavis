@@ -1,43 +1,43 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {PhoneVerificationToken, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {PhoneVerificationToken, UserID} from '@conclavis/api/src/BrandedTypes';
 import type {
 	AuthSessionRow,
 	EmailRevertTokenRow,
 	EmailVerificationTokenRow,
 	PasswordResetTokenRow,
 	PhoneTokenRow,
-} from '@fluxer/api/src/database/types/AuthTypes';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {EmailRevertToken} from '@fluxer/api/src/models/EmailRevertToken';
-import type {EmailVerificationToken} from '@fluxer/api/src/models/EmailVerificationToken';
-import type {MfaBackupCode} from '@fluxer/api/src/models/MfaBackupCode';
-import type {PasswordResetToken} from '@fluxer/api/src/models/PasswordResetToken';
-import type {WebAuthnCredential} from '@fluxer/api/src/models/WebAuthnCredential';
-import {AuthSessionRepository} from '@fluxer/api/src/user/repositories/auth/AuthSessionRepository';
-import {IpAuthorizationRepository} from '@fluxer/api/src/user/repositories/auth/IpAuthorizationRepository';
-import {MfaBackupCodeRepository} from '@fluxer/api/src/user/repositories/auth/MfaBackupCodeRepository';
-import {TokenRepository} from '@fluxer/api/src/user/repositories/auth/TokenRepository';
-import {WebAuthnRepository} from '@fluxer/api/src/user/repositories/auth/WebAuthnRepository';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserAuthRepository} from '@fluxer/api/src/user/repositories/IUserAuthRepository';
+} from '@conclavis/api/src/database/types/AuthTypes';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {EmailRevertToken} from '@conclavis/api/src/models/EmailRevertToken';
+import type {EmailVerificationToken} from '@conclavis/api/src/models/EmailVerificationToken';
+import type {MfaBackupCode} from '@conclavis/api/src/models/MfaBackupCode';
+import type {PasswordResetToken} from '@conclavis/api/src/models/PasswordResetToken';
+import type {WebAuthnCredential} from '@conclavis/api/src/models/WebAuthnCredential';
+import {AuthSessionRepository} from '@conclavis/api/src/user/repositories/auth/AuthSessionRepository';
+import {IpAuthorizationRepository} from '@conclavis/api/src/user/repositories/auth/IpAuthorizationRepository';
+import {MfaBackupCodeRepository} from '@conclavis/api/src/user/repositories/auth/MfaBackupCodeRepository';
+import {TokenRepository} from '@conclavis/api/src/user/repositories/auth/TokenRepository';
+import {WebAuthnRepository} from '@conclavis/api/src/user/repositories/auth/WebAuthnRepository';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserAuthRepository} from '@conclavis/api/src/user/repositories/IUserAuthRepository';
 
 export class UserAuthRepository implements IUserAuthRepository {
 	private authSessionRepository: AuthSessionRepository;

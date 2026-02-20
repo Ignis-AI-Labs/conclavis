@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/schema",
+	"name": "@conclavis/schema",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -13,7 +13,7 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/constants": "workspace:*",
+		"@conclavis/constants": "workspace:*",
 		"@simplewebauthn/server": "catalog:",
 		"emoji-regex": "catalog:",
 		"validator": "catalog:",

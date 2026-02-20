@@ -1,32 +1,32 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import {promisify} from 'node:util';
 import * as zlib from 'node:zlib';
-import type {LoggerFactory, LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import {type CronSchedule, type CronStats, createCronID} from '@fluxer/queue/src/types/JobTypes';
-import type {JsonValue} from '@fluxer/queue/src/types/JsonTypes';
-import {JsonValueSchema} from '@fluxer/queue/src/types/JsonTypes';
-import type {QueueConfig} from '@fluxer/queue/src/types/QueueConfig';
-import {nowMs} from '@fluxer/time/src/Clock';
+import type {LoggerFactory, LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import {type CronSchedule, type CronStats, createCronID} from '@conclavis/queue/src/types/JobTypes';
+import type {JsonValue} from '@conclavis/queue/src/types/JsonTypes';
+import {JsonValueSchema} from '@conclavis/queue/src/types/JsonTypes';
+import type {QueueConfig} from '@conclavis/queue/src/types/QueueConfig';
+import {nowMs} from '@conclavis/time/src/Clock';
 import crc32 from 'crc-32';
 import {CronExpressionParser} from 'cron-parser';
 import {pack, unpack} from 'msgpackr';

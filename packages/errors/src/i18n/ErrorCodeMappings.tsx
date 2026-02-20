@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {APIErrorCode} from '@fluxer/constants/src/ApiErrorCodes';
-import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
-import type {ValidationErrorCode} from '@fluxer/constants/src/ValidationErrorCodes';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import type {ErrorI18nKey} from '@fluxer/errors/src/i18n/ErrorI18nTypes.generated';
+import type {APIErrorCode} from '@conclavis/constants/src/ApiErrorCodes';
+import {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
+import type {ValidationErrorCode} from '@conclavis/constants/src/ValidationErrorCodes';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import type {ErrorI18nKey} from '@conclavis/errors/src/i18n/ErrorI18nTypes.generated';
 
 type AllErrorCodes = APIErrorCode | ValidationErrorCode;
 
@@ -245,7 +245,7 @@ export const ErrorCodeToI18nKey = {
 	[APIErrorCodes.NO_ACTIVE_SUBSCRIPTION]: 'premium_and_plans.no_active_subscription',
 	[APIErrorCodes.NO_PASSKEYS_REGISTERED]: 'mfa_and_passkeys.no_passkeys_registered',
 	[APIErrorCodes.NO_PENDING_DELETION]: 'misc.invalid_request_generic',
-	[APIErrorCodes.NO_USERS_WITH_FLUXERTAG_EXIST]: 'usernames_and_tags.too_many_users_with_this_username',
+	[APIErrorCodes.NO_USERS_WITH_CONCLAVISTAG_EXIST]: 'usernames_and_tags.too_many_users_with_this_username',
 	[APIErrorCodes.NO_VISIONARY_SLOTS_AVAILABLE]: 'premium_and_plans.no_visionary_slots_available',
 	[APIErrorCodes.NOT_A_BOT_APPLICATION]: 'bots.not_a_bot_application',
 	[APIErrorCodes.NOT_FOUND]: 'http.not_found',
@@ -537,7 +537,7 @@ export const ErrorCodeToI18nKey = {
 	[ValidationErrorCodes.VANITY_URL_REQUIRES_FEATURE]: 'channels_and_guilds.vanity_url_requires_feature',
 	[ValidationErrorCodes.THIS_VANITY_URL_IS_ALREADY_TAKEN]: 'vanity_urls.vanity_url_already_taken',
 	[ValidationErrorCodes.VANITY_URL_CODE_ALREADY_TAKEN]: 'vanity_urls.vanity_url_code_already_taken',
-	[ValidationErrorCodes.VANITY_URL_CODE_CANNOT_CONTAIN_FLUXER]: 'vanity_urls.vanity_url_code_cannot_contain_fluxer',
+	[ValidationErrorCodes.VANITY_URL_CODE_CANNOT_CONTAIN_CONCLAVIS]: 'vanity_urls.vanity_url_code_cannot_contain_conclavis',
 	[ValidationErrorCodes.VANITY_URL_CODE_LENGTH_INVALID]: 'vanity_urls.vanity_url_code_length_invalid',
 	[ValidationErrorCodes.VANITY_URL_INVALID_CHARACTERS]: 'vanity_urls.vanity_url_invalid_characters',
 	[ValidationErrorCodes.WEBHOOK_NAME_LENGTH_INVALID]: 'webhooks.webhook_name_length_invalid',

@@ -17,8 +17,8 @@ curl -fsSL https://raw.githubusercontent.com/tailscale/tailscale/refs/heads/main
 """,
     "check_changes": """
 set -euo pipefail
-if ! diff -q /tmp/scales.txt fluxer_api/src/words/scales.txt > /dev/null 2>&1 || \
-   ! diff -q /tmp/tails.txt fluxer_api/src/words/tails.txt > /dev/null 2>&1; then
+if ! diff -q /tmp/scales.txt conclavis_api/src/words/scales.txt > /dev/null 2>&1 || \
+   ! diff -q /tmp/tails.txt conclavis_api/src/words/tails.txt > /dev/null 2>&1; then
   printf 'changes_detected=true\n' >> "$GITHUB_OUTPUT"
   echo "Changes detected in word lists"
 else
@@ -28,8 +28,8 @@ fi
 """,
     "update": """
 set -euo pipefail
-cp /tmp/scales.txt fluxer_api/src/words/scales.txt
-cp /tmp/tails.txt fluxer_api/src/words/tails.txt
+cp /tmp/scales.txt conclavis_api/src/words/scales.txt
+cp /tmp/tails.txt conclavis_api/src/words/tails.txt
 """,
     "no_changes": """
 echo "Word lists are already up to date."

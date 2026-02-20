@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
-import type {HttpClient} from '@fluxer/http_client/src/HttpClientTypes';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import type {FFmpegUtilsType} from '@fluxer/media_proxy/src/lib/FFmpegUtils';
-import type {InMemoryCoalescer} from '@fluxer/media_proxy/src/lib/InMemoryCoalescer';
-import type {MediaValidator} from '@fluxer/media_proxy/src/lib/MediaValidation';
-import type {MimeTypeUtils} from '@fluxer/media_proxy/src/lib/MimeTypeUtils';
-import type {NSFWDetectionService} from '@fluxer/media_proxy/src/lib/NSFWDetectionService';
-import type {S3Utils} from '@fluxer/media_proxy/src/lib/S3Utils';
-import {streamToBuffer} from '@fluxer/media_proxy/src/lib/S3Utils';
+import type {HttpClient} from '@conclavis/http_client/src/HttpClientTypes';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import type {FFmpegUtilsType} from '@conclavis/media_proxy/src/lib/FFmpegUtils';
+import type {InMemoryCoalescer} from '@conclavis/media_proxy/src/lib/InMemoryCoalescer';
+import type {MediaValidator} from '@conclavis/media_proxy/src/lib/MediaValidation';
+import type {MimeTypeUtils} from '@conclavis/media_proxy/src/lib/MimeTypeUtils';
+import type {NSFWDetectionService} from '@conclavis/media_proxy/src/lib/NSFWDetectionService';
+import type {S3Utils} from '@conclavis/media_proxy/src/lib/S3Utils';
+import {streamToBuffer} from '@conclavis/media_proxy/src/lib/S3Utils';
 import type {
 	IMetadataService,
 	MetadataRequest,
 	MetadataResponse,
 	ThumbnailRequest,
-} from '@fluxer/media_proxy/src/types/MediaProxyServices';
+} from '@conclavis/media_proxy/src/types/MediaProxyServices';
 import sharp from 'sharp';
 import {temporaryFile} from 'tempy';
 

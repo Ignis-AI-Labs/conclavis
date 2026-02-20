@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {DevicesIcon} from '@fluxer/marketing/src/components/icons/DevicesIcon';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
+import {DevicesIcon} from '@conclavis/marketing/src/components/icons/DevicesIcon';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
 
 export function renderPwaInstallTrigger(ctx: MarketingContext): JSX.Element {
 	return (
@@ -43,7 +43,7 @@ export function renderPwaInstallModal(ctx: MarketingContext): JSX.Element {
 				<div class="flex h-full flex-col">
 					<div class="flex items-center justify-between p-6 pb-4">
 						<h2 class="font-bold text-gray-900 text-xl">
-							{ctx.i18n.getMessage('platform_support.mobile.install_as_app.install_fluxer_as_app', ctx.locale)}
+							{ctx.i18n.getMessage('platform_support.mobile.install_as_app.install_conclavis_as_app', ctx.locale)}
 						</h2>
 						<button
 							type="button"
@@ -123,7 +123,7 @@ function renderAndroidSteps(ctx: MarketingContext): JSX.Element {
 						'1',
 						<span>
 							<a
-								href="https://web.fluxer.app"
+								href="https://web.conclavis.app"
 								target="_blank"
 								rel="noopener noreferrer"
 								class="text-gray-900 underline hover:text-gray-700"
@@ -158,7 +158,7 @@ function renderIosSteps(ctx: MarketingContext): JSX.Element {
 						'1',
 						<span>
 							<a
-								href="https://web.fluxer.app"
+								href="https://web.conclavis.app"
 								target="_blank"
 								rel="noopener noreferrer"
 								class="text-gray-900 underline hover:text-gray-700"
@@ -203,7 +203,7 @@ function renderDesktopSteps(ctx: MarketingContext): JSX.Element {
 						'1',
 						<span>
 							<a
-								href="https://web.fluxer.app"
+								href="https://web.conclavis.app"
 								target="_blank"
 								rel="noopener noreferrer"
 								class="text-gray-900 underline hover:text-gray-700"

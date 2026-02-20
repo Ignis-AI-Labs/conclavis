@@ -26,7 +26,7 @@ EXTRA_ENV_ARGS = [
 ]
 
 STEPS = build_release_steps(
-    title="Fluxer Server release",
+    title="Conclavis Server release",
     image_name_env="IMAGE_NAME_SERVER",
     extra_steps={"determine_build_targets": determine_build_targets_step},
 )
@@ -34,7 +34,7 @@ STEPS = build_release_steps(
 
 def main() -> int:
     return run_release_workflow(
-        title="Fluxer Server release",
+        title="Conclavis Server release",
         image_name_arg="--image-name-server",
         image_name_env="IMAGE_NAME_SERVER",
         extra_steps={"determine_build_targets": determine_build_targets_step},

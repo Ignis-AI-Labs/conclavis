@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import type {ProductRegistry} from '@fluxer/api/src/stripe/ProductRegistry';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {type Currency, getCurrency} from '@fluxer/api/src/utils/CurrencyUtils';
-import {UserFlags, UserPremiumTypes} from '@fluxer/constants/src/UserConstants';
-import {PremiumPurchaseBlockedError} from '@fluxer/errors/src/domains/payment/PremiumPurchaseBlockedError';
-import {StripeError} from '@fluxer/errors/src/domains/payment/StripeError';
-import {StripeInvalidProductConfigurationError} from '@fluxer/errors/src/domains/payment/StripeInvalidProductConfigurationError';
-import {StripeInvalidProductError} from '@fluxer/errors/src/domains/payment/StripeInvalidProductError';
-import {StripeNoPurchaseHistoryError} from '@fluxer/errors/src/domains/payment/StripeNoPurchaseHistoryError';
-import {StripePaymentNotAvailableError} from '@fluxer/errors/src/domains/payment/StripePaymentNotAvailableError';
-import {UnclaimedAccountCannotMakePurchasesError} from '@fluxer/errors/src/domains/user/UnclaimedAccountCannotMakePurchasesError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import type {ProductRegistry} from '@conclavis/api/src/stripe/ProductRegistry';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {type Currency, getCurrency} from '@conclavis/api/src/utils/CurrencyUtils';
+import {UserFlags, UserPremiumTypes} from '@conclavis/constants/src/UserConstants';
+import {PremiumPurchaseBlockedError} from '@conclavis/errors/src/domains/payment/PremiumPurchaseBlockedError';
+import {StripeError} from '@conclavis/errors/src/domains/payment/StripeError';
+import {StripeInvalidProductConfigurationError} from '@conclavis/errors/src/domains/payment/StripeInvalidProductConfigurationError';
+import {StripeInvalidProductError} from '@conclavis/errors/src/domains/payment/StripeInvalidProductError';
+import {StripeNoPurchaseHistoryError} from '@conclavis/errors/src/domains/payment/StripeNoPurchaseHistoryError';
+import {StripePaymentNotAvailableError} from '@conclavis/errors/src/domains/payment/StripePaymentNotAvailableError';
+import {UnclaimedAccountCannotMakePurchasesError} from '@conclavis/errors/src/domains/user/UnclaimedAccountCannotMakePurchasesError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 import type Stripe from 'stripe';
 
 const FIRST_REFUND_BLOCK_DAYS = 30;

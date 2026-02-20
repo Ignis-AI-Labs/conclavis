@@ -1,42 +1,42 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserRow} from '@fluxer/api/src/database/types/UserTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {EntityAssetService, PreparedAssetUpload} from '@fluxer/api/src/infrastructure/EntityAssetService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {User} from '@fluxer/api/src/models/User';
-import {withBusinessSpan} from '@fluxer/api/src/telemetry/BusinessSpans';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {UserAccountUpdatePropagator} from '@fluxer/api/src/user/services/UserAccountUpdatePropagator';
-import {deriveDominantAvatarColor} from '@fluxer/api/src/utils/AvatarColorUtils';
-import * as EmojiUtils from '@fluxer/api/src/utils/EmojiUtils';
-import {MAX_BIO_LENGTH} from '@fluxer/constants/src/LimitConstants';
-import {UserFlags} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {UserUpdateRequest} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
+import type {UserRow} from '@conclavis/api/src/database/types/UserTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {EntityAssetService, PreparedAssetUpload} from '@conclavis/api/src/infrastructure/EntityAssetService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {User} from '@conclavis/api/src/models/User';
+import {withBusinessSpan} from '@conclavis/api/src/telemetry/BusinessSpans';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {UserAccountUpdatePropagator} from '@conclavis/api/src/user/services/UserAccountUpdatePropagator';
+import {deriveDominantAvatarColor} from '@conclavis/api/src/utils/AvatarColorUtils';
+import * as EmojiUtils from '@conclavis/api/src/utils/EmojiUtils';
+import {MAX_BIO_LENGTH} from '@conclavis/constants/src/LimitConstants';
+import {UserFlags} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {UserUpdateRequest} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
 import {ms} from 'itty-time';
 
 interface UserUpdateMetadata {
@@ -143,7 +143,7 @@ export class UserAccountProfileService {
 		const {user, bio, updates} = params;
 
 		if (bio !== user.bio) {
-			getMetricsService().counter({name: 'fluxer.users.bio_updated'});
+			getMetricsService().counter({name: 'conclavis.users.bio_updated'});
 			const bioRateLimit = await this.deps.rateLimitService.checkLimit({
 				identifier: `bio_change:${user.id}`,
 				maxAttempts: 25,
@@ -194,7 +194,7 @@ export class UserAccountProfileService {
 		const {user, pronouns, updates} = params;
 
 		if (pronouns !== user.pronouns) {
-			getMetricsService().counter({name: 'fluxer.users.pronouns_updated'});
+			getMetricsService().counter({name: 'conclavis.users.pronouns_updated'});
 			const pronounsRateLimit = await this.deps.rateLimitService.checkLimit({
 				identifier: `pronouns_change:${user.id}`,
 				maxAttempts: 25,
@@ -220,7 +220,7 @@ export class UserAccountProfileService {
 		const {user, accentColor, updates} = params;
 
 		if (accentColor !== user.accentColor) {
-			getMetricsService().counter({name: 'fluxer.users.accent_color_updated'});
+			getMetricsService().counter({name: 'conclavis.users.accent_color_updated'});
 			const accentColorRateLimit = await this.deps.rateLimitService.checkLimit({
 				identifier: `accent_color_change:${user.id}`,
 				maxAttempts: 25,
@@ -244,8 +244,8 @@ export class UserAccountProfileService {
 		updates: UserFieldUpdates;
 	}): Promise<PreparedAssetUpload | null> {
 		return await withBusinessSpan(
-			'fluxer.user.avatar_update',
-			'fluxer.users.avatars_updated',
+			'conclavis.user.avatar_update',
+			'conclavis.users.avatars_updated',
 			{
 				user_id: params.user.id.toString(),
 				avatar_type: params.avatar ? 'custom' : 'default',
@@ -330,7 +330,7 @@ export class UserAccountProfileService {
 			updates.banner_color = null;
 		}
 
-		getMetricsService().counter({name: 'fluxer.users.banner_updated'});
+		getMetricsService().counter({name: 'conclavis.users.banner_updated'});
 
 		const ctx = createLimitMatchContext({user});
 		const hasAnimatedBanner = resolveLimitSafe(

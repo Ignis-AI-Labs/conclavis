@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {Guild} from '@fluxer/api/src/models/Guild';
-import {GuildFeatures} from '@fluxer/constants/src/GuildConstants';
-import type {SearchableGuild} from '@fluxer/schema/src/contracts/search/SearchDocumentTypes';
-import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+import type {Guild} from '@conclavis/api/src/models/Guild';
+import {GuildFeatures} from '@conclavis/constants/src/GuildConstants';
+import type {SearchableGuild} from '@conclavis/schema/src/contracts/search/SearchDocumentTypes';
+import {snowflakeToDate} from '@conclavis/snowflake/src/Snowflake';
 
 export interface GuildDiscoveryContext {
 	description: string | null;

@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import {createI18n} from '@fluxer/i18n/src/runtime/CreateI18n';
-import type {I18nResult} from '@fluxer/i18n/src/runtime/I18nTypes';
+import {createI18n} from '@conclavis/i18n/src/runtime/CreateI18n';
+import type {I18nResult} from '@conclavis/i18n/src/runtime/I18nTypes';
 import {beforeEach, describe, expect, it} from 'vitest';
 
 type TestKey = 'greeting' | 'farewell' | 'with_vars';
@@ -45,7 +45,7 @@ describe('createI18n', () => {
 	let messagesFile: string;
 
 	beforeEach(() => {
-		tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fluxer-i18n-'));
+		tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'conclavis-i18n-'));
 		localesPath = path.join(tempDir, 'locales');
 		messagesFile = path.join(localesPath, 'messages.yaml');
 		writeFile(

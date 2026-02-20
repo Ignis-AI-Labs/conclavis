@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
 
 export interface PageMeta {
 	title: string;
@@ -33,9 +33,9 @@ export interface PageMeta {
 
 export function defaultPageMeta(): PageMeta {
 	return {
-		title: 'Fluxer: A chat app that puts you first',
+		title: 'Conclavis: A chat app that puts you first',
 		description:
-			'Fluxer is a free and open source instant messaging and VoIP platform built for friends, groups, and communities.',
+			'Conclavis is a free and open source instant messaging and VoIP platform built for friends, groups, and communities.',
 		ogType: 'website',
 		ogImageUrl: null,
 		publishedTime: null,
@@ -56,7 +56,7 @@ export function pageMeta(title: string, description: string, ogType: string): Pa
 
 export function articlePageMeta(title: string, description: string): PageMeta {
 	return {
-		title: `Fluxer | ${title}`,
+		title: `Conclavis | ${title}`,
 		description,
 		ogType: 'article',
 		ogImageUrl: null,
@@ -78,8 +78,8 @@ export function withModifiedTime(meta: PageMeta, isoDatetime: string): PageMeta 
 }
 
 export function formatPageTitle(baseTitle: string): string {
-	if (baseTitle === 'Fluxer') return 'Fluxer';
-	return `Fluxer | ${baseTitle}`;
+	if (baseTitle === 'Conclavis') return 'Conclavis';
+	return `Conclavis | ${baseTitle}`;
 }
 
 export function buildMetaTags(ctx: MarketingContext, meta: PageMeta, pageUrl: string): ReadonlyArray<JSX.Element> {
@@ -89,7 +89,7 @@ export function buildMetaTags(ctx: MarketingContext, meta: PageMeta, pageUrl: st
 
 	return [
 		<meta name="description" content={meta.description} />,
-		<meta property="og:site_name" content="Fluxer" />,
+		<meta property="og:site_name" content="Conclavis" />,
 		<meta property="og:locale" content={ogLocale} />,
 		<meta property="og:title" content={meta.title} />,
 		<meta property="og:description" content={meta.description} />,
@@ -102,13 +102,13 @@ export function buildMetaTags(ctx: MarketingContext, meta: PageMeta, pageUrl: st
 		<meta name="twitter:image" content={ogImageUrl} />,
 		<meta name="robots" content="index,follow" />,
 		<meta name="theme-color" content="#4641D9" />,
-		<meta name="author" content="Fluxer Team" />,
+		<meta name="author" content="Conclavis Team" />,
 		<link rel="canonical" href={pageUrl} />,
 		<link
 			rel="alternate"
 			type="application/rss+xml"
-			title={ctx.i18n.getMessage('social_and_feeds.rss.fluxer_blog_rss', ctx.locale)}
-			href="https://blog.fluxer.app/rss/"
+			title={ctx.i18n.getMessage('social_and_feeds.rss.conclavis_blog_rss', ctx.locale)}
+			href="https://blog.conclavis.app/rss/"
 		/>,
 		...articleTimeMeta(meta),
 	];

@@ -1,49 +1,49 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createMessageID, createUserID, type MessageID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import {Config} from '@fluxer/api/src/Config';
-import {mapChannelToResponse} from '@fluxer/api/src/channel/ChannelMappers';
-import type {ChannelRepository} from '@fluxer/api/src/channel/ChannelRepository';
-import type {FavoriteMemeRepository} from '@fluxer/api/src/favorite_meme/FavoriteMemeRepository';
-import type {GuildRepository} from '@fluxer/api/src/guild/repositories/GuildRepository';
-import type {IPurgeQueue} from '@fluxer/api/src/infrastructure/CloudflarePurgeQueue';
-import type {DiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import type {IStorageService} from '@fluxer/api/src/infrastructure/IStorageService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {SnowflakeService} from '@fluxer/api/src/infrastructure/SnowflakeService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import {Logger} from '@fluxer/api/src/Logger';
-import {createRequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {ApplicationRepository} from '@fluxer/api/src/oauth/repositories/ApplicationRepository';
-import type {OAuth2TokenRepository} from '@fluxer/api/src/oauth/repositories/OAuth2TokenRepository';
-import type {UserRepository} from '@fluxer/api/src/user/repositories/UserRepository';
-import {ChannelTypes, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
+import {createMessageID, createUserID, type MessageID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import {Config} from '@conclavis/api/src/Config';
+import {mapChannelToResponse} from '@conclavis/api/src/channel/ChannelMappers';
+import type {ChannelRepository} from '@conclavis/api/src/channel/ChannelRepository';
+import type {FavoriteMemeRepository} from '@conclavis/api/src/favorite_meme/FavoriteMemeRepository';
+import type {GuildRepository} from '@conclavis/api/src/guild/repositories/GuildRepository';
+import type {IPurgeQueue} from '@conclavis/api/src/infrastructure/CloudflarePurgeQueue';
+import type {DiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import type {IStorageService} from '@conclavis/api/src/infrastructure/IStorageService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {SnowflakeService} from '@conclavis/api/src/infrastructure/SnowflakeService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import {Logger} from '@conclavis/api/src/Logger';
+import {createRequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {ApplicationRepository} from '@conclavis/api/src/oauth/repositories/ApplicationRepository';
+import type {OAuth2TokenRepository} from '@conclavis/api/src/oauth/repositories/OAuth2TokenRepository';
+import type {UserRepository} from '@conclavis/api/src/user/repositories/UserRepository';
+import {ChannelTypes, MessageTypes} from '@conclavis/constants/src/ChannelConstants';
 import {
 	DELETED_USER_DISCRIMINATOR,
 	DELETED_USER_GLOBAL_NAME,
 	DELETED_USER_USERNAME,
 	UserFlags,
-} from '@fluxer/constants/src/UserConstants';
-import * as BucketUtils from '@fluxer/snowflake/src/SnowflakeBuckets';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/constants/src/UserConstants';
+import * as BucketUtils from '@conclavis/snowflake/src/SnowflakeBuckets';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 import {ms} from 'itty-time';
 import type Stripe from 'stripe';
 

@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {BlueskyApiClient} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyApiClient';
-import {BlueskyEmbedProcessor} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyEmbedProcessor';
-import {BlueskyTextFormatter} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyTextFormatter';
-import type {BlueskyPost, Facet} from '@fluxer/api/src/unfurler/resolvers/bluesky/BlueskyTypes';
-import {MockMediaService} from '@fluxer/api/src/unfurler/tests/ResolverTestUtils';
+import type {BlueskyApiClient} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyApiClient';
+import {BlueskyEmbedProcessor} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyEmbedProcessor';
+import {BlueskyTextFormatter} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyTextFormatter';
+import type {BlueskyPost, Facet} from '@conclavis/api/src/unfurler/resolvers/bluesky/BlueskyTypes';
+import {MockMediaService} from '@conclavis/api/src/unfurler/tests/ResolverTestUtils';
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 
 function createMockApiClient(): BlueskyApiClient {
@@ -202,10 +202,10 @@ describe('BlueskyEmbedProcessor', () => {
 	});
 
 	describe('BlueskyResolver.formatCount', () => {
-		let BlueskyResolver: typeof import('@fluxer/api/src/unfurler/resolvers/BlueskyResolver').BlueskyResolver;
+		let BlueskyResolver: typeof import('@conclavis/api/src/unfurler/resolvers/BlueskyResolver').BlueskyResolver;
 
 		beforeEach(async () => {
-			const module = await import('@fluxer/api/src/unfurler/resolvers/BlueskyResolver');
+			const module = await import('@conclavis/api/src/unfurler/resolvers/BlueskyResolver');
 			BlueskyResolver = module.BlueskyResolver;
 		});
 

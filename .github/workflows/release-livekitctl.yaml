@@ -43,7 +43,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: fluxer_devops/livekitctl/go.sum
+          cache-dependency-path: conclavis_devops/livekitctl/go.sum
 
       - name: Determine version
         id: version
@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: livekitctl-${{ matrix.goos }}-${{ matrix.goarch }}
-          path: fluxer_devops/livekitctl/livekitctl-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: conclavis_devops/livekitctl/livekitctl-${{ matrix.goos }}-${{ matrix.goarch }}
           retention-days: 1
 
   release:
@@ -125,7 +125,7 @@ jobs:
             ### Installation
 
             ```bash
-            curl -fsSL https://fluxer.app/get/livekitctl | sudo bash
+            curl -fsSL https://conclavis.app/get/livekitctl | sudo bash
             ```
 
             ### Manual download

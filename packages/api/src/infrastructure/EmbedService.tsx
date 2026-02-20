@@ -1,47 +1,47 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID} from '@fluxer/api/src/BrandedTypes';
-import type {RichEmbedMediaWithMetadata} from '@fluxer/api/src/channel/EmbedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import {nextVersion} from '@fluxer/api/src/database/Cassandra';
-import type {MessageEmbed, MessageEmbedChild} from '@fluxer/api/src/database/types/MessageTypes';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {IUnfurlerService} from '@fluxer/api/src/infrastructure/IUnfurlerService';
-import {Embed} from '@fluxer/api/src/models/Embed';
-import {EmbedAuthor} from '@fluxer/api/src/models/EmbedAuthor';
-import {EmbedField} from '@fluxer/api/src/models/EmbedField';
-import {EmbedFooter} from '@fluxer/api/src/models/EmbedFooter';
-import {EmbedMedia} from '@fluxer/api/src/models/EmbedMedia';
-import * as UnfurlerUtils from '@fluxer/api/src/utils/UnfurlerUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {EmbedMediaFlags} from '@fluxer/constants/src/ChannelConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {MessageEmbedChildResponse, MessageEmbedResponse} from '@fluxer/schema/src/domains/message/EmbedSchemas';
+import type {ChannelID, MessageID} from '@conclavis/api/src/BrandedTypes';
+import type {RichEmbedMediaWithMetadata} from '@conclavis/api/src/channel/EmbedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import {nextVersion} from '@conclavis/api/src/database/Cassandra';
+import type {MessageEmbed, MessageEmbedChild} from '@conclavis/api/src/database/types/MessageTypes';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {IUnfurlerService} from '@conclavis/api/src/infrastructure/IUnfurlerService';
+import {Embed} from '@conclavis/api/src/models/Embed';
+import {EmbedAuthor} from '@conclavis/api/src/models/EmbedAuthor';
+import {EmbedField} from '@conclavis/api/src/models/EmbedField';
+import {EmbedFooter} from '@conclavis/api/src/models/EmbedFooter';
+import {EmbedMedia} from '@conclavis/api/src/models/EmbedMedia';
+import * as UnfurlerUtils from '@conclavis/api/src/utils/UnfurlerUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {EmbedMediaFlags} from '@conclavis/constants/src/ChannelConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {MessageEmbedChildResponse, MessageEmbedResponse} from '@conclavis/schema/src/domains/message/EmbedSchemas';
 import type {
 	RichEmbedAuthorRequest,
 	RichEmbedFooterRequest,
 	RichEmbedMediaRequest,
 	RichEmbedRequest,
-} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 import {seconds} from 'itty-time';
 
 interface CreateEmbedsParams {

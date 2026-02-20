@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {AuthService} from '@fluxer/api/src/auth/AuthService';
-import type {SudoVerificationResult} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import {userHasMfa} from '@fluxer/api/src/auth/services/SudoVerificationService';
-import type {UserRow} from '@fluxer/api/src/database/types/UserTypes';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {LimitConfigService} from '@fluxer/api/src/limits/LimitConfigService';
-import {resolveLimitSafe} from '@fluxer/api/src/limits/LimitConfigUtils';
-import {createLimitMatchContext} from '@fluxer/api/src/limits/LimitMatchContextBuilder';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import {UserPremiumTypes} from '@fluxer/constants/src/UserConstants';
-import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
-import {SudoModeRequiredError} from '@fluxer/errors/src/domains/auth/SudoModeRequiredError';
-import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
-import type {IRateLimitService} from '@fluxer/rate_limit/src/IRateLimitService';
-import type {UserUpdateRequest} from '@fluxer/schema/src/domains/user/UserRequestSchemas';
+import type {AuthService} from '@conclavis/api/src/auth/AuthService';
+import type {SudoVerificationResult} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import {userHasMfa} from '@conclavis/api/src/auth/services/SudoVerificationService';
+import type {UserRow} from '@conclavis/api/src/database/types/UserTypes';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {LimitConfigService} from '@conclavis/api/src/limits/LimitConfigService';
+import {resolveLimitSafe} from '@conclavis/api/src/limits/LimitConfigUtils';
+import {createLimitMatchContext} from '@conclavis/api/src/limits/LimitMatchContextBuilder';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import {UserPremiumTypes} from '@conclavis/constants/src/UserConstants';
+import {ValidationErrorCodes} from '@conclavis/constants/src/ValidationErrorCodes';
+import {SudoModeRequiredError} from '@conclavis/errors/src/domains/auth/SudoModeRequiredError';
+import {InputValidationError} from '@conclavis/errors/src/domains/core/InputValidationError';
+import type {IRateLimitService} from '@conclavis/rate_limit/src/IRateLimitService';
+import type {UserUpdateRequest} from '@conclavis/schema/src/domains/user/UserRequestSchemas';
 import {ms} from 'itty-time';
 import {uint8ArrayToBase64} from 'uint8array-extras';
 
@@ -123,7 +123,7 @@ export class UserAccountSecurityService {
 			updates.global_name = null;
 		} else if (data.global_name !== undefined) {
 			if (data.global_name !== user.globalName) {
-				getMetricsService().counter({name: 'fluxer.users.display_name_updated'});
+				getMetricsService().counter({name: 'conclavis.users.display_name_updated'});
 			}
 			updates.global_name = data.global_name;
 		}

@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {HttpStatus} from '@fluxer/constants/src/HttpConstants';
-import {createTestServer, readRequestBody, type TestServer} from '@fluxer/http_client/src/__tests__/TestHttpServer';
-import {createHttpClient} from '@fluxer/http_client/src/HttpClient';
+import {HttpStatus} from '@conclavis/constants/src/HttpConstants';
+import {createTestServer, readRequestBody, type TestServer} from '@conclavis/http_client/src/__tests__/TestHttpServer';
+import {createHttpClient} from '@conclavis/http_client/src/HttpClient';
 import type {
 	HttpClientMetrics,
 	HttpClientTelemetry,
 	HttpClientTracing,
-} from '@fluxer/http_client/src/HttpClientTelemetryTypes';
-import type {RequestUrlPolicy, RequestUrlValidationContext} from '@fluxer/http_client/src/HttpClientTypes';
-import {HttpError} from '@fluxer/http_client/src/HttpError';
+} from '@conclavis/http_client/src/HttpClientTelemetryTypes';
+import type {RequestUrlPolicy, RequestUrlValidationContext} from '@conclavis/http_client/src/HttpClientTypes';
+import {HttpError} from '@conclavis/http_client/src/HttpError';
 import {afterAll, beforeAll, describe, expect, it} from 'vitest';
 
-const TEST_USER_AGENT = 'FluxerHttpClient/1.0 (Test)';
+const TEST_USER_AGENT = 'ConclavisHttpClient/1.0 (Test)';
 
 describe('HttpClient', () => {
 	let testServer: TestServer;

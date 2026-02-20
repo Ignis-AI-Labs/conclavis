@@ -1,38 +1,38 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {createPhoneVerificationToken, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {User} from '@fluxer/api/src/models/User';
-import {getUserSearchService} from '@fluxer/api/src/SearchFactory';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import type {UserContactChangeLogService} from '@fluxer/api/src/user/services/UserContactChangeLogService';
-import {mapUserToPrivateResponse} from '@fluxer/api/src/user/UserMappers';
-import {SuspiciousActivityFlags, UserAuthenticatorTypes, UserFlags} from '@fluxer/constants/src/UserConstants';
-import {InvalidPhoneNumberError} from '@fluxer/errors/src/domains/auth/InvalidPhoneNumberError';
-import {InvalidPhoneVerificationCodeError} from '@fluxer/errors/src/domains/auth/InvalidPhoneVerificationCodeError';
-import {PhoneAlreadyUsedError} from '@fluxer/errors/src/domains/auth/PhoneAlreadyUsedError';
-import {PhoneVerificationRequiredError} from '@fluxer/errors/src/domains/auth/PhoneVerificationRequiredError';
-import {SmsMfaNotEnabledError} from '@fluxer/errors/src/domains/auth/SmsMfaNotEnabledError';
-import {PHONE_E164_REGEX} from '@fluxer/schema/src/primitives/UserValidators';
-import type {ISmsService} from '@fluxer/sms/src/ISmsService';
+import {createPhoneVerificationToken, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {User} from '@conclavis/api/src/models/User';
+import {getUserSearchService} from '@conclavis/api/src/SearchFactory';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import type {UserContactChangeLogService} from '@conclavis/api/src/user/services/UserContactChangeLogService';
+import {mapUserToPrivateResponse} from '@conclavis/api/src/user/UserMappers';
+import {SuspiciousActivityFlags, UserAuthenticatorTypes, UserFlags} from '@conclavis/constants/src/UserConstants';
+import {InvalidPhoneNumberError} from '@conclavis/errors/src/domains/auth/InvalidPhoneNumberError';
+import {InvalidPhoneVerificationCodeError} from '@conclavis/errors/src/domains/auth/InvalidPhoneVerificationCodeError';
+import {PhoneAlreadyUsedError} from '@conclavis/errors/src/domains/auth/PhoneAlreadyUsedError';
+import {PhoneVerificationRequiredError} from '@conclavis/errors/src/domains/auth/PhoneVerificationRequiredError';
+import {SmsMfaNotEnabledError} from '@conclavis/errors/src/domains/auth/SmsMfaNotEnabledError';
+import {PHONE_E164_REGEX} from '@conclavis/schema/src/primitives/UserValidators';
+import type {ISmsService} from '@conclavis/sms/src/ISmsService';
 
 const PHONE_CLEARABLE_SUSPICIOUS_ACTIVITY_FLAGS =
 	SuspiciousActivityFlags.REQUIRE_VERIFIED_PHONE |

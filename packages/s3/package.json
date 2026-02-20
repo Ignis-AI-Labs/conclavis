@@ -1,5 +1,5 @@
 {
-	"name": "@fluxer/s3",
+	"name": "@conclavis/s3",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -13,15 +13,15 @@
 		"typecheck": "tsgo --noEmit"
 	},
 	"dependencies": {
-		"@fluxer/cache": "workspace:*",
-		"@fluxer/constants": "workspace:*",
-		"@fluxer/errors": "workspace:*",
-		"@fluxer/hono": "workspace:*",
-		"@fluxer/hono_types": "workspace:*",
-		"@fluxer/kv_client": "workspace:*",
-		"@fluxer/logger": "workspace:*",
-		"@fluxer/rate_limit": "workspace:*",
-		"@fluxer/sentry": "workspace:*",
+		"@conclavis/cache": "workspace:*",
+		"@conclavis/constants": "workspace:*",
+		"@conclavis/errors": "workspace:*",
+		"@conclavis/hono": "workspace:*",
+		"@conclavis/hono_types": "workspace:*",
+		"@conclavis/kv_client": "workspace:*",
+		"@conclavis/logger": "workspace:*",
+		"@conclavis/rate_limit": "workspace:*",
+		"@conclavis/sentry": "workspace:*",
 		"hono": "catalog:",
 		"zod": "catalog:"
 	},

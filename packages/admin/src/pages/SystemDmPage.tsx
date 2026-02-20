@@ -1,45 +1,45 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {ErrorAlert} from '@fluxer/admin/src/components/ErrorDisplay';
-import {Layout} from '@fluxer/admin/src/components/Layout';
-import {FormFieldGroup} from '@fluxer/admin/src/components/ui/Form/FormFieldGroup';
-import {Grid} from '@fluxer/admin/src/components/ui/Grid';
-import {InlineStack} from '@fluxer/admin/src/components/ui/InlineStack';
-import {Input} from '@fluxer/admin/src/components/ui/Input';
-import {VStack} from '@fluxer/admin/src/components/ui/Layout/VStack';
-import {Stack} from '@fluxer/admin/src/components/ui/Stack';
-import {Textarea} from '@fluxer/admin/src/components/ui/Textarea';
-import {Caption, Heading, Text} from '@fluxer/admin/src/components/ui/Typography';
-import type {Session} from '@fluxer/admin/src/types/App';
-import type {AdminConfig as Config} from '@fluxer/admin/src/types/Config';
-import type {Flash} from '@fluxer/hono/src/Flash';
-import type {SystemDmJobResponse} from '@fluxer/schema/src/domains/admin/AdminSchemas';
-import type {UserAdminResponse} from '@fluxer/schema/src/domains/admin/AdminUserSchemas';
-import {Pill} from '@fluxer/ui/src/components/Badge';
-import {Button} from '@fluxer/ui/src/components/Button';
-import {Card} from '@fluxer/ui/src/components/Card';
-import {CsrfInput} from '@fluxer/ui/src/components/CsrfInput';
-import {EmptyState} from '@fluxer/ui/src/components/EmptyState';
+import {ErrorAlert} from '@conclavis/admin/src/components/ErrorDisplay';
+import {Layout} from '@conclavis/admin/src/components/Layout';
+import {FormFieldGroup} from '@conclavis/admin/src/components/ui/Form/FormFieldGroup';
+import {Grid} from '@conclavis/admin/src/components/ui/Grid';
+import {InlineStack} from '@conclavis/admin/src/components/ui/InlineStack';
+import {Input} from '@conclavis/admin/src/components/ui/Input';
+import {VStack} from '@conclavis/admin/src/components/ui/Layout/VStack';
+import {Stack} from '@conclavis/admin/src/components/ui/Stack';
+import {Textarea} from '@conclavis/admin/src/components/ui/Textarea';
+import {Caption, Heading, Text} from '@conclavis/admin/src/components/ui/Typography';
+import type {Session} from '@conclavis/admin/src/types/App';
+import type {AdminConfig as Config} from '@conclavis/admin/src/types/Config';
+import type {Flash} from '@conclavis/hono/src/Flash';
+import type {SystemDmJobResponse} from '@conclavis/schema/src/domains/admin/AdminSchemas';
+import type {UserAdminResponse} from '@conclavis/schema/src/domains/admin/AdminUserSchemas';
+import {Pill} from '@conclavis/ui/src/components/Badge';
+import {Button} from '@conclavis/ui/src/components/Button';
+import {Card} from '@conclavis/ui/src/components/Card';
+import {CsrfInput} from '@conclavis/ui/src/components/CsrfInput';
+import {EmptyState} from '@conclavis/ui/src/components/EmptyState';
 import {
 	Table,
 	TableBody,
@@ -48,8 +48,8 @@ import {
 	TableHead,
 	TableHeaderCell,
 	TableRow,
-} from '@fluxer/ui/src/components/Table';
-import type {ColorTone} from '@fluxer/ui/src/utils/ColorVariants';
+} from '@conclavis/ui/src/components/Table';
+import type {ColorTone} from '@conclavis/ui/src/utils/ColorVariants';
 import type {FC} from 'hono/jsx';
 
 const PAGE_PATH = '/system-dms';

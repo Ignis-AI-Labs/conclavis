@@ -1,0 +1,9 @@
+{application, conclavis_relay, [
+    {description, "Conclavis Relay Server"},
+    {vsn, "0.1.0"},
+    {registered, []},
+    {mod, {conclavis_relay_app, []}},
+    {applications, [kernel, stdlib, crypto, cowboy, gun, lager]},
+    {env, []},
+    {modules, []}
+]}.

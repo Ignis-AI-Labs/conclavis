@@ -5,7 +5,7 @@ body:
         Thanks for the suggestion.
 
         For larger changes, please align with maintainers before investing time.
-        Security issues should go to https://fluxer.app/security.
+        Security issues should go to https://conclavis.app/security.
   - type: textarea
     id: problem
     attributes:

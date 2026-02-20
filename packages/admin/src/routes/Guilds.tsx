@@ -1,27 +1,27 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {triggerGuildArchive} from '@fluxer/admin/src/api/Archives';
-import {purgeAssets} from '@fluxer/admin/src/api/Assets';
+import {triggerGuildArchive} from '@conclavis/admin/src/api/Archives';
+import {purgeAssets} from '@conclavis/admin/src/api/Assets';
 import {
 	banGuildMember,
 	clearGuildFields,
@@ -36,16 +36,16 @@ import {
 	updateGuildName,
 	updateGuildSettings,
 	updateGuildVanity,
-} from '@fluxer/admin/src/api/Guilds';
-import {refreshSearchIndexWithGuild} from '@fluxer/admin/src/api/Search';
-import {redirectWithFlash} from '@fluxer/admin/src/middleware/Auth';
-import {GuildDetailPage} from '@fluxer/admin/src/pages/GuildDetailPage';
-import {GuildsPage} from '@fluxer/admin/src/pages/GuildsPage';
-import {getRouteContext} from '@fluxer/admin/src/routes/RouteContext';
-import type {RouteFactoryDeps} from '@fluxer/admin/src/routes/RouteTypes';
-import {getPageConfig} from '@fluxer/admin/src/SelfHostedOverride';
-import type {AppVariables} from '@fluxer/admin/src/types/App';
-import {getOptionalString, getStringArray, type ParsedBody} from '@fluxer/admin/src/utils/Forms';
+} from '@conclavis/admin/src/api/Guilds';
+import {refreshSearchIndexWithGuild} from '@conclavis/admin/src/api/Search';
+import {redirectWithFlash} from '@conclavis/admin/src/middleware/Auth';
+import {GuildDetailPage} from '@conclavis/admin/src/pages/GuildDetailPage';
+import {GuildsPage} from '@conclavis/admin/src/pages/GuildsPage';
+import {getRouteContext} from '@conclavis/admin/src/routes/RouteContext';
+import type {RouteFactoryDeps} from '@conclavis/admin/src/routes/RouteTypes';
+import {getPageConfig} from '@conclavis/admin/src/SelfHostedOverride';
+import type {AppVariables} from '@conclavis/admin/src/types/App';
+import {getOptionalString, getStringArray, type ParsedBody} from '@conclavis/admin/src/utils/Forms';
 import {Hono} from 'hono';
 
 export function createGuildsRoutes({config, assetVersion, requireAuth}: RouteFactoryDeps) {

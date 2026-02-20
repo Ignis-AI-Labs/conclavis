@@ -1,0 +1,78 @@
+{
+	"id": "app.conclavis",
+	"runtime": "org.freedesktop.Platform",
+	"runtime-version": "24.08",
+	"sdk": "org.freedesktop.Sdk",
+	"base": "org.electronjs.Electron2.BaseApp",
+	"base-version": "24.08",
+	"command": "conclavis",
+	"separate-locales": false,
+	"finish-args": [
+		"--share=ipc",
+		"--share=network",
+		"--socket=x11",
+		"--socket=wayland",
+		"--socket=pulseaudio",
+		"--device=all",
+		"--talk-name=org.freedesktop.Notifications",
+		"--talk-name=org.kde.StatusNotifierWatcher",
+		"--talk-name=org.freedesktop.secrets",
+		"--filesystem=xdg-run/pipewire-0",
+		"--env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons"
+	],
+	"modules": [
+		{
+			"name": "conclavis",
+			"buildsystem": "simple",
+			"build-commands": [
+				"install -d /app/lib/conclavis",
+				"cp -r ./* /app/lib/conclavis/",
+				"chmod +x /app/lib/conclavis/conclavis",
+				"install -Dm644 /app/lib/conclavis/resources/app.asar.unpacked/node_modules/electron/dist/chrome-sandbox /app/lib/conclavis/chrome-sandbox || true",
+				"install -d /app/bin",
+				"ln -s /app/lib/conclavis/conclavis /app/bin/conclavis",
+				"install -Dm644 app.conclavis.metainfo.xml /app/share/metainfo/app.conclavis.metainfo.xml",
+				"install -Dm644 app.conclavis.desktop /app/share/applications/app.conclavis.desktop",
+				"install -Dm644 icon-256.png /app/share/icons/hicolor/256x256/apps/app.conclavis.png"
+			],
+			"sources": [
+				{
+					"type": "archive",
+					"only-arches": ["x86_64"],
+					"url": "https://api.conclavis.app/dl/desktop/stable/linux/x64/latest/tar_gz",
+					"sha256": "PLACEHOLDER_SHA256_X64",
+					"x-checker-data": {
+						"type": "json",
+						"url": "https://api.conclavis.app/dl/desktop/stable/linux/x64/latest",
+						"version-query": ".version",
+						"url-query": ".files.tar_gz.url"
+					}
+				},
+				{
+					"type": "archive",
+					"only-arches": ["aarch64"],
+					"url": "https://api.conclavis.app/dl/desktop/stable/linux/arm64/latest/tar_gz",
+					"sha256": "PLACEHOLDER_SHA256_ARM64",
+					"x-checker-data": {
+						"type": "json",
+						"url": "https://api.conclavis.app/dl/desktop/stable/linux/arm64/latest",
+						"version-query": ".version",
+						"url-query": ".files.tar_gz.url"
+					}
+				},
+				{
+					"type": "file",
+					"path": "app.conclavis.metainfo.xml"
+				},
+				{
+					"type": "file",
+					"path": "app.conclavis.desktop"
+				},
+				{
+					"type": "file",
+					"path": "icon-256.png"
+				}
+			]
+		}
+	]
+}

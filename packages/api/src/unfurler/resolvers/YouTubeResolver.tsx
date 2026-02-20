@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {URL} from 'node:url';
-import {Config} from '@fluxer/api/src/Config';
-import {Logger} from '@fluxer/api/src/Logger';
-import {BaseResolver} from '@fluxer/api/src/unfurler/resolvers/BaseResolver';
-import {buildEmbedMediaPayload} from '@fluxer/api/src/unfurler/resolvers/media/MediaMetadataHelpers';
-import * as FetchUtils from '@fluxer/api/src/utils/FetchUtils';
-import {parseString} from '@fluxer/api/src/utils/StringUtils';
-import type {MessageEmbedResponse} from '@fluxer/schema/src/domains/message/EmbedSchemas';
+import {Config} from '@conclavis/api/src/Config';
+import {Logger} from '@conclavis/api/src/Logger';
+import {BaseResolver} from '@conclavis/api/src/unfurler/resolvers/BaseResolver';
+import {buildEmbedMediaPayload} from '@conclavis/api/src/unfurler/resolvers/media/MediaMetadataHelpers';
+import * as FetchUtils from '@conclavis/api/src/utils/FetchUtils';
+import {parseString} from '@conclavis/api/src/utils/StringUtils';
+import type {MessageEmbedResponse} from '@conclavis/schema/src/domains/message/EmbedSchemas';
 
 interface YouTubeApiResponse {
 	items?: Array<{

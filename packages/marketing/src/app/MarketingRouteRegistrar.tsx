@@ -1,50 +1,50 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {CdnEndpoints} from '@fluxer/constants/src/CdnEndpoints';
-import {Headers, HeaderValues} from '@fluxer/constants/src/Headers';
-import {HttpStatus, MimeType} from '@fluxer/constants/src/HttpConstants';
-import {isPressAssetId, PressAssets} from '@fluxer/constants/src/PressAssets';
-import {createSession} from '@fluxer/hono/src/Session';
-import {getLocaleFromCode} from '@fluxer/locale/src/LocaleService';
-import type {MarketingConfig} from '@fluxer/marketing/src/MarketingConfig';
-import {sendMarketingRequest} from '@fluxer/marketing/src/MarketingHttpClient';
-import {renderCareersPage} from '@fluxer/marketing/src/pages/CareersPage';
-import {renderDonateManagePage} from '@fluxer/marketing/src/pages/DonateManagePage';
-import {renderDonatePage} from '@fluxer/marketing/src/pages/DonatePage';
-import {renderDonateSuccessPage} from '@fluxer/marketing/src/pages/DonateSuccessPage';
-import {renderDownloadPage} from '@fluxer/marketing/src/pages/DownloadPage';
-import {renderHelpArticlePage} from '@fluxer/marketing/src/pages/HelpArticlePage';
-import {renderHelpIndexPage} from '@fluxer/marketing/src/pages/HelpIndexPage';
-import {renderHomePage} from '@fluxer/marketing/src/pages/HomePage';
-import {renderNotFoundPage} from '@fluxer/marketing/src/pages/NotFoundPage';
-import {renderPartnersPage} from '@fluxer/marketing/src/pages/PartnersPage';
-import {renderPlutoniumPage} from '@fluxer/marketing/src/pages/PlutoniumPage';
-import {renderPolicyPage} from '@fluxer/marketing/src/pages/PolicyPage';
-import {renderPressPage} from '@fluxer/marketing/src/pages/PressPage';
-import {sanitizeInternalRedirectPath} from '@fluxer/marketing/src/RedirectPathUtils';
-import type {MarketingRouteHandler} from '@fluxer/marketing/src/routes/RouteTypes';
-import {generateSitemap} from '@fluxer/marketing/src/Sitemap';
-import {prependBasePath} from '@fluxer/marketing/src/UrlUtils';
+import {CdnEndpoints} from '@conclavis/constants/src/CdnEndpoints';
+import {Headers, HeaderValues} from '@conclavis/constants/src/Headers';
+import {HttpStatus, MimeType} from '@conclavis/constants/src/HttpConstants';
+import {isPressAssetId, PressAssets} from '@conclavis/constants/src/PressAssets';
+import {createSession} from '@conclavis/hono/src/Session';
+import {getLocaleFromCode} from '@conclavis/locale/src/LocaleService';
+import type {MarketingConfig} from '@conclavis/marketing/src/MarketingConfig';
+import {sendMarketingRequest} from '@conclavis/marketing/src/MarketingHttpClient';
+import {renderCareersPage} from '@conclavis/marketing/src/pages/CareersPage';
+import {renderDonateManagePage} from '@conclavis/marketing/src/pages/DonateManagePage';
+import {renderDonatePage} from '@conclavis/marketing/src/pages/DonatePage';
+import {renderDonateSuccessPage} from '@conclavis/marketing/src/pages/DonateSuccessPage';
+import {renderDownloadPage} from '@conclavis/marketing/src/pages/DownloadPage';
+import {renderHelpArticlePage} from '@conclavis/marketing/src/pages/HelpArticlePage';
+import {renderHelpIndexPage} from '@conclavis/marketing/src/pages/HelpIndexPage';
+import {renderHomePage} from '@conclavis/marketing/src/pages/HomePage';
+import {renderNotFoundPage} from '@conclavis/marketing/src/pages/NotFoundPage';
+import {renderPartnersPage} from '@conclavis/marketing/src/pages/PartnersPage';
+import {renderPlutoniumPage} from '@conclavis/marketing/src/pages/PlutoniumPage';
+import {renderPolicyPage} from '@conclavis/marketing/src/pages/PolicyPage';
+import {renderPressPage} from '@conclavis/marketing/src/pages/PressPage';
+import {sanitizeInternalRedirectPath} from '@conclavis/marketing/src/RedirectPathUtils';
+import type {MarketingRouteHandler} from '@conclavis/marketing/src/routes/RouteTypes';
+import {generateSitemap} from '@conclavis/marketing/src/Sitemap';
+import {prependBasePath} from '@conclavis/marketing/src/UrlUtils';
 import type {Hono} from 'hono';
 import {setCookie} from 'hono/cookie';
 import type {MarketingContextFactory} from './MarketingContextFactory';
@@ -112,14 +112,14 @@ function registerLocaleRoute(app: Hono, config: MarketingConfig): void {
 function registerExternalRedirects(app: Hono): void {
 	app.get('/get/livekitctl', (c) => {
 		return c.redirect(
-			'https://raw.githubusercontent.com/fluxerapp/fluxer/main/fluxer_devops/livekitctl/scripts/install.sh',
+			'https://raw.githubusercontent.com/conclavisapp/conclavis/main/conclavis_devops/livekitctl/scripts/install.sh',
 			HttpStatus.FOUND,
 		);
 	});
 
 	app.get('/regional-restrictions', (c) => c.redirect('/help/regional-restrictions', HttpStatus.MOVED_PERMANENTLY));
-	app.get('/blog', (c) => c.redirect('https://blog.fluxer.app', HttpStatus.FOUND));
-	app.get('/blog/*', (c) => c.redirect('https://blog.fluxer.app', HttpStatus.FOUND));
+	app.get('/blog', (c) => c.redirect('https://blog.conclavis.app', HttpStatus.FOUND));
+	app.get('/blog/*', (c) => c.redirect('https://blog.conclavis.app', HttpStatus.FOUND));
 }
 
 function registerSystemContentRoutes(app: Hono, contextFactory: MarketingContextFactory): void {
@@ -134,7 +134,7 @@ function registerSystemContentRoutes(app: Hono, contextFactory: MarketingContext
 		const expires = `${new Date().getUTCFullYear() + 1}-01-05T13:37:00.000Z`;
 		const body = [
 			`Contact: ${securityUrl}`,
-			'Contact: mailto:security@fluxer.app',
+			'Contact: mailto:security@conclavis.app',
 			`Expires: ${expires}`,
 			'Preferred-Languages: en',
 			`Policy: ${securityUrl}`,

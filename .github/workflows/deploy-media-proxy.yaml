@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - fluxer_media_proxy/**
+      - conclavis_media_proxy/**
       - .github/workflows/deploy-media-proxy.yaml
   workflow_dispatch:
     inputs:
@@ -16,17 +16,17 @@ on:
         description: Optional git ref (defaults to the triggering branch)
 
 concurrency:
-  group: deploy-fluxer-media-proxy
+  group: deploy-conclavis-media-proxy
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 env:
-  SERVICE_NAME: fluxer-media-proxy
-  IMAGE_NAME: fluxer-media-proxy
-  CONTEXT_DIR: fluxer_media_proxy
-  COMPOSE_STACK: fluxer-media-proxy
+  SERVICE_NAME: conclavis-media-proxy
+  IMAGE_NAME: conclavis-media-proxy
+  CONTEXT_DIR: conclavis_media_proxy
+  COMPOSE_STACK: conclavis-media-proxy
 
 jobs:
   deploy:

@@ -1,33 +1,33 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ChannelID, type GuildID, guildIdToRoleId, type RoleID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {GatewayDispatchEvent} from '@fluxer/api/src/constants/Gateway';
-import {mapGuildToGuildResponse} from '@fluxer/api/src/guild/GuildModel';
-import {GuildMemberRepository} from '@fluxer/api/src/guild/repositories/GuildMemberRepository';
-import {GuildRepository} from '@fluxer/api/src/guild/repositories/GuildRepository';
-import {GuildRoleRepository} from '@fluxer/api/src/guild/repositories/GuildRoleRepository';
-import {type CallData, IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {ALL_PERMISSIONS, Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
-import type {GuildResponse} from '@fluxer/schema/src/domains/guild/GuildResponseSchemas';
+import {type ChannelID, type GuildID, guildIdToRoleId, type RoleID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {GatewayDispatchEvent} from '@conclavis/api/src/constants/Gateway';
+import {mapGuildToGuildResponse} from '@conclavis/api/src/guild/GuildModel';
+import {GuildMemberRepository} from '@conclavis/api/src/guild/repositories/GuildMemberRepository';
+import {GuildRepository} from '@conclavis/api/src/guild/repositories/GuildRepository';
+import {GuildRoleRepository} from '@conclavis/api/src/guild/repositories/GuildRoleRepository';
+import {type CallData, IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {ALL_PERMISSIONS, Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {UnknownGuildError} from '@conclavis/errors/src/domains/guild/UnknownGuildError';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildResponse} from '@conclavis/schema/src/domains/guild/GuildResponseSchemas';
 
 const guildOwners = new Map<string, UserID>();
 const guildMembers = new Map<string, Set<UserID>>();
@@ -201,7 +201,7 @@ export class NoopGatewayService extends IGatewayService {
 			return guildPermissions;
 		}
 
-		const {ChannelDataRepository} = await import('@fluxer/api/src/channel/repositories/ChannelDataRepository');
+		const {ChannelDataRepository} = await import('@conclavis/api/src/channel/repositories/ChannelDataRepository');
 		const channelRepo = new ChannelDataRepository();
 		const channel = await channelRepo.findUnique(channelId);
 		if (!channel) {
@@ -351,7 +351,7 @@ export class NoopGatewayService extends IGatewayService {
 		const {guildId, userId} = params;
 		const guild = await guildRepository.findUnique(guildId);
 
-		const {ChannelDataRepository} = await import('@fluxer/api/src/channel/repositories/ChannelDataRepository');
+		const {ChannelDataRepository} = await import('@conclavis/api/src/channel/repositories/ChannelDataRepository');
 		const channelRepo = new ChannelDataRepository();
 		const channels = await channelRepo.listGuildChannels(guildId);
 
@@ -511,7 +511,7 @@ export class NoopGatewayService extends IGatewayService {
 		let userPermissions = guildPermissions;
 
 		if (channelId) {
-			const {ChannelDataRepository} = await import('@fluxer/api/src/channel/repositories/ChannelDataRepository');
+			const {ChannelDataRepository} = await import('@conclavis/api/src/channel/repositories/ChannelDataRepository');
 			const channelRepo = new ChannelDataRepository();
 			const channel = await channelRepo.findUnique(channelId);
 

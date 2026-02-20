@@ -19,22 +19,22 @@ services:
       retries: 5
     logging: *default-logging
 
-  fluxer_server:
-    image: ${FLUXER_SERVER_IMAGE:-ghcr.io/fluxerapp/fluxer-server:stable}
-    container_name: fluxer_server
+  conclavis_server:
+    image: ${CONCLAVIS_SERVER_IMAGE:-ghcr.io/conclavisapp/conclavis-server:stable}
+    container_name: conclavis_server
     restart: unless-stopped
     init: true
     environment:
-      FLUXER_CONFIG: /usr/src/app/config/config.json
+      CONCLAVIS_CONFIG: /usr/src/app/config/config.json
       NODE_ENV: production
     ports:
-      - '${FLUXER_HTTP_PORT:-8080}:8080'
+      - '${CONCLAVIS_HTTP_PORT:-8080}:8080'
     depends_on:
       valkey:
         condition: service_healthy
     volumes:
       - ./config:/usr/src/app/config:ro
-      - fluxer_data:/usr/src/app/data
+      - conclavis_data:/usr/src/app/data
     healthcheck:
       test: ['CMD-SHELL', 'curl -fsS http://127.0.0.1:8080/_health || exit 1']
       interval: 15s
@@ -86,5 +86,5 @@ services:
 
 volumes:
   valkey_data:
-  fluxer_data:
+  conclavis_data:
   meilisearch_data:

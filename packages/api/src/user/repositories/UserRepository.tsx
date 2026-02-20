@@ -1,31 +1,31 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, GuildID, MessageID, PhoneVerificationToken, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {ChannelID, GuildID, MessageID, PhoneVerificationToken, UserID} from '@conclavis/api/src/BrandedTypes';
 import type {
 	AuthSessionRow,
 	EmailRevertTokenRow,
 	EmailVerificationTokenRow,
 	PasswordResetTokenRow,
 	PhoneTokenRow,
-} from '@fluxer/api/src/database/types/AuthTypes';
-import type {GiftCodeRow, PaymentBySubscriptionRow, PaymentRow} from '@fluxer/api/src/database/types/PaymentTypes';
+} from '@conclavis/api/src/database/types/AuthTypes';
+import type {GiftCodeRow, PaymentBySubscriptionRow, PaymentRow} from '@conclavis/api/src/database/types/PaymentTypes';
 import type {
 	PushSubscriptionRow,
 	RecentMentionRow,
@@ -33,39 +33,39 @@ import type {
 	UserGuildSettingsRow,
 	UserRow,
 	UserSettingsRow,
-} from '@fluxer/api/src/database/types/UserTypes';
-import type {AuthSession} from '@fluxer/api/src/models/AuthSession';
-import type {Channel} from '@fluxer/api/src/models/Channel';
-import type {EmailRevertToken} from '@fluxer/api/src/models/EmailRevertToken';
-import type {EmailVerificationToken} from '@fluxer/api/src/models/EmailVerificationToken';
-import type {GiftCode} from '@fluxer/api/src/models/GiftCode';
-import type {MfaBackupCode} from '@fluxer/api/src/models/MfaBackupCode';
-import type {PasswordResetToken} from '@fluxer/api/src/models/PasswordResetToken';
-import type {Payment} from '@fluxer/api/src/models/Payment';
-import type {PushSubscription} from '@fluxer/api/src/models/PushSubscription';
-import type {ReadState} from '@fluxer/api/src/models/ReadState';
-import type {RecentMention} from '@fluxer/api/src/models/RecentMention';
-import type {Relationship} from '@fluxer/api/src/models/Relationship';
-import type {SavedMessage} from '@fluxer/api/src/models/SavedMessage';
-import type {User} from '@fluxer/api/src/models/User';
-import type {UserGuildSettings} from '@fluxer/api/src/models/UserGuildSettings';
-import type {UserNote} from '@fluxer/api/src/models/UserNote';
-import type {UserSettings} from '@fluxer/api/src/models/UserSettings';
-import type {VisionarySlot} from '@fluxer/api/src/models/VisionarySlot';
-import type {WebAuthnCredential} from '@fluxer/api/src/models/WebAuthnCredential';
-import {ReadStateRepository} from '@fluxer/api/src/read_state/ReadStateRepository';
+} from '@conclavis/api/src/database/types/UserTypes';
+import type {AuthSession} from '@conclavis/api/src/models/AuthSession';
+import type {Channel} from '@conclavis/api/src/models/Channel';
+import type {EmailRevertToken} from '@conclavis/api/src/models/EmailRevertToken';
+import type {EmailVerificationToken} from '@conclavis/api/src/models/EmailVerificationToken';
+import type {GiftCode} from '@conclavis/api/src/models/GiftCode';
+import type {MfaBackupCode} from '@conclavis/api/src/models/MfaBackupCode';
+import type {PasswordResetToken} from '@conclavis/api/src/models/PasswordResetToken';
+import type {Payment} from '@conclavis/api/src/models/Payment';
+import type {PushSubscription} from '@conclavis/api/src/models/PushSubscription';
+import type {ReadState} from '@conclavis/api/src/models/ReadState';
+import type {RecentMention} from '@conclavis/api/src/models/RecentMention';
+import type {Relationship} from '@conclavis/api/src/models/Relationship';
+import type {SavedMessage} from '@conclavis/api/src/models/SavedMessage';
+import type {User} from '@conclavis/api/src/models/User';
+import type {UserGuildSettings} from '@conclavis/api/src/models/UserGuildSettings';
+import type {UserNote} from '@conclavis/api/src/models/UserNote';
+import type {UserSettings} from '@conclavis/api/src/models/UserSettings';
+import type {VisionarySlot} from '@conclavis/api/src/models/VisionarySlot';
+import type {WebAuthnCredential} from '@conclavis/api/src/models/WebAuthnCredential';
+import {ReadStateRepository} from '@conclavis/api/src/read_state/ReadStateRepository';
 import type {
 	HistoricalDmChannelSummary,
 	ListHistoricalDmChannelOptions,
 	PrivateChannelSummary,
-} from '@fluxer/api/src/user/repositories/IUserChannelRepository';
-import type {IUserRepositoryAggregate} from '@fluxer/api/src/user/repositories/IUserRepositoryAggregate';
-import {UserAccountRepository} from '@fluxer/api/src/user/repositories/UserAccountRepository';
-import {UserAuthRepository} from '@fluxer/api/src/user/repositories/UserAuthRepository';
-import {UserChannelRepository} from '@fluxer/api/src/user/repositories/UserChannelRepository';
-import {UserContentRepository} from '@fluxer/api/src/user/repositories/UserContentRepository';
-import {UserRelationshipRepository} from '@fluxer/api/src/user/repositories/UserRelationshipRepository';
-import {UserSettingsRepository} from '@fluxer/api/src/user/repositories/UserSettingsRepository';
+} from '@conclavis/api/src/user/repositories/IUserChannelRepository';
+import type {IUserRepositoryAggregate} from '@conclavis/api/src/user/repositories/IUserRepositoryAggregate';
+import {UserAccountRepository} from '@conclavis/api/src/user/repositories/UserAccountRepository';
+import {UserAuthRepository} from '@conclavis/api/src/user/repositories/UserAuthRepository';
+import {UserChannelRepository} from '@conclavis/api/src/user/repositories/UserChannelRepository';
+import {UserContentRepository} from '@conclavis/api/src/user/repositories/UserContentRepository';
+import {UserRelationshipRepository} from '@conclavis/api/src/user/repositories/UserRelationshipRepository';
+import {UserSettingsRepository} from '@conclavis/api/src/user/repositories/UserSettingsRepository';
 
 export class UserRepository implements IUserRepositoryAggregate {
 	private accountRepo: UserAccountRepository;

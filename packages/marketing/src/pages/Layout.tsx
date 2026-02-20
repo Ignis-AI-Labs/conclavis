@@ -1,35 +1,35 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 /** @jsxRuntime automatic */
 /** @jsxImportSource hono/jsx */
 
-import {Footer} from '@fluxer/marketing/src/components/Footer';
-import {LocaleSelectorModal} from '@fluxer/marketing/src/components/LocaleSelector';
-import {Navigation} from '@fluxer/marketing/src/components/Navigation';
-import type {MarketingContext} from '@fluxer/marketing/src/MarketingContext';
-import {getCurrentPath} from '@fluxer/marketing/src/PathUtils';
-import {buildIconLinks} from '@fluxer/marketing/src/pages/layout/Icons';
-import type {PageMeta} from '@fluxer/marketing/src/pages/layout/Meta';
-import {buildMetaTags} from '@fluxer/marketing/src/pages/layout/Meta';
-import {docsPageScript, downloadScript, mainPageScript} from '@fluxer/marketing/src/pages/layout/Scripts';
-import {cacheBustedAsset} from '@fluxer/marketing/src/UrlUtils';
+import {Footer} from '@conclavis/marketing/src/components/Footer';
+import {LocaleSelectorModal} from '@conclavis/marketing/src/components/LocaleSelector';
+import {Navigation} from '@conclavis/marketing/src/components/Navigation';
+import type {MarketingContext} from '@conclavis/marketing/src/MarketingContext';
+import {getCurrentPath} from '@conclavis/marketing/src/PathUtils';
+import {buildIconLinks} from '@conclavis/marketing/src/pages/layout/Icons';
+import type {PageMeta} from '@conclavis/marketing/src/pages/layout/Meta';
+import {buildMetaTags} from '@conclavis/marketing/src/pages/layout/Meta';
+import {docsPageScript, downloadScript, mainPageScript} from '@conclavis/marketing/src/pages/layout/Scripts';
+import {cacheBustedAsset} from '@conclavis/marketing/src/UrlUtils';
 import type {Context} from 'hono';
 
 export function renderLayout(
@@ -48,9 +48,9 @@ export function renderLayout(
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				{buildMetaTags(ctx, pageMeta, pageUrl)}
 				<title>{pageMeta.title}</title>
-				<link rel="preconnect" href="https://fluxerstatic.com" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/ibm-plex.css" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/bricolage.css" />
+				<link rel="preconnect" href="https://conclavisstatic.com" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/ibm-plex.css" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/bricolage.css" />
 				<link rel="stylesheet" href={cacheBustedAsset(ctx, '/static/app.css')} />
 				{buildIconLinks(ctx.staticCdnEndpoint)}
 				{mainPageScript()}
@@ -83,9 +83,9 @@ export function renderDocsLayout(
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				{buildMetaTags(ctx, pageMeta, pageUrl)}
 				<title>{pageMeta.title}</title>
-				<link rel="preconnect" href="https://fluxerstatic.com" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/ibm-plex.css" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/bricolage.css" />
+				<link rel="preconnect" href="https://conclavisstatic.com" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/ibm-plex.css" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/bricolage.css" />
 				<link rel="stylesheet" href={cacheBustedAsset(ctx, '/static/app.css')} />
 				{buildIconLinks(ctx.staticCdnEndpoint)}
 				{docsPageScript()}
@@ -122,9 +122,9 @@ export function renderBlogLayout(
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				{buildMetaTags(ctx, pageMeta, pageUrl)}
 				<title>{pageMeta.title}</title>
-				<link rel="preconnect" href="https://fluxerstatic.com" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/ibm-plex.css" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/bricolage.css" />
+				<link rel="preconnect" href="https://conclavisstatic.com" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/ibm-plex.css" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/bricolage.css" />
 				<link rel="stylesheet" href={cacheBustedAsset(ctx, '/static/app.css')} />
 				{buildIconLinks(ctx.staticCdnEndpoint)}
 				{docsPageScript()}
@@ -160,9 +160,9 @@ export function renderBlogPostLayout(
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				{buildMetaTags(ctx, pageMeta, pageUrl)}
 				<title>{pageMeta.title}</title>
-				<link rel="preconnect" href="https://fluxerstatic.com" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/ibm-plex.css" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/bricolage.css" />
+				<link rel="preconnect" href="https://conclavisstatic.com" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/ibm-plex.css" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/bricolage.css" />
 				<link rel="stylesheet" href={cacheBustedAsset(ctx, '/static/app.css')} />
 				{buildIconLinks(ctx.staticCdnEndpoint)}
 				{docsPageScript()}
@@ -201,9 +201,9 @@ export function renderContentLayout(
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				{buildMetaTags(ctx, pageMeta, pageUrl)}
 				<title>{pageMeta.title}</title>
-				<link rel="preconnect" href="https://fluxerstatic.com" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/ibm-plex.css" />
-				<link rel="stylesheet" href="https://fluxerstatic.com/fonts/bricolage.css" />
+				<link rel="preconnect" href="https://conclavisstatic.com" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/ibm-plex.css" />
+				<link rel="stylesheet" href="https://conclavisstatic.com/fonts/bricolage.css" />
 				<link rel="stylesheet" href={cacheBustedAsset(ctx, '/static/app.css')} />
 				{buildIconLinks(ctx.staticCdnEndpoint)}
 				{docsPageScript()}

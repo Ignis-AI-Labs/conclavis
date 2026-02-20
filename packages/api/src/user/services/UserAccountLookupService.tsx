@@ -1,40 +1,40 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {IConnectionRepository} from '@fluxer/api/src/connection/IConnectionRepository';
-import type {UserConnectionRow} from '@fluxer/api/src/database/types/ConnectionTypes';
-import type {IGuildRepositoryAggregate} from '@fluxer/api/src/guild/repositories/IGuildRepositoryAggregate';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IDiscriminatorService} from '@fluxer/api/src/infrastructure/DiscriminatorService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {GuildMember} from '@fluxer/api/src/models/GuildMember';
-import type {User} from '@fluxer/api/src/models/User';
-import type {IUserAccountRepository} from '@fluxer/api/src/user/repositories/IUserAccountRepository';
-import type {IUserChannelRepository} from '@fluxer/api/src/user/repositories/IUserChannelRepository';
-import type {IUserRelationshipRepository} from '@fluxer/api/src/user/repositories/IUserRelationshipRepository';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import {ConnectionVisibilityFlags} from '@fluxer/constants/src/ConnectionConstants';
-import {RelationshipTypes, UserFlags, UserPremiumTypes} from '@fluxer/constants/src/UserConstants';
-import {MissingAccessError} from '@fluxer/errors/src/domains/core/MissingAccessError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {GuildMemberResponse} from '@fluxer/schema/src/domains/guild/GuildMemberSchemas';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {IConnectionRepository} from '@conclavis/api/src/connection/IConnectionRepository';
+import type {UserConnectionRow} from '@conclavis/api/src/database/types/ConnectionTypes';
+import type {IGuildRepositoryAggregate} from '@conclavis/api/src/guild/repositories/IGuildRepositoryAggregate';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IDiscriminatorService} from '@conclavis/api/src/infrastructure/DiscriminatorService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {GuildMember} from '@conclavis/api/src/models/GuildMember';
+import type {User} from '@conclavis/api/src/models/User';
+import type {IUserAccountRepository} from '@conclavis/api/src/user/repositories/IUserAccountRepository';
+import type {IUserChannelRepository} from '@conclavis/api/src/user/repositories/IUserChannelRepository';
+import type {IUserRelationshipRepository} from '@conclavis/api/src/user/repositories/IUserRelationshipRepository';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import {ConnectionVisibilityFlags} from '@conclavis/constants/src/ConnectionConstants';
+import {RelationshipTypes, UserFlags, UserPremiumTypes} from '@conclavis/constants/src/UserConstants';
+import {MissingAccessError} from '@conclavis/errors/src/domains/core/MissingAccessError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {GuildMemberResponse} from '@conclavis/schema/src/domains/guild/GuildMemberSchemas';
 
 interface UserAccountLookupServiceDeps {
 	userAccountRepository: IUserAccountRepository;

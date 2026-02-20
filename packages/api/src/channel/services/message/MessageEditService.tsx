@@ -1,43 +1,43 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, MessageID, UserID} from '@fluxer/api/src/BrandedTypes';
-import type {MessageUpdateRequest} from '@fluxer/api/src/channel/MessageTypes';
-import type {IChannelRepositoryAggregate} from '@fluxer/api/src/channel/repositories/IChannelRepositoryAggregate';
-import type {MessageChannelAuthService} from '@fluxer/api/src/channel/services/message/MessageChannelAuthService';
-import type {MessageDispatchService} from '@fluxer/api/src/channel/services/message/MessageDispatchService';
-import type {MessageEmbedAttachmentResolver} from '@fluxer/api/src/channel/services/message/MessageEmbedAttachmentResolver';
-import {isOperationDisabled} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {MessageMentionService} from '@fluxer/api/src/channel/services/message/MessageMentionService';
-import type {MessagePersistenceService} from '@fluxer/api/src/channel/services/message/MessagePersistenceService';
-import type {MessageProcessingService} from '@fluxer/api/src/channel/services/message/MessageProcessingService';
-import type {MessageSearchService} from '@fluxer/api/src/channel/services/message/MessageSearchService';
-import type {MessageValidationService} from '@fluxer/api/src/channel/services/message/MessageValidationService';
-import {getMetricsService} from '@fluxer/api/src/infrastructure/MetricsService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import type {Message} from '@fluxer/api/src/models/Message';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {GuildOperations} from '@fluxer/constants/src/GuildConstants';
-import {UnknownMessageError} from '@fluxer/errors/src/domains/channel/UnknownMessageError';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
+import type {ChannelID, MessageID, UserID} from '@conclavis/api/src/BrandedTypes';
+import type {MessageUpdateRequest} from '@conclavis/api/src/channel/MessageTypes';
+import type {IChannelRepositoryAggregate} from '@conclavis/api/src/channel/repositories/IChannelRepositoryAggregate';
+import type {MessageChannelAuthService} from '@conclavis/api/src/channel/services/message/MessageChannelAuthService';
+import type {MessageDispatchService} from '@conclavis/api/src/channel/services/message/MessageDispatchService';
+import type {MessageEmbedAttachmentResolver} from '@conclavis/api/src/channel/services/message/MessageEmbedAttachmentResolver';
+import {isOperationDisabled} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {MessageMentionService} from '@conclavis/api/src/channel/services/message/MessageMentionService';
+import type {MessagePersistenceService} from '@conclavis/api/src/channel/services/message/MessagePersistenceService';
+import type {MessageProcessingService} from '@conclavis/api/src/channel/services/message/MessageProcessingService';
+import type {MessageSearchService} from '@conclavis/api/src/channel/services/message/MessageSearchService';
+import type {MessageValidationService} from '@conclavis/api/src/channel/services/message/MessageValidationService';
+import {getMetricsService} from '@conclavis/api/src/infrastructure/MetricsService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import type {Message} from '@conclavis/api/src/models/Message';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {Permissions} from '@conclavis/constants/src/ChannelConstants';
+import {GuildOperations} from '@conclavis/constants/src/GuildConstants';
+import {UnknownMessageError} from '@conclavis/errors/src/domains/channel/UnknownMessageError';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
 
 interface MessageEditServiceDeps {
 	channelRepository: IChannelRepositoryAggregate;

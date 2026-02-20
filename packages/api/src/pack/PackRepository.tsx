@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {GuildID, UserID} from '@fluxer/api/src/BrandedTypes';
+import type {GuildID, UserID} from '@conclavis/api/src/BrandedTypes';
 import {
 	BatchBuilder,
 	buildPatchFromData,
@@ -25,11 +25,11 @@ import {
 	fetchMany,
 	fetchOne,
 	nextVersion,
-} from '@fluxer/api/src/database/Cassandra';
-import type {ExpressionPackRow, PackInstallationRow} from '@fluxer/api/src/database/types/UserTypes';
-import {EXPRESSION_PACK_COLUMNS} from '@fluxer/api/src/database/types/UserTypes';
-import {ExpressionPack} from '@fluxer/api/src/models/ExpressionPack';
-import {ExpressionPacks, ExpressionPacksByCreator, PackInstallations} from '@fluxer/api/src/Tables';
+} from '@conclavis/api/src/database/Cassandra';
+import type {ExpressionPackRow, PackInstallationRow} from '@conclavis/api/src/database/types/UserTypes';
+import {EXPRESSION_PACK_COLUMNS} from '@conclavis/api/src/database/types/UserTypes';
+import {ExpressionPack} from '@conclavis/api/src/models/ExpressionPack';
+import {ExpressionPacks, ExpressionPacksByCreator, PackInstallations} from '@conclavis/api/src/Tables';
 
 export type PackType = ExpressionPack['type'];
 

@@ -1,30 +1,30 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import {execFile} from 'node:child_process';
 import fs from 'node:fs/promises';
 import {promisify} from 'node:util';
-import {DEFAULT_THUMBNAIL_TIMEOUT_MS} from '@fluxer/constants/src/Timeouts';
-import type {FFmpegUtilsType} from '@fluxer/media_proxy/src/lib/FFmpegUtils';
-import type {ImageProcessor} from '@fluxer/media_proxy/src/lib/ImageProcessing';
-import {ImageProcessingError} from '@fluxer/media_proxy/src/lib/ImageProcessing';
-import type {MimeTypeUtils} from '@fluxer/media_proxy/src/lib/MimeTypeUtils';
+import {DEFAULT_THUMBNAIL_TIMEOUT_MS} from '@conclavis/constants/src/Timeouts';
+import type {FFmpegUtilsType} from '@conclavis/media_proxy/src/lib/FFmpegUtils';
+import type {ImageProcessor} from '@conclavis/media_proxy/src/lib/ImageProcessing';
+import {ImageProcessingError} from '@conclavis/media_proxy/src/lib/ImageProcessing';
+import type {MimeTypeUtils} from '@conclavis/media_proxy/src/lib/MimeTypeUtils';
 import sharp from 'sharp';
 import {temporaryFile} from 'tempy';
 

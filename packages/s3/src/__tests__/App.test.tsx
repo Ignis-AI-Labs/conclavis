@@ -1,28 +1,28 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
 import * as fs from 'node:fs/promises';
-import {createMockLogger} from '@fluxer/logger/src/mock';
-import {createS3App} from '@fluxer/s3/src/App';
+import {createMockLogger} from '@conclavis/logger/src/mock';
+import {createS3App} from '@conclavis/s3/src/App';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 
-const testRoot = `/tmp/fluxer-s3-test-app-${Date.now()}`;
+const testRoot = `/tmp/conclavis-s3-test-app-${Date.now()}`;
 
 const mockLogger = createMockLogger();
 
@@ -56,7 +56,7 @@ describe('createS3App', () => {
 			expect(res.status).toBe(200);
 			expect(res.headers.get('x-amz-request-id')).toBe('test-id');
 			expect(res.headers.get('x-amz-id-2')).toBe('test-id');
-			expect(res.headers.get('Server')).toBe('FluxerS3');
+			expect(res.headers.get('Server')).toBe('ConclavisS3');
 			expect(res.headers.get('Access-Control-Allow-Origin')).toBe('http://example.com');
 		});
 

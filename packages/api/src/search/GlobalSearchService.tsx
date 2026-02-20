@@ -1,46 +1,46 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {ChannelID, UserID} from '@fluxer/api/src/BrandedTypes';
-import {createChannelID} from '@fluxer/api/src/BrandedTypes';
-import type {IChannelRepository} from '@fluxer/api/src/channel/IChannelRepository';
-import type {ChannelService} from '@fluxer/api/src/channel/services/ChannelService';
-import {type DmSearchScope, getDmChannelIdsForScope} from '@fluxer/api/src/channel/services/message/DmScopeUtils';
-import type {GuildService} from '@fluxer/api/src/guild/services/GuildService';
-import type {IMediaService} from '@fluxer/api/src/infrastructure/IMediaService';
-import type {UserCacheService} from '@fluxer/api/src/infrastructure/UserCacheService';
-import type {RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {getMessageSearchService} from '@fluxer/api/src/SearchFactory';
-import {buildMessageSearchFilters} from '@fluxer/api/src/search/BuildMessageSearchFilters';
-import {channelNeedsReindexing} from '@fluxer/api/src/search/ChannelIndexingUtils';
-import type {IMessageSearchService} from '@fluxer/api/src/search/IMessageSearchService';
-import {MessageSearchResponseMapper} from '@fluxer/api/src/search/MessageSearchResponseMapper';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {isUserAdult} from '@fluxer/api/src/utils/AgeUtils';
-import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-import {GuildNSFWLevel} from '@fluxer/constants/src/GuildConstants';
-import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
-import {MissingPermissionsError} from '@fluxer/errors/src/domains/core/MissingPermissionsError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
-import type {MessageSearchRequest} from '@fluxer/schema/src/domains/message/MessageRequestSchemas';
-import type {MessageSearchResponse} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
-import type {IWorkerService} from '@fluxer/worker/src/contracts/IWorkerService';
+import type {ChannelID, UserID} from '@conclavis/api/src/BrandedTypes';
+import {createChannelID} from '@conclavis/api/src/BrandedTypes';
+import type {IChannelRepository} from '@conclavis/api/src/channel/IChannelRepository';
+import type {ChannelService} from '@conclavis/api/src/channel/services/ChannelService';
+import {type DmSearchScope, getDmChannelIdsForScope} from '@conclavis/api/src/channel/services/message/DmScopeUtils';
+import type {GuildService} from '@conclavis/api/src/guild/services/GuildService';
+import type {IMediaService} from '@conclavis/api/src/infrastructure/IMediaService';
+import type {UserCacheService} from '@conclavis/api/src/infrastructure/UserCacheService';
+import type {RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {getMessageSearchService} from '@conclavis/api/src/SearchFactory';
+import {buildMessageSearchFilters} from '@conclavis/api/src/search/BuildMessageSearchFilters';
+import {channelNeedsReindexing} from '@conclavis/api/src/search/ChannelIndexingUtils';
+import type {IMessageSearchService} from '@conclavis/api/src/search/IMessageSearchService';
+import {MessageSearchResponseMapper} from '@conclavis/api/src/search/MessageSearchResponseMapper';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {isUserAdult} from '@conclavis/api/src/utils/AgeUtils';
+import {ChannelTypes} from '@conclavis/constants/src/ChannelConstants';
+import {GuildNSFWLevel} from '@conclavis/constants/src/GuildConstants';
+import {FeatureTemporarilyDisabledError} from '@conclavis/errors/src/domains/core/FeatureTemporarilyDisabledError';
+import {MissingPermissionsError} from '@conclavis/errors/src/domains/core/MissingPermissionsError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
+import type {MessageSearchRequest} from '@conclavis/schema/src/domains/message/MessageRequestSchemas';
+import type {MessageSearchResponse} from '@conclavis/schema/src/domains/message/MessageResponseSchemas';
+import type {IWorkerService} from '@conclavis/worker/src/contracts/IWorkerService';
 
 export class GlobalSearchService {
 	private readonly responseMapper: MessageSearchResponseMapper;

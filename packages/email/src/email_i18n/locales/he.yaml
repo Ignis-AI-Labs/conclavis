@@ -1,9 +1,9 @@
 account_disabled_suspicious:
-  subject: החשבון שלכם ב-Fluxer הושבת זמנית
+  subject: החשבון שלכם ב-Conclavis הושבת זמנית
   body: |-
     היי {username},
 
-    השבתנו זמנית את חשבון ה-Fluxer שלכם בעקבות פעילות חשודה.
+    השבתנו זמנית את חשבון ה-Conclavis שלכם בעקבות פעילות חשודה.
 
     {reason, select,
       null {}
@@ -18,13 +18,13 @@ account_disabled_suspicious:
 
     אם נראה לכם שזו טעות, פנו לצוות התמיכה שלנו.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 account_scheduled_deletion:
-  subject: החשבון שלכם ב-Fluxer מיועד למחיקה
+  subject: החשבון שלכם ב-Conclavis מיועד למחיקה
   body: |-
     היי {username},
 
-    החשבון שלכם ב-Fluxer סומן למחיקה לצמיתות בעקבות הפרה של תנאי השימוש או כללי הקהילה שלנו.
+    החשבון שלכם ב-Conclavis סומן למחיקה לצמיתות בעקבות הפרה של תנאי השימוש או כללי הקהילה שלנו.
 
     תאריך מחיקה מתוכנן: {deletionDate, date, full} {deletionDate, time, short}
 
@@ -40,21 +40,21 @@ account_scheduled_deletion:
     - כללי הקהילה: {guidelinesUrl}
 
     תהליך ערעור:
-    אם לדעתכם ההחלטה שגויה או לא מוצדקת, תוכלו להגיש ערעור בתוך 60 יום. שלחו אימייל ל-appeals@fluxer.app, והגישו אותו מכתובת האימייל הזו.
+    אם לדעתכם ההחלטה שגויה או לא מוצדקת, תוכלו להגיש ערעור בתוך 60 יום. שלחו אימייל ל-appeals@conclavis.app, והגישו אותו מכתובת האימייל הזו.
 
     בערעור:
     - הסבירו בבירור מדוע לדעתכם ההחלטה שגויה או לא מוצדקת
     - צרפו ראיות או הקשר רלוונטיים, אם יש
 
-    נציג או נציגה מצוות הבטיחות של Fluxer יבדקו את הערעור, וייתכן שהמחיקה המתוכננת תוקפא עד לקבלת החלטה סופית.
+    נציג או נציגה מצוות הבטיחות של Conclavis יבדקו את הערעור, וייתכן שהמחיקה המתוכננת תוקפא עד לקבלת החלטה סופית.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 account_temp_banned:
-  subject: החשבון שלכם ב-Fluxer הושעה זמנית
+  subject: החשבון שלכם ב-Conclavis הושעה זמנית
   body: |-
     היי {username},
 
-    החשבון שלכם ב-Fluxer הושעה זמנית בעקבות הפרה של תנאי השימוש או כללי הקהילה שלנו.
+    החשבון שלכם ב-Conclavis הושעה זמנית בעקבות הפרה של תנאי השימוש או כללי הקהילה שלנו.
 
     משך: {durationHours, plural,
       =1 {שעה אחת}
@@ -73,15 +73,15 @@ account_temp_banned:
     - תנאי השימוש: {termsUrl}
     - כללי הקהילה: {guidelinesUrl}
 
-    אם לדעתכם ההחלטה שגויה או לא מוצדקת, תוכלו להגיש ערעור ל-appeals@fluxer.app מהכתובת הזו. הסבירו בבירור מדוע לדעתכם ההחלטה שגויה. נבדוק את הערעור ונחזור אליכם עם החלטה.
+    אם לדעתכם ההחלטה שגויה או לא מוצדקת, תוכלו להגיש ערעור ל-appeals@conclavis.app מהכתובת הזו. הסבירו בבירור מדוע לדעתכם ההחלטה שגויה. נבדוק את הערעור ונחזור אליכם עם החלטה.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 donation_confirmation:
-  subject: תודה על התרומה שלך ל-Fluxer
+  subject: תודה על התרומה שלך ל-Conclavis
   body: |-
     שלום,
 
-    תודה על התרומה שלך ל-Fluxer! {interval, select,
+    תודה על התרומה שלך ל-Conclavis! {interval, select,
       month {התרומה החוזרת שלך}
       year {התרומה החוזרת שלך}
       other {התרומה החד-פעמית שלך}
@@ -108,11 +108,11 @@ donation_confirmation:
 
     {manageUrl}
 
-    התמיכה שלך עוזרת לשמור על Fluxer פעיל. תודה!
+    התמיכה שלך עוזרת לשמור על Conclavis פעיל. תודה!
 
-    – צוות Fluxer
+    – צוות Conclavis
 donation_magic_link:
-  subject: נהלו את התרומות שלכם ל-Fluxer
+  subject: נהלו את התרומות שלכם ל-Conclavis
   body: |-
     שלום,
 
@@ -126,13 +126,13 @@ donation_magic_link:
 
     אם לא ביקשתם את הקישור הזה, תוכלו להתעלם מהאימייל בלי חשש.
 
-    – צוות Fluxer
+    – צוות Conclavis
 dsa_report_verification:
   subject: אמתו את כתובת האימייל להגשת דיווח DSA
   body: |-
     היי,
 
-    השתמשו בקוד שלמטה כדי להגיש דיווח לפי חוק השירותים הדיגיטליים (DSA) ב-Fluxer:
+    השתמשו בקוד שלמטה כדי להגיש דיווח לפי חוק השירותים הדיגיטליים (DSA) ב-Conclavis:
 
     {code}
 
@@ -140,13 +140,13 @@ dsa_report_verification:
 
     אם לא ביקשתם זאת, תוכלו להתעלם מהאימייל הזה.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 email_change_new:
-  subject: אמתו את כתובת האימייל החדשה שלכם ב-Fluxer
+  subject: אמתו את כתובת האימייל החדשה שלכם ב-Conclavis
   body: |-
     היי {username},
 
-    הזינו את הקוד הזה באפליקציה כדי לאמת את כתובת האימייל החדשה שלכם ב-Fluxer:
+    הזינו את הקוד הזה באפליקציה כדי לאמת את כתובת האימייל החדשה שלכם ב-Conclavis:
 
     {code}
 
@@ -154,13 +154,13 @@ email_change_new:
 
     אם לא ביקשתם זאת, תוכלו להתעלם מהאימייל הזה.
 
-    – צוות Fluxer
+    – צוות Conclavis
 email_change_original:
-  subject: אשרו שינוי כתובת אימייל ב-Fluxer
+  subject: אשרו שינוי כתובת אימייל ב-Conclavis
   body: |-
     היי {username},
 
-    קיבלנו בקשה לשנות את כתובת האימייל בחשבון ה-Fluxer שלכם.
+    קיבלנו בקשה לשנות את כתובת האימייל בחשבון ה-Conclavis שלכם.
 
     כדי לאשר את השינוי, הזינו את הקוד הזה באפליקציה:
 
@@ -170,13 +170,13 @@ email_change_original:
 
     אם לא ביקשתם זאת, אבטחו את החשבון שלכם מיד.
 
-    – צוות Fluxer
+    – צוות Conclavis
 email_change_revert:
-  subject: כתובת האימייל שלכם ב-Fluxer השתנתה
+  subject: כתובת האימייל שלכם ב-Conclavis השתנתה
   body: |-
     היי {username},
 
-    כתובת האימייל בחשבון ה-Fluxer שלכם שונתה ל-{newEmail}.
+    כתובת האימייל בחשבון ה-Conclavis שלכם שונתה ל-{newEmail}.
 
     אם אתם ביצעתם את השינוי, לא צריך לעשות כלום. אם לא, תוכלו לבטל את השינוי ולאבטח את החשבון דרך הקישור הזה:
 
@@ -184,21 +184,21 @@ email_change_revert:
 
     הפעולה הזו תחזיר את כתובת האימייל הקודמת, תנתק אתכם מכל המכשירים, תסיר מספרי טלפון מקושרים, תכבה אימות דו-שלבי, ותדרוש מכם לבחור סיסמה חדשה.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 email_verification:
-  subject: אמתו את כתובת האימייל שלכם ב-Fluxer
+  subject: אמתו את כתובת האימייל שלכם ב-Conclavis
   body: |-
     היי {username},
 
-    כדי לאמת את כתובת האימייל לחשבון ה-Fluxer שלכם, לחצו על הקישור שלמטה:
+    כדי לאמת את כתובת האימייל לחשבון ה-Conclavis שלכם, לחצו על הקישור שלמטה:
 
     {verifyUrl}
 
-    אם לא פתחתם חשבון Fluxer, תוכלו להתעלם מהאימייל הזה בלי חשש.
+    אם לא פתחתם חשבון Conclavis, תוכלו להתעלם מהאימייל הזה בלי חשש.
 
     הקישור הזה תקף ל-24 שעות.
 
-    – צוות Fluxer
+    – צוות Conclavis
 gift_chargeback_notification:
   subject: ההטבות מהמתנה שמימשתם הוסרו
   body: |-
@@ -210,9 +210,9 @@ gift_chargeback_notification:
 
     אם נראה לכם שזו טעות, פנו לצוות התמיכה שלנו וצרפו כל פרט שיש לכם על קוד המתנה ועל מועד המימוש.
 
-    – צוות Fluxer
+    – צוות Conclavis
 harvest_completed:
-  subject: ייצוא הנתונים שלכם מ-Fluxer מוכן להורדה
+  subject: ייצוא הנתונים שלכם מ-Conclavis מוכן להורדה
   body: |-
     היי {username},
 
@@ -228,28 +228,28 @@ harvest_completed:
 
     אם לא ביקשתם את הייצוא הזה, החליפו סיסמה מיד ופנו לצוות התמיכה שלנו.
 
-    – צוות Fluxer
+    – צוות Conclavis
 inactivity_warning:
-  subject: החשבון שלכם ב-Fluxer מתוכנן למחיקה בגלל חוסר פעילות
+  subject: החשבון שלכם ב-Conclavis מתוכנן למחיקה בגלל חוסר פעילות
   body: |-
     היי {username},
 
-    לא ראינו פעילות בחשבון ה-Fluxer שלכם מאז {lastActiveDate, date, full}.
+    לא ראינו פעילות בחשבון ה-Conclavis שלכם מאז {lastActiveDate, date, full}.
 
     אם לא תתחברו עד {deletionDate, date, full} בשעה {deletionDate, time, short}, החשבון שלכם יימחק לצמיתות בגלל חוסר פעילות.
 
     התחברות כאן:
     {loginUrl}
 
-    אם השתמשתם ב-Fluxer לאחרונה, פנו לצוות התמיכה שלנו מיד.
+    אם השתמשתם ב-Conclavis לאחרונה, פנו לצוות התמיכה שלנו מיד.
 
-    – צוות Fluxer
+    – צוות Conclavis
 ip_authorization:
   subject: אשרו התחברות מכתובת IP חדשה
   body: |-
     היי {username},
 
-    זיהינו ניסיון התחברות לחשבון ה-Fluxer שלכם מכתובת IP חדשה:
+    זיהינו ניסיון התחברות לחשבון ה-Conclavis שלכם מכתובת IP חדשה:
 
     כתובת IP: {ipAddress}
     מיקום: {location}
@@ -262,13 +262,13 @@ ip_authorization:
 
     הקישור לאישור תקף ל-30 דקות.
 
-    – צוות Fluxer
+    – צוות Conclavis
 password_change_verification:
-  subject: אשרו את שינוי הסיסמה ב-Fluxer
+  subject: אשרו את שינוי הסיסמה ב-Conclavis
   body: |-
     היי {username},
 
-    קיבלנו בקשה לשנות את הסיסמה בחשבון ה-Fluxer שלכם.
+    קיבלנו בקשה לשנות את הסיסמה בחשבון ה-Conclavis שלכם.
 
     כדי לאשר את השינוי, הזינו את הקוד הזה באפליקציה:
 
@@ -278,13 +278,13 @@ password_change_verification:
 
     אם לא ביקשתם זאת, ייתכן שיש למישהו גישה לחשבון שלכם. החליפו את הסיסמה מיד והפעילו אימות דו-שלבי.
 
-    – צוות Fluxer
+    – צוות Conclavis
 password_reset:
-  subject: אפסו את הסיסמה שלכם ב-Fluxer
+  subject: אפסו את הסיסמה שלכם ב-Conclavis
   body: |-
     היי {username},
 
-    התקבלה בקשה לאיפוס הסיסמה שלכם ב-Fluxer. השתמשו בקישור שלמטה כדי לבחור סיסמה חדשה:
+    התקבלה בקשה לאיפוס הסיסמה שלכם ב-Conclavis. השתמשו בקישור שלמטה כדי לבחור סיסמה חדשה:
 
     {resetUrl}
 
@@ -292,22 +292,22 @@ password_reset:
 
     הקישור הזה תקף לשעה אחת.
 
-    – צוות Fluxer
+    – צוות Conclavis
 registration_approved:
-  subject: ההרשמה שלכם ל-Fluxer אושרה
+  subject: ההרשמה שלכם ל-Conclavis אושרה
   body: |-
     היי {username},
 
-    חדשות טובות: ההרשמה שלכם ל-Fluxer אושרה.
+    חדשות טובות: ההרשמה שלכם ל-Conclavis אושרה.
 
-    תוכלו להתחבר לאפליקציית Fluxer כאן:
+    תוכלו להתחבר לאפליקציית Conclavis כאן:
     {channelsUrl}
 
-    ברוכים הבאים לקהילת Fluxer.
+    ברוכים הבאים לקהילת Conclavis.
 
-    – צוות Fluxer
+    – צוות Conclavis
 report_resolved:
-  subject: הדיווח שלכם ב-Fluxer נבדק
+  subject: הדיווח שלכם ב-Conclavis נבדק
   body: |-
     היי {username},
 
@@ -316,17 +316,17 @@ report_resolved:
     תשובת צוות הבטיחות:
     {publicComment}
 
-    תודה שאתם עוזרים לשמור על Fluxer בטוחה לכולם. אנחנו מתייחסים לכל דיווח ברצינות ומעריכים את התרומה שלכם לקהילה.
+    תודה שאתם עוזרים לשמור על Conclavis בטוחה לכולם. אנחנו מתייחסים לכל דיווח ברצינות ומעריכים את התרומה שלכם לקהילה.
 
-    אם יש לכם שאלות או חששות לגבי התוצאה, כתבו ל-safety@fluxer.app.
+    אם יש לכם שאלות או חששות לגבי התוצאה, כתבו ל-safety@conclavis.app.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 scheduled_deletion_notification:
-  subject: החשבון שלכם ב-Fluxer מיועד למחיקה
+  subject: החשבון שלכם ב-Conclavis מיועד למחיקה
   body: |-
     היי {username},
 
-    החשבון שלכם ב-Fluxer סומן למחיקה לצמיתות.
+    החשבון שלכם ב-Conclavis סומן למחיקה לצמיתות.
 
     תאריך מחיקה מתוכנן: {deletionDate, date, full} {deletionDate, time, short}
 
@@ -337,33 +337,33 @@ scheduled_deletion_notification:
 
     זו פעולת אכיפה חמורה. נתוני החשבון שלכם יימחקו לצמיתות בתאריך שנקבע.
 
-    אם לדעתכם ההחלטה שגויה, תוכלו להגיש ערעור ל-appeals@fluxer.app מהכתובת הזו.
+    אם לדעתכם ההחלטה שגויה, תוכלו להגיש ערעור ל-appeals@conclavis.app מהכתובת הזו.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis
 self_deletion_scheduled:
-  subject: מחיקת חשבון ה-Fluxer שלכם מתוכננת
+  subject: מחיקת חשבון ה-Conclavis שלכם מתוכננת
   body: |-
     היי {username},
 
-    ביקשתם למחוק את חשבון ה-Fluxer שלכם. החשבון מתוכנן למחיקה לצמיתות בתאריך:
+    ביקשתם למחוק את חשבון ה-Conclavis שלכם. החשבון מתוכנן למחיקה לצמיתות בתאריך:
 
     {deletionDate, date, full} בשעה {deletionDate, time, short}
 
     אם לא ביקשתם זאת, התחברו לחשבון כדי לבטל את המחיקה. מומלץ גם להחליף סיסמה כדי לאבטח את החשבון.
 
-    – צוות Fluxer
+    – צוות Conclavis
 unban_notification:
-  subject: ההשעיה של החשבון שלכם ב-Fluxer בוטלה
+  subject: ההשעיה של החשבון שלכם ב-Conclavis בוטלה
   body: |-
     היי {username},
 
-    חדשות טובות: ההשעיה של חשבון ה-Fluxer שלכם בוטלה.
+    חדשות טובות: ההשעיה של חשבון ה-Conclavis שלכם בוטלה.
 
     {reason, select,
       null {}
       other {סיבה: {reason}}
     }
 
-    תוכלו להתחבר שוב לחשבון ולהמשיך להשתמש ב-Fluxer כרגיל.
+    תוכלו להתחבר שוב לחשבון ולהמשיך להשתמש ב-Conclavis כרגיל.
 
-    – צוות הבטיחות של Fluxer
+    – צוות הבטיחות של Conclavis

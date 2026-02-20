@@ -1,29 +1,29 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {type ChannelID, createGuildID, createUserID, type GuildID, type UserID} from '@fluxer/api/src/BrandedTypes';
-import type {MessageRequest} from '@fluxer/api/src/channel/MessageTypes';
-import {createRequestCache, type RequestCache} from '@fluxer/api/src/middleware/RequestCacheMiddleware';
-import {getUserSearchService} from '@fluxer/api/src/SearchFactory';
-import {collectSystemDmTargets, type SystemDmTargetFilters} from '@fluxer/api/src/system_dm/TargetFinder';
-import {UserChannelService} from '@fluxer/api/src/user/services/UserChannelService';
-import type {WorkerDependencies} from '@fluxer/api/src/worker/WorkerDependencies';
+import {type ChannelID, createGuildID, createUserID, type GuildID, type UserID} from '@conclavis/api/src/BrandedTypes';
+import type {MessageRequest} from '@conclavis/api/src/channel/MessageTypes';
+import {createRequestCache, type RequestCache} from '@conclavis/api/src/middleware/RequestCacheMiddleware';
+import {getUserSearchService} from '@conclavis/api/src/SearchFactory';
+import {collectSystemDmTargets, type SystemDmTargetFilters} from '@conclavis/api/src/system_dm/TargetFinder';
+import {UserChannelService} from '@conclavis/api/src/user/services/UserChannelService';
+import type {WorkerDependencies} from '@conclavis/api/src/worker/WorkerDependencies';
 
 export interface WorkerLogger {
 	debug(message: string, extra?: object): void;

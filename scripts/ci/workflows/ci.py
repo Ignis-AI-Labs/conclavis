@@ -24,17 +24,17 @@ pnpm test
 """,
     "gateway_compile": """
 set -euo pipefail
-cd fluxer_gateway
+cd conclavis_gateway
 rebar3 compile
 """,
     "gateway_dialyzer": """
 set -euo pipefail
-cd fluxer_gateway
+cd conclavis_gateway
 rebar3 dialyzer
 """,
     "gateway_eunit": """
 set -euo pipefail
-cd fluxer_gateway
+cd conclavis_gateway
 rebar3 eunit
 """,
     "knip": """

@@ -1,37 +1,37 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {CorsOptions} from '@fluxer/hono/src/middleware/Cors';
-import {cors} from '@fluxer/hono/src/middleware/Cors';
-import type {ErrorHandlerOptions} from '@fluxer/hono/src/middleware/ErrorHandler';
-import {createErrorHandler} from '@fluxer/hono/src/middleware/ErrorHandler';
-import type {MetricsOptions} from '@fluxer/hono/src/middleware/Metrics';
-import {metrics} from '@fluxer/hono/src/middleware/Metrics';
-import type {RateLimitOptions, RateLimitService} from '@fluxer/hono/src/middleware/RateLimit';
-import {rateLimit} from '@fluxer/hono/src/middleware/RateLimit';
-import type {RequestIdOptions} from '@fluxer/hono/src/middleware/RequestId';
-import {requestId} from '@fluxer/hono/src/middleware/RequestId';
-import type {LogFunction, RequestLoggerOptions} from '@fluxer/hono/src/middleware/RequestLogger';
-import {requestLogger} from '@fluxer/hono/src/middleware/RequestLogger';
-import {tracing} from '@fluxer/hono/src/middleware/Tracing';
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
+import type {CorsOptions} from '@conclavis/hono/src/middleware/Cors';
+import {cors} from '@conclavis/hono/src/middleware/Cors';
+import type {ErrorHandlerOptions} from '@conclavis/hono/src/middleware/ErrorHandler';
+import {createErrorHandler} from '@conclavis/hono/src/middleware/ErrorHandler';
+import type {MetricsOptions} from '@conclavis/hono/src/middleware/Metrics';
+import {metrics} from '@conclavis/hono/src/middleware/Metrics';
+import type {RateLimitOptions, RateLimitService} from '@conclavis/hono/src/middleware/RateLimit';
+import {rateLimit} from '@conclavis/hono/src/middleware/RateLimit';
+import type {RequestIdOptions} from '@conclavis/hono/src/middleware/RequestId';
+import {requestId} from '@conclavis/hono/src/middleware/RequestId';
+import type {LogFunction, RequestLoggerOptions} from '@conclavis/hono/src/middleware/RequestLogger';
+import {requestLogger} from '@conclavis/hono/src/middleware/RequestLogger';
+import {tracing} from '@conclavis/hono/src/middleware/Tracing';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
 import type {Context, Env, Hono, MiddlewareHandler} from 'hono';
 
 export interface MiddlewareStackOptions {

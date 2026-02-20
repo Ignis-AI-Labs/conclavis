@@ -1,36 +1,36 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {MetricsCollector} from '@fluxer/hono_types/src/MetricsTypes';
-import type {TracingOptions} from '@fluxer/hono_types/src/TracingTypes';
-import type {LoggerInterface} from '@fluxer/logger/src/LoggerInterface';
-import type {RateLimitService} from '@fluxer/rate_limit/src/RateLimitService';
-import type {S3RateLimitConfig} from '@fluxer/s3/src/app/S3AppConfigTypes';
-import {setupS3ErrorHandling} from '@fluxer/s3/src/app/S3ErrorHandling';
-import {setupS3Middleware} from '@fluxer/s3/src/app/S3MiddlewareSetup';
-import {resolveS3RateLimitService} from '@fluxer/s3/src/app/S3RateLimitResolver';
-import {setupS3ResponseHeadersMiddleware} from '@fluxer/s3/src/app/S3ResponseHeadersMiddleware';
-import {registerS3Routes} from '@fluxer/s3/src/app/S3RouteRegistrar';
-import type {S3AuthConfig} from '@fluxer/s3/src/middleware/S3AuthMiddleware';
-import type {S3ServiceConfig} from '@fluxer/s3/src/s3/S3Service';
-import {S3Service} from '@fluxer/s3/src/s3/S3Service';
-import type {HonoEnv} from '@fluxer/s3/src/types/HonoEnv';
+import type {MetricsCollector} from '@conclavis/hono_types/src/MetricsTypes';
+import type {TracingOptions} from '@conclavis/hono_types/src/TracingTypes';
+import type {LoggerInterface} from '@conclavis/logger/src/LoggerInterface';
+import type {RateLimitService} from '@conclavis/rate_limit/src/RateLimitService';
+import type {S3RateLimitConfig} from '@conclavis/s3/src/app/S3AppConfigTypes';
+import {setupS3ErrorHandling} from '@conclavis/s3/src/app/S3ErrorHandling';
+import {setupS3Middleware} from '@conclavis/s3/src/app/S3MiddlewareSetup';
+import {resolveS3RateLimitService} from '@conclavis/s3/src/app/S3RateLimitResolver';
+import {setupS3ResponseHeadersMiddleware} from '@conclavis/s3/src/app/S3ResponseHeadersMiddleware';
+import {registerS3Routes} from '@conclavis/s3/src/app/S3RouteRegistrar';
+import type {S3AuthConfig} from '@conclavis/s3/src/middleware/S3AuthMiddleware';
+import type {S3ServiceConfig} from '@conclavis/s3/src/s3/S3Service';
+import {S3Service} from '@conclavis/s3/src/s3/S3Service';
+import type {HonoEnv} from '@conclavis/s3/src/types/HonoEnv';
 import {Hono} from 'hono';
 
 export interface CreateS3AppOptions {

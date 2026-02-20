@@ -1,23 +1,23 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
+import type {APIErrorCodes} from '@conclavis/constants/src/ApiErrorCodes';
 
 export const APIErrorCodesDescriptions: Record<keyof typeof APIErrorCodes, string> = {
 	ACCESS_DENIED: 'Access to this resource is denied',
@@ -209,7 +209,7 @@ export const APIErrorCodesDescriptions: Record<keyof typeof APIErrorCodes, strin
 	NOT_IMPLEMENTED: 'Feature not implemented',
 	NO_PASSKEYS_REGISTERED: 'No passkeys registered for this account',
 	NO_PENDING_DELETION: 'No pending deletion for this account',
-	NO_USERS_WITH_FLUXERTAG_EXIST: 'No users with this Fluxertag exist',
+	NO_USERS_WITH_CONCLAVISTAG_EXIST: 'No users with this Conclavistag exist',
 	NO_VISIONARY_SLOTS_AVAILABLE: 'No Visionary slots available',
 	NOT_FRIENDS_WITH_USER: 'You are not friends with this user',
 	NOT_OWNER_OF_ADMIN_API_KEY: 'You are not the owner of this admin API key',
@@ -301,5 +301,10 @@ export const APIErrorCodesDescriptions: Record<keyof typeof APIErrorCodes, strin
 	USERNAME_NOT_AVAILABLE: 'Username is not available',
 	VALIDATION_ERROR: 'Validation error',
 	VOICE_CHANNEL_FULL: 'Voice channel is full',
+	WALLET_AUTHENTICATION_FAILED: 'Wallet signature verification failed',
+	WALLET_ALREADY_LINKED: 'This wallet address is already linked to another account',
+	WALLET_CHALLENGE_EXPIRED: 'Wallet authentication challenge has expired or was already used',
+	WALLET_CREDENTIAL_LIMIT_REACHED: 'Wallet credential limit reached',
+	UNKNOWN_WALLET_CREDENTIAL: 'Unknown wallet credential',
 	WEBAUTHN_CREDENTIAL_LIMIT_REACHED: 'WebAuthn credential limit reached',
 };

@@ -1,26 +1,26 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {userIdToChannelId} from '@fluxer/api/src/BrandedTypes';
-import {makeAttachmentCdnUrl} from '@fluxer/api/src/channel/services/message/MessageHelpers';
-import type {FavoriteMeme} from '@fluxer/api/src/models/FavoriteMeme';
-import type {FavoriteMemeResponse} from '@fluxer/schema/src/domains/meme/MemeSchemas';
+import {userIdToChannelId} from '@conclavis/api/src/BrandedTypes';
+import {makeAttachmentCdnUrl} from '@conclavis/api/src/channel/services/message/MessageHelpers';
+import type {FavoriteMeme} from '@conclavis/api/src/models/FavoriteMeme';
+import type {FavoriteMemeResponse} from '@conclavis/schema/src/domains/meme/MemeSchemas';
 
 export function mapFavoriteMemeToResponse(meme: FavoriteMeme): FavoriteMemeResponse {
 	const url = makeAttachmentCdnUrl(userIdToChannelId(meme.userId), meme.attachmentId, meme.filename);

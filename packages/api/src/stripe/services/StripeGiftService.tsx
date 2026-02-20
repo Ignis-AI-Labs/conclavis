@@ -1,43 +1,43 @@
 /*
- * Copyright (C) 2026 Fluxer Contributors
+ * Copyright (C) 2026 Conclavis Contributors
  *
- * This file is part of Fluxer.
+ * This file is part of Conclavis.
  *
- * Fluxer is free software: you can redistribute it and/or modify
+ * Conclavis is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Fluxer is distributed in the hope that it will be useful,
+ * Conclavis is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with Fluxer. If not, see <https://www.gnu.org/licenses/>.
+ * along with Conclavis. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type {UserID} from '@fluxer/api/src/BrandedTypes';
-import {createUserID} from '@fluxer/api/src/BrandedTypes';
-import type {IGatewayService} from '@fluxer/api/src/infrastructure/IGatewayService';
-import {Logger} from '@fluxer/api/src/Logger';
-import type {GiftCode} from '@fluxer/api/src/models/GiftCode';
-import type {User} from '@fluxer/api/src/models/User';
-import type {ProductInfo} from '@fluxer/api/src/stripe/ProductRegistry';
-import type {StripeCheckoutService} from '@fluxer/api/src/stripe/services/StripeCheckoutService';
-import type {StripePremiumService} from '@fluxer/api/src/stripe/services/StripePremiumService';
-import type {StripeSubscriptionService} from '@fluxer/api/src/stripe/services/StripeSubscriptionService';
-import type {IUserRepository} from '@fluxer/api/src/user/IUserRepository';
-import {mapUserToPrivateResponse} from '@fluxer/api/src/user/UserMappers';
-import * as RandomUtils from '@fluxer/api/src/utils/RandomUtils';
-import type {ICacheService} from '@fluxer/cache/src/ICacheService';
-import {UserPremiumTypes} from '@fluxer/constants/src/UserConstants';
-import {CannotRedeemPlutoniumWithVisionaryError} from '@fluxer/errors/src/domains/payment/CannotRedeemPlutoniumWithVisionaryError';
-import {GiftCodeAlreadyRedeemedError} from '@fluxer/errors/src/domains/payment/GiftCodeAlreadyRedeemedError';
-import {StripeError} from '@fluxer/errors/src/domains/payment/StripeError';
-import {StripeGiftRedemptionInProgressError} from '@fluxer/errors/src/domains/payment/StripeGiftRedemptionInProgressError';
-import {UnknownGiftCodeError} from '@fluxer/errors/src/domains/payment/UnknownGiftCodeError';
-import {UnknownUserError} from '@fluxer/errors/src/domains/user/UnknownUserError';
+import type {UserID} from '@conclavis/api/src/BrandedTypes';
+import {createUserID} from '@conclavis/api/src/BrandedTypes';
+import type {IGatewayService} from '@conclavis/api/src/infrastructure/IGatewayService';
+import {Logger} from '@conclavis/api/src/Logger';
+import type {GiftCode} from '@conclavis/api/src/models/GiftCode';
+import type {User} from '@conclavis/api/src/models/User';
+import type {ProductInfo} from '@conclavis/api/src/stripe/ProductRegistry';
+import type {StripeCheckoutService} from '@conclavis/api/src/stripe/services/StripeCheckoutService';
+import type {StripePremiumService} from '@conclavis/api/src/stripe/services/StripePremiumService';
+import type {StripeSubscriptionService} from '@conclavis/api/src/stripe/services/StripeSubscriptionService';
+import type {IUserRepository} from '@conclavis/api/src/user/IUserRepository';
+import {mapUserToPrivateResponse} from '@conclavis/api/src/user/UserMappers';
+import * as RandomUtils from '@conclavis/api/src/utils/RandomUtils';
+import type {ICacheService} from '@conclavis/cache/src/ICacheService';
+import {UserPremiumTypes} from '@conclavis/constants/src/UserConstants';
+import {CannotRedeemPlutoniumWithVisionaryError} from '@conclavis/errors/src/domains/payment/CannotRedeemPlutoniumWithVisionaryError';
+import {GiftCodeAlreadyRedeemedError} from '@conclavis/errors/src/domains/payment/GiftCodeAlreadyRedeemedError';
+import {StripeError} from '@conclavis/errors/src/domains/payment/StripeError';
+import {StripeGiftRedemptionInProgressError} from '@conclavis/errors/src/domains/payment/StripeGiftRedemptionInProgressError';
+import {UnknownGiftCodeError} from '@conclavis/errors/src/domains/payment/UnknownGiftCodeError';
+import {UnknownUserError} from '@conclavis/errors/src/domains/user/UnknownUserError';
 import {seconds} from 'itty-time';
 import type Stripe from 'stripe';
 
